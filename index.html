@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>台元科技園區互動地圖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: civic and precise, like the park's own wayfinding board brought to life.
+   IDEA: the site-plan sign at the park gate, redrawn as a living model you can walk around in.
+   PICTURE: the full plan with vehicles and walkers at true size and speed, plus your own blue dot.
+   COLOUR and TYPE: the plan's green, factory blue, hall red, parking yellow; Noto Sans TC.
+   LAYOUT: modest title, map as the first screen, search / position / controls beside it (below on narrow). */
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f0,#111417);--panel:light-dark(#ffffff,#1a1f24);--ink:light-dark(#1b1f24,#e8eaed);--mute:light-dark(#5d646d,#9aa3ad);--line:light-dark(#e1ded5,#2c333a);--blue:light-dark(#1f4fa8,#5b8ff0);--me:#1a73e8;--red:#d7262e;--car:#ff7a00;--moto:#e0157a;--ped:light-dark(#111,#f2f2f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+header{padding:20px max(3vw,16px) 12px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline}
+h1{font-size:clamp(24px,3.2vw,34px);line-height:1.1;margin:0;font-weight:700;text-wrap:balance}
+header p{margin:0;color:var(--mute);font-size:14px;max-width:72ch}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;padding:0 max(3vw,16px) 28px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.fig{position:sticky;top:12px}}
+.fig{position:relative;height:clamp(440px,78vh,880px);border-radius:12px;overflow:hidden;background:var(--panel);border:1px solid var(--line);touch-action:none}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;outline:none}
+.fig canvas.drag{cursor:grabbing}.fig canvas.place{cursor:crosshair}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.zoom button{width:44px;height:44px;font-size:20px;padding:0}
+.north{width:44px;height:44px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700}
+.clock{position:absolute;left:12px;top:10px;background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 12px;pointer-events:none}
+.clock b{font-size:28px;font-variant-numeric:tabular-nums;line-height:1.1;display:block}
+.clock span{font-size:13px;color:var(--mute)}
+.pad{position:absolute;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px);gap:4px}
+.pad button{padding:0;min-height:0;font-size:15px;font-weight:700;background:color-mix(in srgb,var(--panel) 92%,transparent);user-select:none;-webkit-user-select:none;touch-action:none}
+.pad button.held{background:var(--me);color:#fff;border-color:var(--me)}
+.pad .c{grid-area:2/2;font-size:12px}
+.hud{position:absolute;left:12px;bottom:34px;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px;max-width:calc(100% - 200px);pointer-events:none}
+.hud b{color:var(--me)}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 6px 20px #0003;display:none;white-space:nowrap}
+.tip b{font-size:15px}
+aside{display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h2{font-size:15px;margin:0 0 8px;font-weight:700;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h2 small{font-weight:400;color:var(--mute);font-size:12px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button,.seg label{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,input:focus-visible,.seg label:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+button.on,.seg label:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+button.go{background:var(--me);border-color:var(--me);color:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{display:inline-flex;align-items:center}
+.search{width:100%;font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.res{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow:auto}
+.res li button{width:100%;text-align:left;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:2px 8px;padding:7px 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;min-height:44px}
+.res li button:hover,.res li button:focus-visible{background:var(--bg)}
+.res .bd{grid-row:span 2;align-self:center;background:var(--blue);color:#fff;border-radius:6px;text-align:center;font-weight:700;font-size:14px;line-height:30px}
+.res .nm{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res .sub{font-size:12px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.co dl{display:grid;grid-template-columns:4em minmax(0,1fr);gap:2px 8px;margin:8px 0;font-size:14px}
+.co dt{color:var(--mute)}.co dd{margin:0;overflow-wrap:anywhere}
+.co .intro{font-size:14px;color:var(--mute);margin:0 0 8px}
+.co a{color:var(--blue)}
+.sl{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3.4em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--blue);height:32px}
+.chk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}
+.chk label{display:flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--blue)}
+.sw{display:inline-block;width:14px;height:8px;border-radius:2px;vertical-align:middle}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}
+.stats span{font-size:12px;color:var(--mute)}
+.loc{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:2px 8px;font-size:14px;margin:0 0 8px}
+.loc dt{color:var(--mute)}.loc dd{margin:0;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:5px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--mute);font-size:12px}
+.bar{height:6px;background:var(--car);border-radius:3px;margin-top:3px}
+.note{font-size:13px;color:var(--mute);margin:8px 0 0}
+.res .bd.st{background:#e8730c}.res .bd.vn{background:var(--red)}
+.open{font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px;background:#1e8e3e;color:#fff;white-space:nowrap}.open.no{background:var(--mute)}
+.fl{margin:6px 0;font-size:14px}.fl b{display:block;font-size:13px}
+.tr h3{font-size:14px;margin:10px 0 4px}.tr p{margin:0 0 6px;font-size:14px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:6px;font-size:14px}
+.calc input,.calc select{font:inherit;font-size:16px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px;width:100%}
+.fee{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums}
+.nv{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:end;font-size:13px;color:var(--mute)}
+.nv select{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 6px;width:100%}
+.nv button{min-height:44px;padding:0 10px}
+.sum{display:flex;gap:16px;align-items:baseline;margin:10px 0 4px}.sum b{font-size:24px;font-variant-numeric:tabular-nums}
+ol.steps{margin:4px 0 0;padding-left:1.4em;font-size:14px;max-height:260px;overflow:auto}ol.steps li{padding:3px 0}ol.steps li.cur{color:var(--me);font-weight:700}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;font-size:13px;color:var(--mute)}
+.form label{display:grid;gap:2px}.form .w{grid-column:1/-1}
+.form input,.form select,.form textarea{font:inherit;font-size:16px;min-height:42px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 8px;width:100%}
+.form textarea{min-height:64px;resize:vertical}
+.tag{font-size:11px;font-weight:700;padding:1px 5px;border-radius:4px;background:#e8f0fe;color:#1a56c4;white-space:nowrap}
+.mine{list-style:none;padding:0;margin:8px 0 0;font-size:14px}.mine li{display:flex;gap:6px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0}
+.mine li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mine button{min-height:36px;padding:0 10px;font-size:13px}
+.tabs{display:none}
+@media(max-width:700px){
+ header{padding:12px 14px 8px}header p{display:none}h1{font-size:22px}
+ main{padding:0 0 calc(70px + env(safe-area-inset-bottom));gap:0}
+ .fig{position:sticky;top:0;z-index:5;height:52svh;min-height:300px;border-radius:0;border-width:0 0 1px}
+ aside{padding:10px 12px;gap:10px}
+ aside .card{display:none}aside .card.show{display:block}
+ .adv,.dt{display:none!important}
+ .clock{padding:4px 8px;top:8px;left:8px}.clock b{font-size:18px}.clock span{display:none}
+ .zoom{top:8px;right:8px}
+ .pad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);right:8px;bottom:8px;gap:3px}
+ .hud{left:8px;top:46px;bottom:auto;max-width:calc(100% - 70px);font-size:12px}
+ .pad{display:none}.fig.padon .pad{display:grid}.mv{display:grid!important}
+ .chips button:nth-child(n+5){display:none}
+ .res{max-height:none}ol.steps{max-height:none}
+ .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .tabs button{border:0;background:none;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;color:var(--mute);border-radius:10px}
+ .tabs button i{font-style:normal;font-size:19px;line-height:1}
+ .tabs button.on{color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);font-weight:700}
+ .nv{grid-template-columns:minmax(0,1fr) 44px}.nv label:last-child{grid-column:1/-1}.nv #nSwap{align-self:end}
+}
+.toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);max-width:min(92%,460px);background:var(--ink);color:var(--bg);font-size:13px;padding:8px 12px;border-radius:10px;box-shadow:0 6px 20px #0004;display:none;z-index:6;text-align:center}
+.toast.show{display:block}
+#gpsB.on{background:#1a73e8;border-color:#1a73e8;color:#fff}
+.gpsrow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+#gpsS{font-size:13px;color:var(--mute);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chips button{min-height:34px;padding:0 9px;font-size:13px}
+
+</style>
+</head>
+<body>
+<header>
+<h1>台元科技園區互動地圖</h1>
+<p>可搜尋園區廠商、店家、會館與會議場地，以藍點模擬 GPS 定位，並用方向鍵、WASD 或右下方向盤朝東西南北自由移動、導航到任一棟。地圖上的車輛、機車與行人依真實尺寸與速度移動，各棟進出量依樓地板面積推估。</p>
+</header>
+<main>
+<div class="fig" id="fig">
+  <canvas id="cv" tabindex="0" aria-label="台元科技園區互動地圖，方向鍵移動定位點"></canvas>
+  <div class="clock"><b id="clk">07:45</b><span id="phase">早上通勤尖峰</span></div>
+  <div class="zoom"><button id="zin" class="dt" aria-label="放大">＋</button><button id="zout" class="dt" aria-label="縮小">－</button><button id="zfit" aria-label="全圖" style="font-size:13px">全圖</button><button id="mvT" class="mv" style="display:none;font-size:20px" aria-label="顯示方向盤">✥</button><button id="gpsB" aria-label="開啟 GPS 定位" style="font-size:12px;font-weight:700">GPS</button><button id="zme" aria-label="回到我的位置" style="font-size:18px;color:var(--me)">◉</button><div class="north dt" aria-hidden="true">N↑</div></div>
+  <div class="hud" id="hud"></div>
+  <div class="pad" id="pad" aria-label="移動">
+    <button data-d="n" style="grid-area:1/2" aria-label="往北">北</button>
+    <button data-d="w" style="grid-area:2/1" aria-label="往西">西</button>
+    <button class="c" id="follow" aria-label="切換鏡頭跟隨">跟隨</button>
+    <button data-d="e" style="grid-area:2/3" aria-label="往東">東</button>
+    <button data-d="s" style="grid-area:3/2" aria-label="往南">南</button>
+  </div>
+  <div class="tip" id="tip"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<aside>
+  <div class="card" data-tab="find">
+    <h2>搜尋園區 <small id="cnt"></small></h2>
+    <input class="search" id="q" type="search" placeholder="廠商、店家、會議室或棟別，例如 咖啡、E棟" autocomplete="off" aria-label="搜尋廠商、店家與會館">
+    <div class="chips" id="chips"></div>
+    <ul class="res" id="res"></ul>
+    <div id="sel" class="co"></div>
+  </div>
+  <div class="card" data-tab="nav">
+    <h2>導航 <small>目前位置 → 前往位置</small></h2>
+    <div class="nv">
+      <label>目前位置<select id="nFrom"></select></label>
+      <button id="nSwap" aria-label="目前位置與前往位置互換">⇄</button>
+      <label>前往位置<select id="nTo"></select></label>
+    </div>
+    <div class="row" style="margin-top:8px;gap:4px">
+      <div class="seg"><label><input type="radio" name="nm" value="walk" checked><span>步行</span></label><label><input type="radio" name="nm" value="moto"><span>機車</span></label></div>
+      <div class="seg adv"><label><input type="radio" name="nx" value="1"><span>1×</span></label><label><input type="radio" name="nx" value="5" checked><span>5×</span></label><label><input type="radio" name="nx" value="20"><span>20×</span></label></div>
+    </div>
+    <div class="row" style="margin-top:8px"><button class="go" id="nGo">開始模擬導航</button><button id="nStop">停止</button><button id="nClr">清除路線</button></div>
+    <div id="nOut"></div>
+  </div>
+  <div class="card" data-tab="nav">
+    <h2>定位 <small id="locMode">模擬</small></h2>
+    <div class="gpsrow"><button id="gpsOn" class="go">開啟 GPS 定位</button><button id="gpsCal">校正位置</button><button id="gpsCalClr" class="adv">清除校正</button></div>
+    <p id="gpsS">尚未開啟 GPS，目前為模擬位置。</p>
+    <dl class="loc">
+      <dt class="adv">經緯度</dt><dd id="ll" class="adv">—</dd>
+      <dt>方向</dt><dd id="hd">—</dd>
+      <dt>所在</dt><dd id="where">—</dd>
+      <dt>導航</dt><dd id="nav">未設定目的地</dd>
+    </dl>
+    <div class="seg" style="margin-bottom:8px">
+      <label><input type="radio" name="mv" value="1.4" checked><span>步行</span></label>
+      <label><input type="radio" name="mv" value="3.5"><span>跑步</span></label>
+      <label><input type="radio" name="mv" value="8"><span>騎車</span></label>
+    </div>
+    <div class="row"><button id="place">在地圖上點選位置</button><button id="toSt">回到火車站</button><button id="stopNav">取消導航</button></div>
+    <p class="note adv">GPS 需要瀏覽器允許定位，且頁面須以 https 網址開啟（例如 GitHub Pages）；在 Claude 中開啟時頁面環境不提供定位，會維持模擬藍點。地圖座標以園區中心 24.84325°N、121.01536°E 與比例尺換算，可能有數十公尺偏差，可用「校正位置」點地圖上你實際所在處修正。</p>
+  </div>
+  <div class="card tr" data-tab="go">
+    <h2>交通與停車</h2>
+    <div class="row" style="gap:4px" id="routes">
+      <button data-r="n1">國道一號</button><button data-r="n3">國道三號</button><button data-r="tra">台鐵竹北站</button><button data-r="off">隱藏路線</button>
+    </div>
+    <h3>自行開車</h3>
+    <p><b>國道一號</b>：「竹北交流道」下，往竹北方向，右轉縣政二路直行約 2 公里即達園區。</p>
+    <p><b>國道三號</b>：「竹林交流道」下，往竹北芎林方向，左轉上台 68 往南寮，於「竹北中華路」出口下，沿中華路直行，右轉三民路，再左轉博愛街即達。</p>
+    <h3>大眾運輸</h3>
+    <p><b>高鐵接駁車</b>：高鐵新竹站客運轉運站第 5 月台搭「台元科技園區高鐵接駁車」直達園區（<a href="https://www.tyht-service.com.tw/service/ShuttleBusTimetable.htm" target="_blank" rel="noopener" style="color:var(--blue)">時刻表</a>）。</p>
+    <p><b>高鐵快捷公車</b>：第 3 月台搭乘，終點「竹北火車站」下車，步行約 3 分鐘。</p>
+    <p><b>台鐵</b>：竹北站下車，步行約 3 分鐘到南大門。</p>
+    <h3>臨時停車與卸貨（2024.4.1 起）</h3>
+    <p>訪客汽車由東、西、南、北大門訪客車道以車牌辨識進場，停入臨停車位，離場前到自動繳費機繳費（<a href="https://www.tyht-service.com.tw/service/file/Transportation.pdf" target="_blank" rel="noopener" style="color:var(--blue)">繳費機位置圖</a>）。</p>
+    <p>臨停：前 15 分鐘免費（須同門進出，不同門收 15 元）；超過 15 分鐘按半小時 15 元，超過半小時以 1 小時計，每小時 30 元。卸貨區（貨車、貨櫃、施工車輛等）：1 小時內離場免費，超過從進場起每小時 50 元，未滿 1 小時以 1 小時計。</p>
+    <div class="calc">
+      <label>車輛<select id="fT"><option value="v">訪客汽車</option><option value="l">卸貨／施工</option></select></label>
+      <label>停留（分鐘）<input id="fM" type="number" min="0" max="1440" value="45" inputmode="numeric"></label>
+      <label style="grid-column:1/-1;display:flex;gap:8px;align-items:center"><input id="fG" type="checkbox" checked style="width:18px;min-height:0;height:18px">同一大門進出</label>
+    </div>
+    <p style="margin-top:6px">試算費用 <span class="fee" id="fee">30</span> 元 <span class="note" id="feeN"></span></p>
+  </div>
+  <div class="card" id="addCard" data-tab="more">
+    <h2><span id="fTitle">新增廠戶</span> <small id="addMode"></small></h2>
+    <form class="form" id="tf" autocomplete="off">
+      <label>棟別 *<select id="tB" required></select></label>
+      <label>樓層<input id="tFl" maxlength="20" placeholder="例如 5樓-3"></label>
+      <label class="w">公司名稱 *<input id="tN" required maxlength="80" placeholder="例如 台元示範科技股份有限公司"></label>
+      <label class="w">英文名稱<input id="tEn" maxlength="120"></label>
+      <label>電話<input id="tPh" maxlength="30" inputmode="tel"></label>
+      <label>傳真<input id="tFx" maxlength="30" inputmode="tel"></label>
+      <label class="w">網站<input id="tW" maxlength="200" placeholder="https://"></label>
+      <label class="w">業務簡介<textarea id="tI" maxlength="400" placeholder="主要產品或服務"></textarea></label>
+      <div class="w row"><button class="go" type="submit" id="tSave">新增廠戶</button><button type="button" id="tCancel" hidden>取消編輯</button></div>
+    </form>
+    <p class="note" id="tMsg"></p>
+    <ul class="mine" id="mine"></ul>
+  </div>
+  <div class="card" data-tab="more">
+    <h2>人車流動</h2>
+    <div class="row"><button id="play" class="on">❚❚ 暫停</button>
+      <div class="seg">
+        <label><input type="radio" name="spd" value="1"><span>1×</span></label>
+        <label><input type="radio" name="spd" value="10" checked><span>10×</span></label>
+        <label><input type="radio" name="spd" value="30"><span>30×</span></label>
+        <label><input type="radio" name="spd" value="60"><span>60×</span></label>
+      </div></div>
+    <div class="sl"><span>時刻</span><input type="range" id="tod" min="0" max="23.75" step="0.25" value="7.75"><output id="todo">07:45</output></div>
+    <div class="row" style="gap:4px"><button data-t="7.5">早尖峰</button><button data-t="12">午休</button><button data-t="17.5">晚尖峰</button><button data-t="22">夜間</button></div>
+    <div class="stats" style="margin-top:10px">
+      <div><b id="sPop">0</b><span>園區內人數</span></div>
+      <div><b id="sVeh">0</b><span>路上車輛</span></div>
+      <div><b id="sPed">0</b><span>路上行人</span></div>
+    </div>
+    <table style="margin-top:10px"><thead><tr><th>出入口（每小時）</th><th>汽車</th><th>機車</th><th>行人</th></tr></thead><tbody id="gates"></tbody></table>
+  </div>
+  <div class="card" data-tab="more">
+    <h2>運具比例</h2>
+    <div class="sl"><span><i class="sw" style="background:var(--car)"></i> 汽車</span><input type="range" id="mCar" min="0" max="100" value="40"><output id="oCar">40%</output></div>
+    <div class="sl"><span><i class="sw" style="background:var(--moto)"></i> 機車</span><input type="range" id="mMoto" min="0" max="100" value="42"><output id="oMoto">42%</output></div>
+    <div class="sl"><span><i class="sw" style="background:var(--ped)"></i> 步行</span><input type="range" id="mWalk" min="0" max="100" value="18"><output id="oWalk">18%</output></div>
+    <p class="note" style="margin-top:2px">步行者由竹北火車站出發，汽車平均每車 1.2 人。</p>
+  </div>
+  <div class="card" data-tab="more">
+    <h2>顯示</h2>
+    <div class="chk">
+      <label><input type="checkbox" id="lCar" checked>汽車</label>
+      <label><input type="checkbox" id="lMoto" checked>機車</label>
+      <label><input type="checkbox" id="lPed" checked>行人</label>
+      <label><input type="checkbox" id="lBg" checked>外部道路車流</label>
+      <label><input type="checkbox" id="lHeat">流量熱度</label>
+    </div>
+    <div class="seg" style="margin-top:8px">
+      <label><input type="radio" name="size" value="1" checked><span>等比例尺寸</span></label>
+      <label><input type="radio" name="size" value="3"><span>放大 3 倍</span></label>
+    </div>
+    <div class="sl" style="margin-top:8px"><span>比例尺</span><input type="range" id="scl" min="0.8" max="1.6" step="0.05" value="1.15"><output id="sclo">1.15</output></div>
+    <p class="note">比例尺為每像素公尺數。原圖未標比例，依園區東西寬約 650 m 估算，可依實測調整，人車尺寸、速度與座標會隨之換算。園區總人數以約 2 萬人推估後，依各棟樓地板面積分配。</p>
+    <p class="note" id="srcNote"></p>
+  </div>
+</aside>
+</main>
+<nav class="tabs" id="tabs" aria-label="功能">
+  <button data-t2="find" class="on"><i>⌕</i>搜尋</button><button data-t2="nav"><i>➤</i>導航</button><button data-t2="go"><i>🅿</i>交通</button><button data-t2="more"><i>⋯</i>更多</button>
+</nav>
+<script>
+{
+const DATA={"c": [["A", "力林科技股份有限公司", "Power Forest Technology Corporation", "03-5525700", "03-5525710", "新竹縣竹北市台元街18號3樓-3", "3樓-3", "http://www.powerforest.com", "電源管理IC設計"], ["A", "信統科技股份有限公司", "SYSNIX CO., LTD.", "03-5601280", "03-5601281", "新竹縣竹北市台元街18號5樓-7", "5樓-7", "http://www.sysnix.com.tw", "光學系統分析、光學設計、光學檢測技術及設備開發"], ["A", "新穎生醫股份有限公司", "Bio Preventive Medicine Corp.", "03-5601816", "03-5601916", "新竹縣竹北市台元街18號6樓-1", "6樓-1", "http://www.bpmbiotech.com", "其他未分類專業、科學及技術服務(760999) 資料處理、網站代管及相關業務(631200) 自然及工程科學研究發展服務(721000) 綜合研究發展服務(723000)"], ["A", "澄毅半導體股份有限公司", "Makoto Semiconductor Co., LTD.", "03-5601865", "03-5601765", "新竹縣竹北市台元街18號6樓-11", "6樓-11", "http://www.makotosemi.com.tw", ""], ["A", "笙科電子股份有限公司", "AMICCOM Electronics Corporation.", "03-5601717", "035601715", "新竹縣竹北市台元街18號10樓", "10樓", "http://www.amiccom.com.tw", "IC設計"], ["B", "台灣迪恩士先端科技股份有限公司", "SCREEN FT Taiwan Co.,Ltd.", "03-5526277", "03-5526100", "新竹縣竹北市台元街20號2樓-1B", "2樓-1B", "http://www.screen-fttw.com.tw", "LCD生產設備(包括光阻塗布機、蝕刻機、剝離機、洗淨機、曝光機、檢測機等液晶製造設備)，機台之產銷、裝機、改造、維修及其零組件銷售。"], ["B", "利機企業(股)公司", "Niching Industrial Corporation", "03-6116888", "03-6116889", "新竹縣竹北市台元街20號2樓-2A", "2樓-2A", "http://www.niching.com.tw", "A.半導體製程相關材料與設備 ‧石英製品、特氣、拋光機、IPA乾燥機 ‧磁嘴、導線架、銅箔引線可繞式基板、覆晶封裝基板 ‧捲狀包裝帶、探針卡、氣體純化機、研磨與切割微粉 B.平面顯示器製程相關材料與設備 ‧特氣、拋光機、Chiller C.其他製程相關材料與設備 ‧微機電CPD二氧化碳乾燥機、工業軟體、單晶矽太陽能基板"], ["B", "美商泰瑞達(股)公司台灣分公司", "Teradyne Taiwan Ltd.", "03-5530808", "03-5530606", "新竹縣竹北市台元街20號3樓-1", "3樓-1", "http://www.teradyne.com", "美商泰瑞達股份有限公司是世界最大提供邏輯、射頻、類比、功率、混合訊號、和記憶體等高科技積體電路的測試設備，介面，應用工程及各項服務的供應商。泰瑞達所提供研發公司及半導體製造商完整的測試解決方案，涵蓋各式各樣並能廣泛地運用於資訊、通訊、消費性產品、及汽車、識別系統、網際網路等積體電路，在無論單獨包裝或如系統晶片(System On Chip-SOC) 的整合式包裝上亦是如此。"], ["B", "億力鑫系統科技股份有限公司", "ELS System Technology Co. LTD.", "03-5526880", "03-5526997", "新竹縣竹北市台元街20號6樓之1", "6樓之1", "http://www.els-tech.com.tw", "◎光電半導體黃光製程設備的製造生產 1.Semi-auto & Fully Auto Coater 2.Semi-auto & Fully Auto Aligner 3.Semi-auto & Fully Auto Developer 4.Fully Auto Stripper 5.Fully Auto Etcher 6.Fully Auto HP/CP ◎自動光學缺陷檢查設備的製造生產"], ["C", "美商科磊(股)公司台灣分公司", "KLA-Tencor Corporation", "03-5526128", "03-5526070", "新竹縣竹北市台元街22號1樓", "1樓", "http://www.kla-tencor.com", "半導體設備"], ["C", "易控機器人股份有限公司", "E-Con Automation Co., Ltd.", "03-5526755", "03-5526163", "新竹縣竹北市台元街22號3樓-2", "3樓-2", "http://www.e-con.com.tw", "代理YAMAHA、JANOME、DENSO之機械手臂、滑台 ‧YAMAHA：單軸電動缸、X-Y TABLE 、線性馬達 、天井式單軌搬運系統(OHT) ‧JANOME：桌上型ROBOT、4軸水平ROBOT、電子壓床 ‧DENSO：6軸垂直多關節機械手臂、LCD液晶面板取放機械手臂 ‧AGV：無人搬運車"], ["C", "鑫創科技股份有限公司", "Solid State System Co.,Ltd", "03-5526568", "03-5526560", "新竹縣竹北市台元街22號5樓-1", "5樓-1", "http://www.3system.com.tw", "Product Lines 1.IDE Flash Disk Controller 2.Compact Flash Card Controller 3.USB Flash Driver Controller 4.SD Card Controller 5.LBA NAND Flash Controller 6.USB Security Flash Controller 7.Mobile Audio Controller 8.USB Audio Controller 9.Solid State Disk (SSD) Controller 10.MEMS Microphone 11.Intellectual Property and Design Services"], ["C", "亞旭電腦(股)公司", "ASKEY Computer Corp.", "03-5526588", "03-5526589", "新竹縣竹北市台元街22號2樓-1、2", "2樓-1", "http://www.askey.com.tw", "著重生產數據機等通訊器材，如ADSL / Cable Modem / ADSL Router / Cable Router等"], ["D", "莘湜科技股份有限公司", "CSKT Inc", "03-5526123", "03-5526126", "新竹縣竹北市台元街26號1樓", "1樓", "http://www.csk.kr", "半導體附屬設備製造，銷售與售後服務"], ["D", "閎康科技(股)公司", "Materials Analysis Technology Inc.", "03-6116678", "03-6005883", "新竹縣竹北市台元街26號1樓-2", "1樓-2", "http://www.ma-tek.com", "Circuit Editing：FIB, Circuit Modification Sample Preparation：Polish, Decap, Delayer, Laser Cut, Laser Decap Structural Analysis：OM, SEM , TEM , FIB ,SRP, Optical Profiler, AFM Passive Voltage Contrast, IC Layout Image Elemental Analysis：EDX, SIMS, Auger"], ["D", "里華科技(股)公司", "Radiation Technology Co., Ltd", "03-6005799", "03-5526269", "新竹縣竹北市台元街26號4樓-12", "4樓-12", "http://www.raditech.com.tw", "1.全光譜橢圓儀 Spectroscopic Ellipsometer 2.全光譜反射儀 3.USB介面光譜儀 4.LCD色度、亮度視角量測儀、反應時間量測儀 5.全波長、單波長橢偏儀 6.8度擴散角全光譜反射儀(專為太陽能電池設計)"], ["D", "九驊科技(股)公司", "UMA Technology Inc.", "03-5526866", "03-5526867", "新竹縣竹北市台元街26號5樓-10", "5樓-10", "http://www.uma-tech.com.tw", "數位相機鏡頭檢測儀"], ["D", "五鈴光學(股)公司", "Isuzu Optics Corp.", "03-5526689", "03-5526796", "新竹縣竹北市台元街26號6樓-11", "6樓-11", "http://www.isuzuoptics.com", "顯微高光譜相機、多光譜系統 積分球、熱阻量測系統、配光曲線儀、CCD Camcra、分光輻射照度計、LED燈量產檢測系統 光學測量系統整合、軟體開發 均光陣列透鏡、光學非球面透鏡、濾光片之銷售、代理"], ["D", "奇裕企業(股)公司", "KROMAX INTERNATIONAL CORP.", "03-5526767", "03-5526565", "新竹縣竹北市台元街26號7樓-1", "7樓-1", "http://www.kromax.com", "半導體及TFT LCD相關設備、零件及耗材代理"], ["D", "陞麥國際工程股份有限公司", "Sunmax", "03-5526767", "03-5526565", "新竹縣竹北市台元街26號7樓-9", "7樓-9", "http://www.kromax.com", "機械批發業、安裝業 機械器具零售業 精密儀器批發業、零售業 電器批發業、零售業 國際貿易業"], ["E", "旭宇騰精密科技股份有限公司", "Asahi-Utou Technology Co., Ltd.", "03-5600662", "03-5600536", "新竹縣竹北市新竹縣竹北市台元街28號1樓-2", "1樓-2", "http://www.auth.com.tw", "1. 半導體二手相關設備機台買賣 2. 提供零組件維修及測試服務 3. 整機半導體機台維修及完修測試服務 4. 負責提供半導體設備、製程技術與諮詢服務"], ["E", "筑波科技(股)公司", "Advanced Comm. Engineering Solution Co., Ltd", "03-5525633", "03-6561379", "新竹縣竹北市台元街28號2樓-1", "2樓-1", "http://www.acesolution.com.tw", "電子儀器/WLAN測試整合 無線通信機械器材製造 精密儀器批發、零售、租賃 電子材料批發、零售 電子零組件製造"], ["E", "微窗科技(股)公司", "Silicon Video Systems, Inc.", "03-5525389", "03-5525395", "新竹縣竹北市台元街28號2樓-3", "2樓-3", "http://www.avitechvideo.com", "影像多視窗系統"], ["E", "台灣尼康精機(股)公司", "Nikon Precision Taiwan Ltd", "03-5525888", "03-5525857", "新竹縣竹北市台元街28號3樓-2", "3樓-2", "http://www.nikon.com", "半導體及FPD製造之微影設備的銷售及售後服務"], ["E", "台灣新思科技股份有限公司", "Synopsys Taiwan Co.,Ltd", "03-5525880", "(02) 2757-6009", "新竹縣竹北市台元街28號4樓-1", "4樓-1", "http://www.synopsys.com", "軟體開發、設計系統整合相關產業包括設計自動化工具"], ["E", "北宸科技(股)公司", "Polstar Technologies Inc.", "03-5525279", "03-5525269", "新竹縣竹北市台元街28號5樓-1", "5樓-1", "http://www.polstartech.com", "1.導航軟體 2.雲端圖資服務"], ["E", "上懿工程有限公司", "SUNYI", "03-5550738", "03-5551897", "新竹縣竹北市台元街28號5樓-3", "5樓-3", "http://www.sunyigroup.com.tw/index.html", "1.冷凍空調工程 2.水電工程 3.各樣空調設備保養維護"], ["E", "浤宇科技企業(股)公司", "Honyu Technology Corp.", "03-5525751", "03-5525753", "新竹縣竹北市台元街28號5樓-6", "5樓-6", "http://www.honyutech.com.tw", "HGD節能路燈、SkyBright高天井燈"], ["E", "英福康有限公司", "INFICON Company Limited", "03-5525828", "03-5525829", "新竹縣竹北市台元街28號6樓-1", "6樓-1", "http://www.inficon.com", "INFICON是真空元件及設備的領導製造廠商 主要產品包括：氦氣測漏儀、殘餘氣體分析儀、微粒偵測器、感測器整合分析系統、膜厚監控器以及各式真空壓力計及真空閥件等"], ["E", "亞太國際電子器材(股)公司", "Teltec Semiconductor Pacific (Taiwan) Ltd.", "03-5525333", "03-5525323", "新竹縣竹北市台元街28號6樓-6", "6樓-6", "http://www.tw.teltec.asia", "半導體、光電及光學設備 / 材料代理銷售及維修服務"], ["E", "尚澤光電股份有限公司", "OPTIMUM OPTOELECTRONICS CORP.", "03-5525211", "03-5525735", "新竹縣竹北市台元街28號6樓-9", "6樓-9", "http://www.lumenoptimum.com", "光電量測系統設計.製造 光電量測元件設計.製造 LED量測系統.量測元件 光偵測器 光功率偵測器 光感測器 積分球 無塵室微粒檢出機"], ["E", "晶隼科技股份有限公司", "FAVEPC Inc.", "03-5525838", "03-5525938", "新竹縣竹北市台元街28號6樓-11", "6樓-11", "http://www.favepc.com", "RFID IC Chip & RFID Tag"], ["E", "京業電子股份有限公司", "Gen Ye Electronics Co.,LTD", "03-5600583", "03-5600511", "新竹縣竹北市台元街28號7樓之2", "7樓之2", "http://www.genye.com.tw", "電子器材,電子設備批發"], ["E", "億而得微電子股份有限公司", "Yield Microelectronics Corp.", "03-5526035", "03-5526036", "新竹縣竹北市台元街28號7樓-2", "7樓-2", "http://www.ymc.com.tw", "1.MTP IP 2.EEPROM IP 3.EPROM IP"], ["E", "美商福達電子(股)公司台灣分公司", "FormFactor Intenational Inc., Taiwan Branch", "03-5525966", "03-5525967", "新竹縣竹北市台元街28號7樓-3", "7樓-3", "http://www.formfactor.com", "Probe card"], ["F", "洋基通運(股)公司", "DHL Taiwan Crop.", "03-5525959", "03-5525655", "新竹縣竹北市台元街30號1樓-1", "1樓-1", "http://www.dhl.com.tw", "國際快遞服務"], ["F", "新竹縣私立台元科技托兒所", "Tai Yuen Hi-Tech Nursery School", "03-6012865", "03-6012862", "新竹縣竹北市台元街30號1樓-2", "1樓-2", "http://www.taiyuen.tw", "以全語言資優教學為架構，全方位激發幼兒潛能，提昇幼兒獨立閱讀的能力。 孩子第二個家，注重幼兒人格教育的養成，提供完整而專業的保育服務。"], ["F", "美商思佳訊半導體有限公司台灣分公司", "Skyworks Solutions Worldwide, Inc. Taiwan Branch", "03-5525688", "03-5525656", "新竹縣竹北市台元街30號1樓-3", "1樓-3", "http://www.skyworksinc.com", "RF/PA IC for 無線通訊(WLAN and Handset)"], ["F", "協裕國際科技(股)公司", "J.E.T. Semi-con. International Taiwan Inc.", "03-5525666", "03-5525669", "新竹縣竹北市台元街30號3樓-2", "3樓-2", "http://globaljet.jp/", "半導體晶圓洗淨機台(Wet Station)之維修服務及相關零件銷售"], ["F", "千才科技(股)公司", "Liverage Technology Inc.", "03-5525268", "03-5525388", "新竹縣竹北市台元街30號3樓-3", "3樓-3", "http://www.liverage.com.tw", "1.Optical Communication Components, Modules and Systems. 2.LCD Monitor & TV 3.CCFL & LED"], ["F", "正源科技股份有限公司", "Yulon IT Solutions Inc.", "03-6005999", "03-6005966", "新竹縣竹北市台元街30號4樓-1", "4樓-1", "http://www.yulonitsolutions.com", "．資訊機房設施委外管理服務(IT Facility Management Services) ．數據網路服務(Network Services) ．虛擬主機服務(Virtual Hosting Services) ．資訊解決方案服務(IT Solution Services) ．電話節費服務(ISR Services)"], ["F", "台灣捷時雅電子材料股份有限公司", "JSR Electronic Materials Taiwan Co,Ltd", "03-6576600", "03-6576642", "新竹縣竹北市台元街30號5樓-1", "5樓-1", "http://www.jsr.co.jp", "半導體製程用化學機械研磨劑、洗淨劑"], ["F", "積佳半導體股份有限公司", "GSI Technology Taiwan Inc.", "03-5525345", "03-5525365", "新竹縣竹北市台元街30號6樓-1", "6樓-1", "http://www.gsitechnology.com", "1.電子零組件製造業(積體電路) 2.電子材料零售、批發 3.研究發展服務 4.資訊軟體服務 5.其他設計業"], ["F", "忠創科技股份有限公司", "ITC TECHNOLOGY TAIWAN CORPORATION", "03-5526999", "03-5526698", "新竹縣竹北市台元街30號6樓-3", "6樓-3", "http://www.itctw.com.tw", "半導體、液晶、太陽能等製造用設備機器、零件、材料及電腦軟體之進出口貿易及銷售業務、維修及售後服務"], ["I", "承測科技股份有限公司", "Cheetah Inspection Inc.", "03-5601830", "03-5601836", "新竹縣竹北市台元街32號1樓之2", "1樓之2", "http://www.cheetah-insp.com", "電子零組件/封測/半導體之檢測服務業"], ["I", "竹懋科技股份有限公司", "Chip Intogration Toch Co., Ltd", "03-5600628", "03-5600636", "新竹縣竹北市台元街32號2樓-3", "2樓-3", "http://www.citcorp.com.tw", "蕭特基二極體"], ["I", "富士金閥門(股)公司", "Fujikin Taiwan Incorporated", "03-5600300", "03-5600320", "新竹縣竹北市台元街32號3樓-1", "3樓-1", "http://www.fujikin.com.tw", "1.弁(閥門) 2.轉接頭 3.精密機器 4.流體制却機器"], ["I", "艾科半導體有限公司", "Ark HDPS Semiconductor Limited", "03-6578748", "03-6578748", "新竹縣竹北市台元街32號3樓-3", "3樓-3", "http://www.ark-semi.com", "1.高效能DC/DC解決方案 2.完全整合的 AC/DC 解決方案 3.專有功率元件–WingFET"], ["I", "精技電腦(股)公司", "Unitech electronics Co.,LTD", "03-5600399", "03-5600398", "新竹縣竹北市台元街32號3樓-5", "3樓-5", "http://www.unitech.com.tw", "1.科技產品通路營業務： (HP / Acer / Asus / Canon / view Sonic / IBM / BenQ / Nokia / Toshiba / Apple..) 2.資料收集產品之設計、製造及銷售 (工業PDA / Barcode Reader / 門禁系統 / RF無線傳輸系統)"], ["I", "視達威科技股份有限公司", "starvedia technology lnc.", "03-5600686", "03-5600696", "新竹縣竹北市台元街32號4樓-1", "4樓-1", "http://www.starvedia.com", "1.IP CAMERA 2.NAS DEVICE"], ["I", "新德科技(股)公司", "Neotec Semiconductor Ltd.", "03-5525989", "03-5525789", "新竹縣竹北市台元街32號4樓-3", "4樓-3", "http://www.neotec.com.tw", "1.Battery management IC： ‧Protection ICs ‧Fuel Gauge IC 2.LCD Controller & Driver ‧Charactex ‧Graphic"], ["I", "布魯克斯自動化(股)公司", "Brooks Automation Taiwan Co., Ltd.", "03-5525258", "03-5525255", "新竹縣竹北市台元街32號5樓-5", "5樓-5", "http://www.brooks.com", "Robot and pump"], ["I", "科盛科技(股)公司", "CoreTech System Co.,Ltd", "03-5600199", "03-5600181", "新竹縣竹北市台元街32號8樓-2", "8樓-2", "http://www.moldex3d.com", "Moldex 3D軟體開發"], ["J", "瞻誠科技股份有限公司", "Vision Advance Technology Inc", "03-5600156", "03-5600157", "新竹縣竹北市台元街36號3樓-1", "3樓-1", "http://www.vatek.com.tw", "多媒體相關積體電路設計銷售與應用服務 調變控制晶片，影像壓縮晶片"], ["J", "精拓科技股份有限公司", "Feature Integratlon Technology Inc.", "03-5600168", "03-5600166", "新竹縣竹北市台元街36號3樓-7", "3樓-7", "http://www.fintek.com.tw", "主要業務：IC設計、行銷、應用服務、銷售 主要產品：電源管理晶片、嵌入式微處理器及記憶體邏輯、介面控制器"], ["J", "台灣康法股份有限公司", "Camfil Taiwan Co,Ltd", "03-5600088", "03-5600016", "新竹縣竹北市台元街36號3樓-11", "3樓-11", "http://www.camfil.com", "空氣過濾產品設計、製造商"], ["J", "大可全創意股份有限公司", "Formosa Wireless Systems Corp.", "03-5600768", "03-5600786", "新竹縣竹北市台元街36號3樓-13", "3樓-13", "http://www.tw-wireless.com", "無線網路產品與規劃"], ["J", "思衛科技(股)公司", "Jetek Technology Corp.", "03-5526638", "03-5526637", "新竹縣竹北市台元街36號4樓-9", "4樓-9", "http://www.jetek.com.tw", "‧CMOS Image Sensor (CIS/CCD)影像感測器測試設備 ‧定焦/變焦鏡頭模組專用光源 ‧測試機(Tester)週邊相關設備 ‧半導體影像檢測設備(2D/3D BAG Ball Inspection /3D QFP/TSSOP Lead Inspection) ‧PCB/FPC/Substrate defeat inspection system ‧二手半導體設備維修、買賣 ‧半導體測試機台程式開發服務(Tester programming) ‧Probe Card / Load board / Socket board ‧GPIB Card / GPIB Cable (TAMS product Taiwan Agency)"], ["J", "正儀科技股份有限公司", "Jim-E Technology Corporation", "03-5600522", "03-5600238", "新竹縣竹北市台元街36號4樓之11", "4樓之11", "http://www.jim-e.com/#", "1.校正Calibration a.一般類儀器 b.半導體測試設備 c.高頻儀器(最高可達26.5G Hz) 2.維修Repair 各類電子量測儀器 3.其他Others 二手儀器買賣 Agilent4062 series,4070 series maintainence"], ["J", "荷商泰鑫半導體科技有限公司台灣分公司", "Teesing Taiwan LTD.", "03-5600560", "03-5600525", "新竹縣竹北市台元街36號4樓-15", "4樓-15", "http://www.teesing.tw/tw", "提供半導體設備、製程端與氣.液體相關之各種應用零組件.管子.閥門及系統"], ["J", "慧榮科技(股)公司", "Silicon Motion , Inc.", "03-5526888", "03-5526988", "新竹縣竹北市台元街36號8樓-1", "8樓-1", "http://www.siliconmotion.com", "1.快閃記憶卡控制晶片 2.USB2.0隨身碟/讀卡機控制晶片 3.MP3/JPEG控制晶片 4.可攜式繪圖晶片與處裡器 5.影像處理控制晶片"], ["J", "松翰科技(股)公司", "Sonix Technology Co.,Ltd", "03-5600888", "03-5600889", "新竹縣竹北市台元街36號10樓-1", "10樓-1", "http://www.sonix.com.tw", "‧微控制器IC ‧語音控制IC ‧影像控制IC ‧USB控制器IC"], ["K", "宜特科技股份有限公司", "Integrated Service Technology", "03-5799909", "03-5798828", "新竹縣竹北市台元街38號1樓", "1樓", "http://www.istgroup.com", "故障分析(FA)、可靠度驗證分析(RA)"], ["K", "台灣普迪飛半導體技術有限公司", "PDF Solutions inc.", "03-5600730", "03-5600729", "新竹縣竹北市台元街38號2樓-11", "2樓-11", "http://www.pdf.com", "根據不同客戶的不同需要進行實驗設計並定制測試芯片以幫助客戶捕獲並診斷芯片製程中存在的問題/尋找可改進的空間/等等"], ["K", "旭宇騰精密科技股份有限公司", "Asahi-Utou Technology Co., Ltd.", "03-5600662", "03-5600536", "新竹縣竹北市台元街38號4樓-8", "4樓-8", "http://www.auth.com.tw", "1. 半導體二手相關設備機台買賣 2. 提供零組件維修及測試服務 3. 整機半導體機台維修及完修測試服務 4. 負責提供半導體設備、製程技術與諮詢服務"], ["K", "日商松田產業股份有限公司台灣分公司", "Matsuda Sangyo Co.,Ltd Taiwan Branch", "03-5600008", "03-5600009", "新竹縣竹北市台元街38號6樓-1", "6樓-1", "http://www.matsuda-sangyo.co.jp", "首飾及貴金屬批發"], ["K", "晶呈科技股份有限公司", "Ingentec Corp.", "03-5600798", "03-5600797", "新竹縣竹北市台元街38號6樓-6", "6樓-6", "http://www.ingenteccorp.com", "代理半導體.FPD.太陽光電等相關產品"], ["K", "極特先進科技股份有限公司", "GT Advanced Technoloies Taiwan Co., Ltd.", "03-5600111", "03-5600333", "新竹縣竹北市台元街38號6樓-10", "6樓-10", "http://www.gtat.com", "提供太陽能產業中矽片.電池.元件和多晶矽生產設備和服務"], ["K", "中菲行國際物流股份有限公司", "DIMERCO EXPRESS Corporation", "03-5600608", "03-5600667", "新竹縣竹北市台元街38號7樓-1", "7樓-1", "http://www.dimerco.com", "貨運承攬"], ["O", "亞太國際電機股份有限公司", "KOKUSAI ELECTRIC ASIA PACIFIC CO., LTD.", "03-5285788", "03-5285758", "新竹縣竹北市台元一街1號1樓-2", "1樓-2", "http://www.hitachi-kokusai.co.jp", "半導體製造裝置"], ["O", "宏鑑法律事務所", "Chen & Lin Attorneys – at – Law", "03-5601860", "02-25147510", "新竹縣竹北市台元一街1號3樓-2", "3樓-2", "http://www.chenandlin.com", "法律服務、諮詢"], ["O", "英商戴樂格科技服務有限公司台灣分公司", "Dialog Semiconductor Operations Services Limited Taiwan Branch", "03-5452888", "03-5452858", "新竹縣竹北市台元一街1號7樓-1", "7樓-1", "http://www.diasemi.com", "IC設計"], ["O", "英屬開曼群島商世芯股份有限公司台灣分公司", "Alchip", "03-5601218", "03-5601238", "新竹縣竹北市台元一街1號11樓-1", "11樓-1", "http://www.alchip.com", "ASIC晶片設計服務"], ["O", "美商國際半導體產業有限公司台灣分公司", "SEMI Taiwan", "03-5601777", "03-5601555", "新竹縣竹北市台元一街1號11樓-2", "11樓-2", "http://www.semi.org", "SEMI是全球化的產業協會，致力於促進微電子、平面顯示器及太陽能光電等產業供應鏈的整體發展。會員涵括上述產業供應鏈中的製造、設備、材料與服務公司，是改善人類生活品質的核心驅動力。"], ["O", "日立先端科技股份有公司", "Hitachi High-Technologies Taiwan Corporation", "03-5601366", "03-5601377", "新竹縣竹北市台元一街1號12樓", "12樓", "http://www.hitachi-hitec.com", "半導體製造、液晶製造、生產系統、電子應用系統、IT解決方案、電子零組件、工業電子材料、半導體機台維修服務等。"], ["O", "鋐寶科技股份有限公司", "Compal Broadband Networks, Inc.", "03-5600066", "03-5600060", "新竹縣竹北市台元街1號13樓之1", "13樓之1", "http://www.icbn.com.tw", "Networking、Home Entertainment、Home security、Wireless Accessories"], ["M", "矽菱企業股份有限公司", "Selling-ware CO.,LTD.", "03-5601066", "03-5601077", "新竹縣竹北市台元一街5號1樓-6", "1樓-6", "http://www.sellingware.com.tw", "買賣半導體設備材料、TFT-LCD設備材料、太陽能設備"], ["M", "聯發科技股份有限公司", "MediaTek Inc.", "03-5670766", "03-5787610", "新竹縣竹北市台元一街5號5樓-1", "5樓-1", "http://www.mediatek.com", "IC設計"], ["M", "鈊創電子股份有限公司", "mCore Technology Corp.", "03-5601999", "03-5601998", "新竹縣竹北市台元一街5號6樓-2", "6樓-2", "http://www.mcore.com.tw", "Consumer / Audio / e-payment"], ["M", "力旺電子股份有限公司", "eMemory Technology Inc", "03-5601168", "03-5601169", "新竹縣竹北市台元一街5號8樓-1", "8樓-1", "http://www.ememory.com.tw", "崁入式非揮發性記憶體矽智財"], ["M", "力智電子股份有限公司", "UPI", "03-5601666", "03-5601888", "新竹縣竹北市台元一街5號9樓-1", "9樓-1", "http://www.upi-semi.com", "類比IC設計"], ["M", "互動寬頻科技(股)公司", "Ubee Interactive Corp.", "03-5600010", "03-5600017", "新竹縣竹北市台元一街5號10樓-1", "10樓-1", "http://www.ubeeinteractive.com", "1.有線通信機械器製造業 2.電信器材製造業 3.電信器材零售業"], ["M", "矽創電子(股)公司", "Sitronix Technology Corp.", "03-5526500", "03-5526501", "新竹縣竹北市台元一街5號11樓-1", "11樓-1", "http://www.sitronix.com.tw", "IC設計"], ["M", "富鼎先進電子股份有限公司", "Advanced Power Electronics Corp.", "03-6215899", "03-6515999", "新竹縣竹北市台元一街5號12樓-1", "12樓-1", "http://www.a-power.com.tw", "電子元件設計、積體電路設計、半導體設計"], ["Q", "宜特科技股份有限公司", "Integrated Service Technology", "03-5799909", "03-5798829", "新竹縣竹北市台元一街6號2樓-2", "2樓-2", "http://www.istgroup.com", "故障分析(FA)、可靠度驗證分析(RA)、材料分析(MA)"], ["Q", "安立知股份有限公司", "Anritsu Company, Inc.", "03-5601617", "03-5601618", "新竹縣竹北市台元一街6號3樓-1", "3樓-1", "http://www.anritsu.com.tw", "安立知儀器針對以下應用系統：LTE、W-CDMA/HSDPA/HSUPA、CDMA2000 1X/1xEV-DO、TD-SCDMA、GSM/GPRS/EDGE、Wi-Fi、Bluetooth、DVB-T/H、FTTx、DWDM等具備相關測試議器，計有：頻譜分析儀、網路分析儀、訊號產生器、無線通訊綜合測試儀、通訊協定分析儀、藍牙測試儀、數據品質分析儀、光時域反射儀及各類手持式分析儀。囊括商用、民生、國防等領域。"], ["Q", "台灣布魯克生命科學股份有限公司", "Bruker Taiwan, Co.Ltd.", "03-5601212", "03-5601060", "新竹縣竹北市台元一街6號3樓-2", "3樓-2", "http://www.bruker.com", "Metrology"], ["Q", "華氣社股份有限公司", "TAIKISHA LTD.", "03-5601661", "03-5601671", "新竹縣竹北市台元一街6號3樓之5", "3樓之5", "http://www.taikisha-group.com", "高科技產業無塵室廠房設備設計監造管理公司"], ["Q", "明陽半導體股份有限公司", "MY-SEMI INC.", "03-5601668", "03-5601600", "新竹縣竹北市台元一街6號5樓-5", "5樓-5", "http://www.my-semi.com.tw", "IC DESIGN"], ["Q", "台灣愛思開海力士科技有限公司", "SK Hynix memory solutions Taiwan", "03-5432300", "03-5432322", "新竹縣竹北市台元一街6號6樓-1", "6樓-1", "http://www.skhynix.com", "半導體研發業"], ["Q", "智勝科技股份有限公司", "IV Technologies Co.,Ltd.", "04-23505033", "04-23596368", "新竹縣竹北市台元一街6號7樓-6", "7樓-6", "http://www.ivt.com.tw", "CMP PAD 研磨墊產品，SOFT PAD拋光墊產品，CMP周邊耗材商品"], ["P", "德商世創電子材料(股)台灣分公司", "Siltronic AG, Taiwan Branch", "03-5525678", "03-5525602", "新竹縣竹北市台元一街8號8樓-1", "8樓-1", "http://www.siltronic.com", "1.高純度矽產品,矽酮產品,矽晶圓產品之進出口業務 2.前項產品之經銷及買賣業務 3.電子零組件製造業 4.電子材料批發及零售業 5.國際貿易業 6.其化工商服務業(半導體之研發)"], ["P", "Airgain", "Airgain,Inc", "03-5601522", "03-5601526", "新竹縣竹北市台元一街8號2樓-7", "2樓-7", "http://www.airgain.com", "Custom Antenna Design Intergration Services Proprietary OTA Testing"], ["P", "新能科技股份有限公司", "Synerg Integration Technology, Inc.", "03-5601800", "03-5601811", "新竹縣竹北市台元一街8號3樓-1", "3樓-1", "http://www.e-synergy.com.tw", "軟體研發、ICM軟體系統"], ["P", "尚鈦光電科技股份有限公司", "SUN-OPTO", "03-5525865", "03-5525699", "新竹縣竹北市台元一街8號3樓-9", "3樓-9", "http://www.sun-opto.com", "LCD/LED設備材料、無塵防靜電耗材、Kalrez密封材料"], ["P", "馳偉電子(股)公司", "A-COM International Co., Ltd.", "03-5525825", "03-5525823", "新竹縣竹北市台元一街8號3樓-12", "3樓-12", "http://www.a-com.com.tw", "‧Semiconductor ‧System ‧TFT-LCD Solution Provider. ‧MXIC-Flash ‧BSI-L.P.SRAM ‧ESMT-SDRAM ‧GTIME-LCD Driver,IA Solution. ‧Megachips-DSC DSP,MPEG-4 mobile phone device."], ["P", "凌網科技股份有限公司", "HYWEB TECHNOLOGY CO.,LTD", "03-5601296", "03-5601297", "新竹縣竹北市台元一街8號5樓-6", "5樓-6", "http://www.hyweb.com.tw", "Testing Solution"], ["P", "南宜國際材料有限公司", "Sinmat Technology Corporation", "03-5601270", "03-5601290", "新竹縣竹北市台元一街8號6樓-1", "6樓-1", "http://www.sinmat.com.tw", "專業設備零組件供應商： CEMA Ceramic Bearing 特殊環境應用軸承 Entegris 液態/氣態PFA Filter、Fitting Greene Tweed 密封件Oring PVD 蒸鍍材料、濺鍍靶材 GAVISH 藍寶石光學元件 Fenwal 警報設備"], ["P", "瑞佑科技股份有限公司", "RAIO Technology Inc.", "03-5637888", "03-5601166", "新竹縣竹北市台元一街8號6樓-5", "6樓-5", "http://www.raio.com.tw", "LCD Controller/Driver Ics"], ["P", "笙泉科技股份有限公司", "Megawin", "03-5601501", "03-5601510", "新竹縣竹北市台元一街8號7樓-1", "7樓-1", "http://www.megawin.com.tw", "IC設計"], ["P", "立錡科技(股)公司", "Richtek Technology Corporation", "03-5526789", "03-5526611", "新竹縣竹北市台元一街8號14樓", "14樓", "http://www.richtek.com", "立錡科技為專業之類比IC設計公司，提供全方位的電源管理方案，產品應用遍及所有 3C 領域，公司主要的產品涵蓋： ‧Power Conversion ICs - Linear Regulators, DC/DC converter controllers…; ‧Power Management ICs - Linear/ACPI Controllers, Battery Chargers…; ‧Power Protection ICs - Power/USB Switches, Battery Protectors…; ‧Drivers/Amplifiers-Class AB Amplifiers, FET Drivers...;"], ["S", "艾克爾國際科技股份有限公司", "Amkor Technology Taiwan", "03-5982000", "03-5601269", "新竹縣竹北市台元二街1號3樓-1", "3樓-1", "http://www.amkor.com/", "半導體封裝測試"], ["S", "速碼波科技股份有限公司", "Smart Approach Co., Ltd.", "03-5601363", "03-5601361", "新竹縣竹北市台元二街1號3樓-5", "3樓-5", "http://www.smart-approach.com.tw/", "專業無線通訊全方位產品、整合相關應用方案，從產品研發設計/生產及品質管理/具競爭力價格，是客製化一站式通訊(One Stop)解決方案專家。為OBM/ODM/OEM客戶提供完整專業、多元的RFID/NFC整合方案、無線充電整合方案與超寬頻 (UWB) 、客製化天線、RF連接器通訊方案。"], ["U", "汎銓科技股份有限公司", "MSSCORP CO., LTD", "03-6663298", "03-6663190", "新竹縣竹北市台元二街8號2樓-8", "2樓-8", "http://www.msscorps.com", "材料分析/IC電路修補/故障分析/化性工程分析"], ["U", "台灣新思科技股份有限公司", "Synopsys Taiwan Co., Ltd", "03-5794567", "03-5799000", "新竹縣竹北市台元二街8號5樓-1", "5樓-1", "http://www.synopsys.com", "軟體開發、設計系統整合相關產業包括設計自動化工具"], ["U", "旅趣生活有限公司", "Departure International CO.,LTD", "02-22995155", "02-22995488", "新竹縣竹北市台元二街8號6樓-2", "6樓-2", "http://departure-travel.com.tw", "行李箱、背包"], ["U", "晶宏半導體股份有限公司", "ULTRACHIP.INC", "03-5525358", "03-5525368", "新竹縣竹北市台元街二街8號7樓之1", "7樓之1", "http://www.ultrachip.com", "LCD Driver IC,Power Management IC及其他Mixed Signal IC及相關半導體產品之設計行銷"], ["U", "超炫科技股份有限公司", "UltraDisplay Inc.", "03-5601553", "03-5601563", "新竹縣竹北市台元二街8號7樓之8", "7樓之8", "http://www.ultradisplay.com.tw", "AMOLED及PMOLED顯示驅動晶片之設計及行銷"], ["V", "聯詠科技股份有限公司", "NOVATEK", "03-5001889", "03-5656100", "新竹縣竹北市台元二街9號", "", "http://www.novatek.com.tw", "IC設計"], ["X", "台灣穎傳科技股份有限公司", "Intraco Taiwan Corporation", "03-5526060", "03-5526161", "新竹縣竹北市台元二街10號4樓-1", "4樓-1", "http://www.itc.com.tw", "機械設備製造業 污染防治設備製造業 發電、輸電、配電機械製造業 電腦及其週邊設備製造業 機械安裝業 電腦設備安裝業 機械批發業 電腦及事務性機器設備批發業 污染防治設備批發業 電子材料批發業 國際貿易業"], ["X", "波色科技股份有限公司", "iboson technology Co., Ltd", "03-6561178", "03-6563178", "新竹縣竹北市台元二街10號4樓-3", "4樓-3", "http://i-boson.com/", "GRT-110/MPRT/客製化量測系統/車用顯示量測/ARHUD/Admesy代理"], ["X", "必恩威亞太有限公司", "PNY Technologies Asia Pacific Limited", "03-5601111", "03-5601176", "新竹縣竹北市台元二街10號5樓-8", "5樓-8", "http://www.pny.com.tw", "Computer memory upgrade modules Flash memonry,Flash peripberals and graphic"], ["X", "香港商新思國際科技有限公司台灣分公司", "Synaptics Hong Kong Limited, Taiwan Brach", "02-87528200", "02-87525702", "新竹縣竹北市台元二街10號11樓-8", "11樓-8", "http://www.synaptics.com", "．手機觸控面板 ．電子零組件批發"]], "p": {"A": "台元街18號 (A棟)", "B": "台元街20號 (B棟)", "C": "台元街22號 (C棟)", "D": "台元街26號 (D棟)", "E": "台元街28號 (E棟)", "F": "台元街30號 (F棟)", "I": "台元街32號 (I棟)", "J": "台元街36號 (J棟)", "K": "台元街38號 (K棟)", "O": "台元一街1號 (O棟)", "M": "台元一街5號 (M棟)", "Q": "台元一街6號 (Q棟)", "P": "台元一街8號 (P棟)", "S": "台元二街1號 (S棟)", "U": "台元二街6號-8號 (U棟)", "V": "台元二街9號 (V棟)", "X": "台元二街10號 (X棟)", "Y": "台元二街12號 (Y棟)"}, "src": "https://www.tyht-service.com.tw/service/company/default.asp", "date": "2026-12-03"};
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d'),fig=$('fig'),tip=$('tip');
+let S=1.15;               // meters per map px
+const MW=680,MH=600,CEN=[330,270],LAT0=24.84325,LNG0=121.015361;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('zh-TW');
+
+/* ---------- network ---------- */
+const P={zN0:[48,-20],zN1:[48,40],zW:[48,300],zS1:[48,482],zSan:[48,535],zG:[48,570],zS0:[48,620],
+y0:[72,-20],y2:[72,45],p1:[112,27],p2:[465,25],p3:[560,62],h0:[605,-20],h1:[605,92],h2:[605,125],h3:[605,420],h4:[605,535],h5:[605,570],h6:[605,620],
+e1:[560,95],wb:[548,300],zs3:[548,430],zs0:[80,505],zs1:[178,497],zs2:[580,424],zsE:[700,416],sa1:[80,535],sa2:[580,535],xg:[580,570],
+g0:[-20,570],bo3:[80,570],g1:[700,570],bo0:[80,300],bo1:[80,482],ng0:[132,96],
+NG:[178,124],EG:[528,104],WG:[96,298],SG:[178,488],t1:[178,200],t2:[178,298],t3:[178,400],
+a1:[230,138],a2:[300,140],a3:[400,138],a4:[470,134],RB:[497,128],b1:[300,195],b2:[478,195],c1:[478,158],c2:[478,255],c3:[478,300],d1:[300,262],d2:[390,282],
+st:[28,482],s1:[62,482]};
+const E=[];
+const add=(s,k)=>s.trim().split(/\s+/).forEach(p=>{const[a,b]=p.split('-');E.push({a,b,k})});
+add(`zN0-zN1 zN1-zW zW-zS1 zS1-zSan zSan-zG zG-zS0 y0-y2 y2-p1 p1-p2 p2-p3 p3-h2 h0-h1 h1-h2 h2-h3 h3-h4 h4-h5 h5-h6
+e1-h1 e1-wb wb-zs3 zs0-zs1 zs1-zs3 zs3-zs2 zs2-h3 h3-zsE zSan-sa1 sa1-sa2 zs2-sa2 sa2-xg g0-zG zG-bo3 bo3-xg xg-h5 h5-g1
+zW-bo0 bo0-bo1 bo1-zs0 zs0-sa1 sa1-bo3 y2-ng0 ng0-NG EG-e1 WG-bo0 SG-zs1`,'ext');
+add(`NG-t1 t1-t2 t2-t3 t3-SG WG-t2 NG-a1 a1-a2 a2-a3 a3-a4 a4-RB RB-EG a2-b1 b1-b2 RB-c1 c1-b2 b2-c2 c2-c3 b1-d1 d1-d2 d2-c2`,'int');
+add(`st-s1 s1-bo1`,'walk');
+const GATES={NG:'北大門',EG:'東大門',WG:'西大門',SG:'南大門'};
+const RN={'台元街':'NG-t1 t1-t2 t2-t3 t3-SG','西大門聯絡道':'WG-t2','台元一街':'NG-a1 a1-a2 a2-a3 a3-a4 a4-RB','東大門聯絡道':'RB-EG','台元二街':'a2-b1 b1-b2 RB-c1 c1-b2 b2-c2 c2-c3 b1-d1 d1-d2 d2-c2',
+ '博愛街':'zW-bo0 bo0-bo1 bo1-zs0 zs0-sa1 sa1-bo3 WG-bo0','中山路':'zs0-zs1 zs1-zs3 zs3-zs2 zs2-h3 h3-zsE SG-zs1','三民路':'zSan-sa1 sa1-sa2','車站步道':'st-s1 s1-bo1','中華路':'zN0-zN1 zN1-zW zW-zS1 zS1-zSan zSan-zG zG-zS0','縣政二路':'zs2-sa2 sa2-xg','光明六路':'g0-zG zG-bo3 bo3-xg xg-h5 h5-g1','環北路':'h0-h1 h1-h2 h2-h3 h3-h4 h4-h5 h5-h6','沿河街':'y0-y2 y2-ng0 ng0-NG','惇譽街':'e1-wb wb-zs3'};
+const RNM={};for(const[n,l]of Object.entries(RN))l.split(' ').forEach(k=>RNM[k]=n);
+E.forEach(e=>e.n=RNM[e.a+'-'+e.b]||'園區道路');
+
+const B=[['F','No.30',112,195,44,52],['E','No.28',132,252,36,40],['D','No.26',102,315,40,48],['C','No.22',118,372,42,40],['B','No.20',108,418,42,36],['A','No.18',95,458,52,40],
+['I','No.32',228,82,40,42],['J','No.36',270,82,44,42],['K','No.38',316,88,40,36],['P','No.8',370,84,32,42],['Q','No.6',406,84,32,42],['五期會館','No.2',442,92,34,26,'r'],
+['二期會館','No.34',212,152,62,34,'r'],['L','No.7',308,150,34,36],['M','No.5',346,150,44,36],['三期會館','No.3',394,154,36,30,'r'],['O','No.1',434,150,34,36],
+['S','No.1',488,166,34,42],['T','No.3',490,212,30,38],['八期會館','No.7',482,256,36,28,'r'],
+['Z','No.16',308,205,30,34],['九期營運中心','',344,203,48,22,'r'],['Y','No.12',326,230,34,28],['X','No.10',366,230,34,30],['U','No.8',418,210,42,48],['V','No.9',414,300,54,38]]
+.map(([id,no,x,y,w,h,k])=>({id,no,x,y,w,h,k:k||'b',fl:k?3:6}));
+const BY={};B.forEach(b=>BY[b.id]=b);
+const TOTAL=20000;
+const STORES=[["D", "全家便利商店 竹北金台元店", "便利商店", "台元街26-8號（一期會館）", "03-5526080", "07:00-21:00", "日系連鎖便利商店", ""], ["D", "長鮮舒肥廚房", "餐飲", "台元街26-6號（一期會館）", "0935-671517", "11:00-19:30", "舒肥低溫與法式料理，平價健康", ""], ["D", "品圓", "餐飲", "台元街26號2樓", "", "11:30-13:30,17:30-19:30", "新鮮食材、少調味的麵食與簡餐", ""], ["D", "皇樓燒臘", "餐飲", "台元街26號2樓", "0912-544-518", "11:30-13:30,17:30-19:30", "港式燒臘，每日限量", ""], ["D", "三喜屋", "餐飲", "台元街26號2樓", "0975-896-817", "11:30-13:30,17:30-19:30", "日式咖哩，炸豬排、雞排、魚排", ""], ["D", "SUBWAY 台元一店", "餐飲", "台元街26-11號1樓", "03-552-6599", "08:00-19:00", "潛艇堡", ""], ["D", "7-Eleven 新台元門市", "便利商店", "台元街26-5號1樓", "03-552-6713", "07:00-21:00", "便利商店、ibon", ""], ["D", "彰化銀行竹北分行", "銀行", "台元街26-3號1樓", "03-5526898", "", "存提款、ATM、外匯、企業與個人貸款", "官網未列營業時間"], ["D", "cama cafe 台元科技店", "咖啡", "台元街26-9號之2", "(03)5525281", "07:30-18:00", "自家烘焙咖啡", "一期與八期頁面都列有此店，八期頁面公告 2026/09/01 遷移門市，請以現場為準"], ["F", "台元科技幼兒園", "托育", "台元街30-2號1樓", "03-6012865", "", "2 至 6 歲幼兒園，門禁管制，設營養師", "官網未列營業時間"], ["二期會館", "星巴克 台元門市", "咖啡", "台元街34號（二期會館）", "03-560-0516", "07:30-20:00", "咖啡", "實際時間以星巴克官方公告為準"], ["二期會館", "鼎豐園", "餐飲", "台元街34號（二期會館）", "03-560-0065", "11:30-13:30,17:30-19:30", "麵食、湯品、炒飯", ""], ["二期會館", "OK Mart 台元第一門市", "便利商店", "台元街34號（二期會館）", "03-560-0538", "07:00-21:00", "便利商店、代收繳費", ""], ["二期會館", "牛四兩", "餐飲", "台元街34號（二期會館）", "", "11:30-13:30,17:30-19:30", "牛肉麵", "2026/05/18 開幕"], ["二期會館", "好呷味食堂", "餐飲", "台元街34號（二期會館）", "(03)560-0754", "11:30-13:30,17:30-19:30", "在地新鮮食材料理", ""], ["L", "三商巧福", "餐飲", "台元一街7號（三期 Food Center）", "03-560-1042", "11:30-13:30,17:30-19:30", "牛肉麵", ""], ["L", "八方雲集", "餐飲", "台元一街7號（三期 Food Center）", "03-560-1216", "11:30-13:30,17:30-19:30", "水餃、鍋貼", ""], ["L", "韓國館", "餐飲", "台元一街7號（三期 Food Center）", "03-560-1248", "11:30-13:30,17:30-19:30", "韓式料理", ""], ["L", "妙蓮素食", "餐飲", "台元一街7號（三期 Food Center）", "03-560-1036", "11:30-13:30,17:30-19:30", "素食自助餐", ""], ["L", "榮茂魯肉飯", "餐飲", "台元一街7號（三期 Food Center）", "", "11:30-13:30,17:30-19:30", "魯肉飯、魚丸湯、排骨湯", ""], ["L", "炸雞大獅", "餐飲", "台元一街7號（三期 Food Center）", "03-560-1990", "11:30-13:30,17:30-19:30", "台式炸雞", ""], ["L", "金雲大餛飩", "餐飲", "台元一街7號（三期 Food Center）", "03-560-1680", "11:30-13:30,17:30-19:30", "餛飩、麵食", ""], ["L", "The Greenery蔬坊", "餐飲", "台元一街7號（三期 Food Center）", "0916-074-380", "11:30-19:30", "沙拉、帕尼尼、湯品", ""], ["L", "85度C 竹北台元店", "咖啡", "台元一街7號（三期 Food Center）", "03-560-1331", "08:00-19:30", "咖啡、蛋糕、烘焙", ""], ["三期會館", "SUBWAY 台元店", "餐飲", "台元一街3號之1（三期文化會館）", "03-560-1186", "07:30-20:30", "潛艇堡", "週末可包場預約"], ["三期會館", "OK Mart 台元第二門市", "便利商店", "台元一街3號（三期文化會館）", "03-560-1255", "07:00-21:00", "便利商店、代收繳費", ""], ["三期會館", "萃茶風大享食", "餐飲", "台元一街3號（三期文化會館）", "03-560-1557", "11:00-19:00", "丼飯、烏龍麵、手搖茶", ""], ["五期會館", "SABROSA 花園餐廳", "餐飲", "台元一街2號（五期會館）", "03-560-1898", "11:00-14:00", "花園餐廳，商務午餐、會議點心、外燴", "不供應晚餐"], ["五期會館", "星巴克 台元二門市", "咖啡", "台元一街2號（五期會館）", "03-560-1780", "07:30-17:30", "咖啡", "實際時間以星巴克官方公告為準"], ["S", "7-Eleven 文元門市", "便利商店", "台元二街1號1樓", "03-560-1747", "07:00-21:00", "便利商店、ibon", ""], ["S", "五花馬水餃館", "餐飲", "台元二街1號2樓", "03-560-1891", "11:30-13:30,17:30-19:30", "水餃、麵食", ""], ["八期會館", "梁社漢排骨", "餐飲", "台元二街7號1樓（八期會館）", "03-656-1538", "11:30-13:30,17:30-19:30", "排骨便當", ""], ["八期會館", "熊禾屋日式咖哩", "餐飲", "台元二街7號1樓（八期會館）", "03-656-5116", "11:30-13:30,17:30-19:30", "日式咖哩、定食", ""], ["八期會館", "八方雲集 八期店", "餐飲", "台元二街7號1樓（八期會館）", "03-656-1228", "11:30-13:30,17:30-19:30", "水餃、鍋貼、麵食", ""], ["八期會館", "Y.C食堂", "餐飲", "台元二街7號1樓（八期會館）", "", "11:30-13:30,17:30-19:30", "米粉湯，大骨湯頭", "2026/04/07 開幕"], ["八期會館", "cama cafe 台元科技店（八期）", "咖啡", "台元二街7號1樓（八期會館）", "(03)5525281", "07:30-18:30", "自家烘焙咖啡", "頁面公告 2026/09/01 遷移門市，請以現場為準"], ["V", "全家便利商店 竹北聯詠店", "便利商店", "台元二街9號1樓（V棟）", "03-656-2880", "07:30-19:30", "便利商店", ""], ["Z", "吉時光餐盒", "餐飲", "台元二街16號1樓（九期 Z 棟）", "03-555-0383", "11:30-13:30,17:30-19:30", "少油低卡餐盒", "2026/05/11 開幕"], ["Z", "滝禾製麵所", "餐飲", "台元二街16號1樓（九期 Z 棟）", "03-552-9542", "11:30-13:30,17:30-19:30", "豚骨、雞白湯拉麵", ""], ["Z", "第一香", "餐飲", "台元二街16號1樓（九期 Z 棟）", "03-553-2535", "11:30-13:30,17:30-19:30", "台式羹湯", "2026/05/04 開幕"], ["Z", "四海遊龍", "餐飲", "台元二街16號1樓（九期 Z 棟）", "03-552-7282", "11:30-13:30,17:30-19:30", "連鎖鍋貼、麵食", ""], ["Z", "豐米便當", "餐飲", "台元二街16號1樓（九期 Z 棟）", "03-552-0530", "11:30-13:30,17:30-19:30", "傳統便當", ""], ["Z", "7-Eleven 竹元門市", "便利商店", "台元二街16號1樓（九期 Z 棟）", "(03)5554548", "08:00-21:00", "便利商店、ibon", ""]];
+const CO=DATA.c.map(([b,name,en,phone,fax,addr,floor,web,intro],i)=>({i,b,name,en,phone,fax,addr,floor,web,intro,key:(name+' '+en+' '+intro+' '+b+'棟 '+addr).toLowerCase()}));
+let COA=CO;B.forEach(b=>b.cos=CO.filter(c=>c.b===b.id));
+const coBy=i=>COA.find(c=>String(c.i)===String(i));
+const ST=STORES.map(([b,name,cat,addr,phone,hours,desc,note],i)=>({i,b,name,cat,addr,phone,hours,desc,note,key:(name+' '+cat+' '+desc+' '+addr+' 店家 '+(cat==='餐飲'||cat==='咖啡'?'美食 餐廳':'')).toLowerCase()}));
+const HALLS={D:{name:'一期豪華商務會館',addr:'台元街26號（管理服務中心在會館 2 樓）',fl:[['1F 商務・展示','展示中心（挑高十米以上）、彰化銀行、郵務代辦所、便利商店與餐飲'],['2F 會議・餐廳','員工餐廳、一期管理服務中心、VIP 貴賓室、劇場式會議中心、多功能會議室'],['3F 運動健身中心（一館）','健身區、有氧教室、拳擊室、桌球室、撞球室、重訓區、蒸氣室與烤箱']]},
+ '二期會館':{name:'二期運動休閒會館',addr:'台元街34號',fl:[['1F','運動健身中心櫃檯、室內溫水游泳池、綜合球場、星巴克、Mini Mart（OK 便利商店、好呷味食堂、鼎豐園等）、二期管理服務中心、郵務代辦所'],['2F','電動遊戲區、撞球區、健身區、壁球室、高爾夫推桿練習區、觀景茶座'],['戶外','四季花園、籃網球場、戶外茶座、養生 SPA 池']]},
+ '三期會館':{name:'三期文化展覽會館',addr:'台元一街3號',fl:[['1F','文化廳（羅馬劇場式，約 140 坪、300 席）、SUBWAY、OK Mart、萃茶風大享食'],['2F','多功能會議室（約 46 坪、60 人）、宴會廳']],extra:'可辦藝文表演、產品發表、商務會議與宴會'},
+ '五期會館':{name:'五期名仕健身會館',addr:'台元一街2號',fl:[['1F','管理服務中心、運動健身中心櫃檯、健身區、有氧教室、會員專區、SABROSA 花園餐廳、星巴克台元二門市、陽光花園'],['2F','複合式羽球場、舞台區／桌球、貴賓休息室']],extra:'室內外約 600 坪；大型有氧教室與羽球場可租借，可容納千人晚會'},
+ '八期會館':{name:'八期W會館',addr:'台元二街7號',fl:[['1F 商務・餐廳','八期管理服務中心／郵務代辦所、美食廣場、cama café'],['2F 運動健身中心（W館）','健身櫃台、伸展區、心肺區、重訓區、槓片區、TRX、更衣室、休息區']]},
+ '九期營運中心':{name:'九期會展中心',addr:'',fl:[]}};
+const VN=[['D','一期展示中心','1F','挑高十米以上，可組合式活動展示'],['D','一期劇場式會議中心','2F',''],['D','一期多功能會議室','2F',''],['D','一期VIP貴賓室','2F',''],
+ ['二期會館','二期四季花園','戶外',''],['三期會館','三期文化廳','1F','約 140 坪，300 席，羅馬劇場式'],['三期會館','三期多功能會議室','2F','約 46 坪，60 人'],
+ ['五期會館','五期大型有氧教室與羽球場','1F／2F','可租借，可容納千人晚會'],['','七期聯誼會所','','配置圖上未標示位置'],['九期營運中心','九期會展中心','','']]
+ .map(([b,name,fl,desc],i)=>({i,b,name,fl,desc,key:(name+' '+desc+' 會議室 會議 場地 會館 '+(HALLS[b]?HALLS[b].name:'')).toLowerCase()}));
+B.forEach(b=>{b.sts=ST.filter(x=>x.b===b.id);b.vns=VN.filter(x=>x.b===b.id);b.hall=HALLS[b.id]});
+function openNow(h){if(!h)return null;const d=new Date(),wd=d.getDay();if(wd===0||wd===6)return false;const m=d.getHours()*60+d.getMinutes();
+  return h.split(',').some(r=>{const[a,b]=r.split('-').map(x=>{const[hh,mm]=x.split(':');return hh*60+ +mm});return m>=a&&m<b})}
+const hrsTxt=h=>h?'週一至五 '+h.replace(/,/g,'、').replace(/-/g,'–'):'官網未列';
+
+B.forEach((b,i)=>{const cx=b.x+b.w/2,cy=b.y+b.h/2;let best=null;
+  E.forEach((e,j)=>{if(e.k!=='int')return;const A=P[e.a],C=P[e.b],dx=C[0]-A[0],dy=C[1]-A[1];
+    let t=((cx-A[0])*dx+(cy-A[1])*dy)/(dx*dx+dy*dy);t=Math.max(.1,Math.min(.9,t));
+    const x=A[0]+dx*t,y=A[1]+dy*t,d=Math.hypot(cx-x,cy-y);if(!best||d<best.d)best={d,j,x,y}});
+  const id='bk'+i,e=E[best.j];P[id]=[best.x,best.y];b.node=id;
+  E.splice(best.j,1,{a:e.a,b:id,k:'int',n:e.n},{a:id,b:e.b,k:'int',n:e.n});});
+
+const adj={},EM={};
+E.forEach(e=>{const A=P[e.a],C=P[e.b];e.len=Math.hypot(C[0]-A[0],C[1]-A[1]);e.flow=0;
+  (adj[e.a]=adj[e.a]||[]).push({to:e.b,e});(adj[e.b]=adj[e.b]||[]).push({to:e.a,e});EM[e.a+'>'+e.b]=e;EM[e.b+'>'+e.a]=e;});
+const VMAX={ext:{c:13.9,s:12.5,p:1.35},int:{c:8.3,s:8.3,p:1.35},walk:{c:0,s:0,p:1.35}};
+const allow={car:k=>k!=='walk',bg:k=>k==='ext',walk:()=>true};
+const cache={};
+function route(a,b,mode){const key=a+'|'+b+'|'+mode;if(cache[key])return cache[key];
+  const d={[a]:0},prev={},done=new Set(),q=[[0,a]];
+  while(q.length){q.sort((x,y)=>x[0]-y[0]);const[dist,u]=q.shift();if(done.has(u))continue;done.add(u);if(u===b)break;
+    for(const{to,e}of adj[u]||[]){if(!allow[mode](e.k))continue;
+      const nd=dist+e.len/(mode==='walk'?1:VMAX[e.k].c);if(d[to]===undefined||nd<d[to]){d[to]=nd;prev[to]=u;q.push([nd,to])}}}
+  if(d[b]===undefined)return null;const path=[b];while(path[0]!==a)path.unshift(prev[path[0]]);return cache[key]=path;}
+
+/* ---------- demand ---------- */
+const g=(t,m,s)=>Math.exp(-.5*((t-m)/s)**2)/(s*2.5066);
+const inD=t=>.80*g(t,8.1,.55)+.10*g(t,13.2,.25)+.06*g(t,20.4,.5)+.04/24;
+const outD=t=>.74*g(t,17.9,.75)+.10*g(t,12.1,.25)+.06*g(t,8.2,.5)+.10/24;
+const bgRate=t=>.25+1.6*(g(t,8,1.1)+g(t,18,1.3));
+const ORIG=[['zN0',1],['zS0',1],['h0',1.2],['h6',1.6],['g0',.7],['g1',.8],['zsE',1],['y0',.4]];
+const EXTEND=ORIG.map(o=>o[0]);
+const pick=list=>{let r=Math.random()*list.reduce((s,x)=>s+x[1],0);for(const x of list){if((r-=x[1])<=0)return x[0]}return list[0][0]};
+
+let t=7.75,agents=[],speed=10,playing=true,sizeMul=1,focus=null,hover=null,gateLog={},bgAcc=0;
+const share=()=>{const c=+$('mCar').value,m=+$('mMoto').value,w=+$('mWalk').value,s=c+m+w||1;return{c:c/s,m:m/s,w:w/s}};
+const show={c:true,s:true,p:true,bg:true,heat:false};
+const DIM={c:[4.6,1.8],s:[1.9,.7],p:[.5,.5]};
+
+function recompute(){const tot=B.reduce((s,b)=>s+b.w*b.h*b.fl,0);B.forEach(b=>b.H=Math.round(TOTAL*b.w*b.h*b.fl/tot))}
+function initOcc(){let acc=0;for(let x=0;x<t;x+=.02)acc+=(inD(x)-outD(x))*.02;
+  B.forEach(b=>{b.occ=Math.max(0,b.H*(.12+acc));b.arr=0;b.dep=0;b.aIn=0;b.aOut=0;b.cc=0;b.cco=0});}
+function spawn(type,from,to,b,dir,pax){const mode=type==='p'?'walk':(b?'car':'bg');const path=route(from,to,mode);
+  if(!path||path.length<2||agents.length>3000)return;agents.push({type,path,i:0,s:0,v:type==='p'?1.3:6,b,dir,pax,bg:!b});}
+function demand(dt){const sh=share(),fi=inD(t)/3600,fo=outD(t)/3600;
+  for(const b of B){b.aIn+=b.H*fi*dt;
+    while(b.aIn>=1){b.aIn--;const r=Math.random();
+      if(r<sh.w)spawn('p','st',b.node,b,'in',1);
+      else if(r<sh.w+sh.m)spawn('s',pick(ORIG),b.node,b,'in',1);
+      else{b.cc+=1/1.2;if(b.cc>=1){b.cc--;spawn('c',pick(ORIG),b.node,b,'in',1.2)}}}
+    b.aOut+=b.H*fo*dt*Math.min(1,b.occ/(b.H*.3+1));
+    while(b.aOut>=1){b.aOut--;if(b.occ<1)break;b.occ--;b.dep++;const r=Math.random();
+      if(r<sh.w)spawn('p',b.node,'st',b,'out');
+      else if(r<sh.w+sh.m)spawn('s',b.node,pick(ORIG),b,'out');
+      else{b.cco+=1/1.2;if(b.cco>=1){b.cco--;spawn('c',b.node,pick(ORIG),b,'out')}}}}
+  bgAcc+=bgRate(t)*dt;while(bgAcc>=1){bgAcc--;const a=pick(ORIG);let z;do z=EXTEND[Math.random()*EXTEND.length|0];while(z===a);
+    spawn(Math.random()<.45?'s':'c',a,z,null,'bg');}}
+function step(dt){t+=dt/3600;if(t>=24){t-=24;B.forEach(b=>{b.arr=0;b.dep=0})}
+  demand(dt);
+  const groups=new Map();
+  for(const a of agents){const k=a.path[a.i]+'>'+a.path[a.i+1]+(a.type==='p'?'p':'v');let gr=groups.get(k);if(!gr)groups.set(k,gr=[]);gr.push(a)}
+  for(const arr of groups.values()){arr.sort((x,y)=>y.s-x.s);
+    for(let k=0;k<arr.length;k++){const a=arr[k],e=EM[a.path[a.i]+'>'+a.path[a.i+1]];
+      let vm=VMAX[e.k][a.type];const end=a.path[a.i+1],st=a.path[a.i];
+      if(a.type!=='p'&&((GATES[end]&&(e.len-a.s)*S<14)||(GATES[st]&&a.s*S<6)))vm=Math.min(vm,3.5);
+      if(a.type!=='p'&&a.i+1===a.path.length-1&&a.b&&(e.len-a.s)*S<15)vm=Math.min(vm,3);
+      if(k>0){const L=arr[k-1],gap=(L.s-a.s)*S-DIM[L.type][0]-(a.type==='p'?.3:1.5);vm=Math.min(vm,Math.max(0,gap/(a.type==='p'?.6:1.1)))}
+      a.v+=Math.max(-7*dt,Math.min(2.5*dt,vm-a.v));if(a.v<0)a.v=0;
+      a.s+=a.v*dt/S;
+      while(!a.gone){const cur=EM[a.path[a.i]+'>'+a.path[a.i+1]];if(a.s<cur.len)break;a.s-=cur.len;a.i++;cur.flow++;
+        const n=a.path[a.i];if(GATES[n])(gateLog[n]=gateLog[n]||[]).push([t,a.type]);
+        if(a.i>=a.path.length-1){a.gone=true;if(a.dir==='in'){a.b.occ+=a.pax||1;a.b.arr+=a.pax||1}}}}}
+  agents=agents.filter(a=>!a.gone);
+  const f=Math.exp(-dt/900);E.forEach(e=>e.flow*=f);}
+
+/* ---------- me (simulated GPS) ---------- */
+const me={x:P.s1[0]+4,y:P.s1[1]-6,hd:90,v:1.4,moving:false};
+let held=new Set(),follow=false,placing=false,target=null,navPath=null,navKey='',arrived=false;
+const toLL=(x,y)=>[LAT0-(y-CEN[1])*S/110900,LNG0+(x-CEN[0])*S/101040];
+const dirName=h=>['北','東北','東','東南','南','西南','西','西北'][Math.round(((h%360)+360)%360/45)%8];
+const rectDist=(b,x,y)=>Math.hypot(Math.max(b.x-x,0,x-b.x-b.w),Math.max(b.y-y,0,y-b.y-b.h));
+function moveMe(dt){let vx=0,vy=0;if(held.has('e'))vx++;if(held.has('w'))vx--;if(held.has('s'))vy++;if(held.has('n'))vy--;
+  me.moving=!!(vx||vy);if(!me.moving)return;if($('nFrom').value!=='me')$('nFrom').value='me';if(gpsW!==null){gpsStop('已改為手動移動，GPS 已關閉。');toast('已改為手動移動，GPS 已關閉')}const n=Math.hypot(vx,vy);vx/=n;vy/=n;
+  me.hd=(Math.atan2(vx,-vy)*180/Math.PI+360)%360;
+  me.x=Math.max(-10,Math.min(MW+10,me.x+vx*me.v*dt/S));me.y=Math.max(-10,Math.min(MH+10,me.y+vy*me.v*dt/S));}
+function nearestNode(){let best=null,bd=1e9;for(const n in adj){const d=Math.hypot(P[n][0]-me.x,P[n][1]-me.y);if(d<bd){bd=d;best=n}}return best}
+function updateNav(){if(!target){navPath=null;return}
+  const n=nearestNode(),k=n+'|'+target.id;if(k!==navKey){navKey=k;const p=route(n,target.node,'walk');navPath=p?p.map(id=>P[id]):null}}
+function navDist(){if(!navPath)return 0;let d=Math.hypot(navPath[0][0]-me.x,navPath[0][1]-me.y);
+  for(let i=1;i<navPath.length;i++)d+=Math.hypot(navPath[i][0]-navPath[i-1][0],navPath[i][1]-navPath[i-1][1]);
+  const L=navPath[navPath.length-1];d+=rectDist(target,L[0],L[1]);return d*S}
+
+/* ---------- building-to-building navigation ---------- */
+let SIM=null,PLANR=null,simX=5,simMode='walk';
+const bearing=(a,b)=>(Math.atan2(b[0]-a[0],-(b[1]-a[1]))*180/Math.PI+360)%360;
+const DIRS=h=>['北','東北','東','東南','南','西南','西','西北'][Math.round(h/45)%8];
+const door=(b,pt)=>[Math.max(b.x,Math.min(b.x+b.w,pt[0])),Math.max(b.y,Math.min(b.y+b.h,pt[1]))];
+function placeOf(v){if(v==='me'){const n=nearestNode();return{l:'目前位置',node:n,pt:[me.x,me.y]}}
+  if(v.startsWith('b:')){const b=BY[v.slice(2)];return{l:b.hall?b.hall.name:bLabel(b),node:b.node,b,pt:door(b,P[b.node])}}
+  if(/^[svc]:/.test(v)){const k=v[0],id=v.slice(2),x=k==='s'?ST[+id]:k==='v'?VN[+id]:coBy(id);if(!x||!BY[x.b])return placeOf('st');const b=BY[x.b];
+    return{l:x.name+'（'+(b.hall?b.hall.name:bLabel(b))+(x.floor&&k!=='v'?' '+x.floor:k==='v'&&x.fl?' '+x.fl:'')+'）',node:b.node,b,pt:door(b,P[b.node])}}
+  return{l:v==='st'?'竹北火車站':GATES[v],node:v,pt:P[v]}}
+function plan(){const A=placeOf($('nFrom').value),Z=placeOf($('nTo').value);
+  if(A.node===Z.node&&A.b===Z.b){$('nOut').innerHTML='<p class="note">目前位置與前往位置相同。</p>';PLANR=null;return null}
+  let mode=simMode==='moto'?'car':'walk',path=route(A.node,Z.node,mode);if(!path){mode='walk';path=route(A.node,Z.node,'walk')}
+  const pts=[A.pt,...path.map(n=>P[n]),Z.pt],eds=[null,...path.slice(1).map((n,i)=>EM[path[i]+'>'+n]),null];
+  // legs: merge consecutive segments of the same road and similar bearing
+  if(!path){$('nOut').innerHTML='<p class="note">找不到可行路線。</p>';PLANR=null;return null}
+  const legs=[];let cum=0;
+  for(let i=1;i<pts.length;i++){const len=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])*S;if(len<.5)continue;
+    const br=bearing(pts[i-1],pts[i]),nm=i===1?(A.b?A.l+' 出口':'起點'):i===pts.length-1?(Z.b?Z.l+' 入口':'終點'):eds[i-1].n;
+    const L=legs[legs.length-1];
+    if(L&&L.n===nm&&Math.abs(((br-L.br+540)%360)-180)<35){L.len+=len;L.end=cum+len}else legs.push({n:nm,br,len,start:cum,end:cum+len});cum+=len}
+  const steps=legs.map((L,i)=>{const m=Math.max(5,Math.round(L.len/5)*5)+' m';if(i===0)return`從${$('nFrom').value==='me'?'目前位置':' '+A.l+' '}出發，往${DIRS(L.br)}走 ${m}`;
+    const d=((L.br-legs[i-1].br+540)%360)-180,turn=d>30?'右轉':d<-30?'左轉':'直行';
+    if(i===legs.length-1&&Z.b)return`${turn}，往${DIRS(L.br)} ${m} 抵達 ${Z.l}`;return`${turn}進入${L.n}，往${DIRS(L.br)} ${m}`});
+  if(!Z.b)steps.push(`抵達 ${Z.l}`);
+  const v=simMode==='moto'?6:1.4,mins=Math.max(1,Math.round(cum/v/60));
+  $('nOut').innerHTML=`<div class="sum"><span><b>${fmt(cum)}</b> m</span><span><b>${mins}</b> 分鐘</span><span class="note">${simMode==='moto'?'機車':'步行'}${mode==='walk'&&simMode==='moto'?'（此段僅能步行）':''}</span></div>
+    <ol class="steps">${steps.map((t,i)=>`<li data-i="${i}">${esc(t)}</li>`).join('')}</ol>`;
+  return PLANR={pts,legs,total:cum,d:0,v,from:A,to:Z,mx:me.x,my:me.y}}
+function stopSim(){SIM=null;document.querySelectorAll('ol.steps li').forEach(li=>li.classList.remove('cur'))}
+function simStep(dt){if(!SIM)return;if(held.size){stopSim();return}
+  SIM.d=Math.min(SIM.total,SIM.d+SIM.v*simX*dt);let rem=SIM.d/S,i=1;
+  for(;i<SIM.pts.length;i++){const a=SIM.pts[i-1],b=SIM.pts[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(rem<=l||i===SIM.pts.length-1){const f=l?Math.min(1,rem/l):1;me.x=a[0]+(b[0]-a[0])*f;me.y=a[1]+(b[1]-a[1])*f;if(l)me.hd=bearing(a,b);break}rem-=l}
+  me.moving=true;const k=SIM.legs.findIndex(L=>SIM.d<=L.end+.01);const cur=k<0?SIM.legs.length-1:k;
+  document.querySelectorAll('ol.steps li').forEach(li=>li.classList.toggle('cur',+li.dataset.i===(SIM.d>=SIM.total?li.parentNode.children.length-1:cur)));
+  if(SIM.d>=SIM.total){SIM.done=true;const z=SIM.to;SIM=null;me.moving=false;$('nav').textContent='已抵達 '+z.l}}
+function drawSim(){const R=SIM||PLANR;if(!R)return;const c=ctx,u=1/V.k,p=R.pts;c.strokeStyle='#7a1fa2';c.globalAlpha=.8;c.lineWidth=5*u;c.lineCap='round';c.lineJoin='round';
+  c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.globalAlpha=1;
+  [[p[0],'#1e8e3e','起'],[p[p.length-1],'#d7262e','終']].forEach(([[x,y],col,t])=>{c.fillStyle=col;c.beginPath();c.arc(x,y,9*u,0,7);c.fill();c.fillStyle='#fff';c.font=`700 ${10*u}px "Noto Sans TC",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y+.5*u)})}
+
+/* ---------- real GPS ---------- */
+let gpsW=null,gps=null,gpsCentered=false,calibrating=false,cal={dx:0,dy:0},toastT=0;
+try{const c=JSON.parse(localStorage.getItem('tyht-gps-cal')||'null');if(c&&isFinite(c.dx)&&isFinite(c.dy))cal=c}catch(e){}
+const fromLL=(la,ln)=>[CEN[0]+(ln-LNG0)*101040/S,CEN[1]-(la-LAT0)*110900/S];
+function toast(t,ms){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),ms||4500)}
+const gpsMsg=t=>{$('gpsS').textContent=t};
+function gpsUI(on){$('gpsB').classList.toggle('on',on);$('gpsOn').textContent=on?'關閉 GPS 定位':'開啟 GPS 定位';$('gpsOn').classList.toggle('go',!on);$('locMode').textContent=on?'GPS':'模擬'}
+function gpsStart(){if(!('geolocation' in navigator)){gpsMsg('這個瀏覽器不支援定位。');toast('這個瀏覽器不支援定位。');return}
+  if(SIM)stopSim();gpsCentered=false;gpsMsg('正在取得定位…瀏覽器會詢問是否允許。');toast('正在取得 GPS 定位…',3000);gpsUI(true);
+  try{gpsW=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:3000,timeout:20000})}catch(e){onErr({code:1})}}
+function gpsStop(msg){if(gpsW!==null){try{navigator.geolocation.clearWatch(gpsW)}catch(e){}}gpsW=null;gps=null;calibrating=false;gpsUI(false);if(msg)gpsMsg(msg)}
+function onPos(p){if(gpsW===null)return;const{latitude:la,longitude:ln,accuracy:acc,heading:hd,speed:sp}=p.coords;let[x,y]=fromLL(la,ln);x+=cal.dx;y+=cal.dy;
+  const far=Math.hypot(x-CEN[0],y-CEN[1])*S;gps={la,ln,acc,x,y,far};
+  if(x<-200||x>MW+200||y<-200||y>MH+200){const t=`你目前距離園區約 ${(far/1000).toFixed(1)} 公里，不在地圖範圍內，藍點維持原位置。`;gpsMsg(t);if(!gpsCentered){gpsCentered=true;toast(t,6000)}return}
+  const d=Math.hypot(x-me.x,y-me.y)*S;if(hd!=null&&!isNaN(hd)&&sp>.5)me.hd=hd;else if(d>2)me.hd=bearing([me.x,me.y],[x,y]);
+  me.x=x;me.y=y;if($('nFrom').value!=='me')$('nFrom').value='me';
+  gpsMsg(`GPS 定位中 · 精度 ±${Math.round(acc)} m · ${new Date().toLocaleTimeString('zh-TW',{hour12:false})}${cal.dx||cal.dy?' · 已校正':''}`);
+  if(!gpsCentered){gpsCentered=true;centerOn(x,y,Math.max(V.k,Math.min(W/MW,H/MH)*2.5));follow=true;$('follow').classList.add('on');toast(`已定位，精度約 ±${Math.round(acc)} m`)}}
+function onErr(e){const m=e.code===1?'無法使用 GPS：定位未獲允許，或目前的頁面環境不提供定位（在 Claude 中開啟即是如此）。請用 https 網址（例如 GitHub Pages）開啟，並允許瀏覽器取得位置。':e.code===2?'暫時無法取得位置，請移到戶外或開啟 Wi-Fi 後再試。':'定位逾時，持續嘗試中…';
+  if(e.code!==1&&gps){gpsMsg(m+'（保留上次位置）');return}toast(m,7000);if(e.code!==1){gpsMsg(m);return}gpsStop(m)}
+function startCal(){if(!gps){toast('請先開啟 GPS 定位，再校正位置。');return}calibrating=true;cv.classList.add('place');toast('請在地圖上點選你實際所在的位置',5000)}
+function finishCal(x,y){const rx=gps.x-cal.dx,ry=gps.y-cal.dy;cal={dx:x-rx,dy:y-ry};try{localStorage.setItem('tyht-gps-cal',JSON.stringify(cal))}catch(e){}
+  me.x=x;me.y=y;gps.x=x;gps.y=y;calibrating=false;cv.classList.remove('place');gpsMsg(`已校正，偏移約 ${fmt(Math.hypot(cal.dx,cal.dy)*S)} m`);toast('已校正 GPS 位置')}
+
+/* ---------- view ---------- */
+let W=0,H=0,dpr=1,V={k:1,x:0,y:0};
+function fit(){const k=Math.min(W/MW,H/MH)*.98;V={k,x:(W-MW*k)/2,y:(H-MH*k)/2}}
+function centerOn(x,y,k){if(k)V.k=k;V.x=W/2-x*V.k;V.y=H/2-y*V.k}
+const ro=new ResizeObserver(()=>{dpr=devicePixelRatio||1;const r=fig.getBoundingClientRect();const first=!W;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;if(first)fit();});ro.observe(fig);
+const isDark=()=>{const d=document.documentElement.dataset.theme;return d?d==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const PAL={light:{gr:'#eeece4',site:'#3ea25f',site2:'#cfe7cf',tex:'#ffffff',ext:'#a6abb3',int:'#bcc0c6',walk:'#e8e3d6',side:'#e9e6dd',blue:'#1f4fa8',red:'#d7262e',yel:'#f2c230',txt:'#2a2f36',lbl:'#ffffff',water:'#9fd3ea',ped:'#111',heat:'255,40,40'},
+ dark:{gr:'#15191d',site:'#1f5632',site2:'#26392c',tex:'#1b2024',ext:'#4d545d',int:'#5b636c',walk:'#3a3530',side:'#2e343a',blue:'#2e62c4',red:'#bb2a30',yel:'#d4aa28',txt:'#d6dbe0',lbl:'#ffffff',water:'#2a5a72',ped:'#f2f2f2',heat:'255,90,70'}};
+let pal=PAL.light;
+const poly=(pts,fill)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.fill()};
+const SITE=[[92,60],[150,45],[460,40],[535,72],[575,125],[575,350],[400,350],[400,312],[190,312],[190,500],[92,505]];
+const YEL=[[200,68,140,7],[360,68,80,7],[96,208,9,48],[96,322,8,44],[312,188,62,5],[418,341,46,6],[86,380,8,60]];
+const LBL=[['中華路',22,250,90],['沿河街',86,8,0],['台元街',192,360,90],['台元一街',335,130,-1],['台元二街',489,300,90],['中山路',380,449,-10.4],['三民路',150,548,0],['光明六路',300,583,0],['環北路一段',622,250,90],['縣政二路',595,480,90],['博愛街',94,420,90],['惇譽街',561,210,90],['竹北火車站',28,452,90],['十期工地',243,258,0],['台元紡織',385,392,0],['竹北交流道',612,592,0],['往關西 →',650,406,0]];
+
+function drawMap(){const c=ctx;
+  c.fillStyle=pal.gr;c.fillRect(-500,-500,MW+1000,MH+1000);
+  poly(SITE,pal.site);c.fillStyle=pal.tex;c.fillRect(190,312,210,170);poly([[400,350],[575,350],[575,420],[400,452]],pal.tex);
+  c.fillStyle=pal.site2;c.fillRect(192,196,102,110);
+  c.fillStyle=pal.water;c.beginPath();c.ellipse(335,290,26,7,0,0,7);c.fill();c.beginPath();c.ellipse(372,298,14,5,0,0,7);c.fill();
+  c.fillStyle=pal.yel;YEL.forEach(r=>c.fillRect(...r));
+  c.strokeStyle=pal.txt;c.lineWidth=2.4;c.beginPath();c.moveTo(36,0);c.lineTo(36,MH);c.stroke();c.setLineDash([2,3]);c.strokeStyle=pal.gr;c.lineWidth=1.4;c.stroke();c.setLineDash([]);
+  c.lineCap='round';c.lineJoin='round';
+  const stroke=(k,w,col,dash)=>{c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();E.forEach(e=>{if(e.k!==k)return;const A=P[e.a],C=P[e.b];c.moveTo(A[0],A[1]);c.lineTo(C[0],C[1])});c.stroke();c.setLineDash([])};
+  stroke('ext',17,pal.side);stroke('int',12,pal.side);stroke('ext',13,pal.ext);stroke('int',9,pal.int);stroke('walk',4,pal.walk,[3,2]);
+  c.fillStyle=pal.int;c.beginPath();c.arc(P.RB[0],P.RB[1],15,0,7);c.fill();c.fillStyle=pal.site;c.beginPath();c.arc(P.RB[0],P.RB[1],7,0,7);c.fill();
+  if(show.heat){const mx=Math.max(1,...E.map(e=>e.flow));E.forEach(e=>{if(e.flow<.5)return;const A=P[e.a],C=P[e.b],r=e.flow/mx;
+    c.strokeStyle=`rgba(${pal.heat},${.25+.6*r})`;c.lineWidth=2+9*Math.sqrt(r);c.beginPath();c.moveTo(A[0],A[1]);c.lineTo(C[0],C[1]);c.stroke()})}
+  B.forEach(b=>{const n=P[b.node],cx=b.x+b.w/2,cy=b.y+b.h/2;c.strokeStyle=pal.int;c.lineWidth=2;c.beginPath();c.moveTo(n[0],n[1]);
+    c.lineTo(Math.max(b.x,Math.min(b.x+b.w,n[0])),Math.max(b.y,Math.min(b.y+b.h,n[1])));c.stroke();
+    c.fillStyle='#0002';c.fillRect(b.x+1.5,b.y+1.5,b.w,b.h);
+    c.fillStyle=b.k==='r'?pal.red:pal.blue;c.fillRect(b.x,b.y,b.w,b.h);
+    if(b===focus||b===hover||b===target){c.strokeStyle=b===focus?'#ffd400':b===target?'#1a73e8':'#fff';c.lineWidth=2.4;c.strokeRect(b.x-1.5,b.y-1.5,b.w+3,b.h+3)}
+    c.textAlign='center';c.textBaseline='middle';
+    if(b.k==='b'){c.fillStyle=pal.lbl;c.font='700 15px "Noto Sans TC",sans-serif';c.fillText(b.id,cx,cy-5);c.fillStyle='#ffd84a';c.font='700 8px sans-serif';c.fillText(b.no,cx,cy+8)}
+    else{c.fillStyle=pal.lbl;c.font='700 7.5px "Noto Sans TC",sans-serif';const s=b.id,half=Math.ceil(s.length/2);
+      if(b.w<40){c.fillText(s.slice(0,half),cx,cy-5);c.fillText(s.slice(half),cx,cy+4)}else c.fillText(s,cx,cy-3);
+      if(b.no){c.fillStyle='#ffd84a';c.font='700 7px sans-serif';c.fillText(b.no,cx,cy+(b.w<40?12:7))}}});
+  B.forEach(b=>{if(!b.sts.length&&!b.vns.length)return;let x=b.x+b.w-1,y=b.y+1;
+    if(b.sts.length){c.fillStyle='#e8730c';c.beginPath();c.arc(x,y,5.2,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=1;c.stroke();c.fillStyle='#fff';c.font='700 6px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(b.sts.length,x,y+.3);x-=11}
+    if(b.vns.length){c.fillStyle='#7a1fa2';c.beginPath();c.arc(x,y,5.2,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=1;c.stroke();c.fillStyle='#fff';c.font='700 5.5px "Noto Sans TC",sans-serif';c.fillText('會',x,y+.3)}});
+  if(RT){const pts=RT.path.map(n=>P[n]);c.strokeStyle=RT.col;c.globalAlpha=.85;c.lineWidth=5;c.setLineDash([10,6]);c.lineDashOffset=-performance.now()/30;
+    c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([]);c.globalAlpha=1;
+    const[x0,y0]=pts[0];c.font='700 9px "Noto Sans TC",sans-serif';const w=c.measureText(RT.lab).width+10;const lx=Math.max(4,Math.min(MW-w-4,x0-w/2)),ly=Math.max(4,Math.min(MH-18,y0-18));
+    c.fillStyle=RT.col;c.beginPath();c.roundRect(lx,ly,w,14,3);c.fill();c.fillStyle='#fff';c.textAlign='left';c.textBaseline='middle';c.fillText(RT.lab,lx+5,ly+7.5)}
+  c.font='700 8px "Noto Sans TC",sans-serif';c.textBaseline='middle';
+  Object.entries(GATES).forEach(([n,lab])=>{const[x,y]=P[n];c.fillStyle=pal.red;c.beginPath();c.arc(x,y,3.2,0,7);c.fill();
+    const w=c.measureText(lab).width+8,lx=n==='EG'?x+6:n==='WG'?x-w-4:x-w/2,ly=n==='NG'?y-16:n==='SG'?y+6:y-6;
+    c.beginPath();c.roundRect(lx,ly,w,12,3);c.fill();c.fillStyle='#fff';c.textAlign='left';c.fillText(lab,lx+4,ly+6.5);c.fillStyle=pal.red});
+  c.fillStyle='#1e2b6e';c.fillRect(18,462,20,42);c.fillStyle='#fff';c.font='700 6px sans-serif';c.textAlign='center';c.fillText('站',28,483);
+  c.fillStyle=pal.txt;c.font='500 8px "Noto Sans TC",sans-serif';
+  LBL.forEach(([s,x,y,r])=>{c.save();c.translate(x,y);c.rotate(r*Math.PI/180);c.textAlign='center';c.textBaseline='middle';c.fillText(s,0,0);c.restore()});}
+
+const COL={c:'#ff7a00',s:'#e0157a'};
+const ROUTES={n1:{lab:'國道一號：竹北交流道 → 縣政二路 → 中山路 → 南大門',col:'#0b8043',path:['h6','h5','xg','sa2','zs2','zs3','zs1','SG']},
+ n3:{lab:'國道三號：中華路 → 三民路 → 博愛街 → 西大門',col:'#7a1fa2',path:['zN0','zN1','zW','zS1','zSan','sa1','zs0','bo1','bo0','WG']},
+ tra:{lab:'台鐵竹北站 → 步行約 3 分鐘到南大門',col:'#1a73e8',path:['st','s1','bo1','zs0','zs1','SG']}};
+let RT=null;
+function drawAgents(){const c=ctx,m=sizeMul;
+  for(const a of agents){if(a.bg?!show.bg:!show[a.type])continue;
+    const A=P[a.path[a.i]],C=P[a.path[a.i+1]],e=EM[a.path[a.i]+'>'+a.path[a.i+1]],dx=(C[0]-A[0])/e.len,dy=(C[1]-A[1])/e.len;
+    const off=(a.type==='p'?(e.k==='walk'?0:e.k==='ext'?8.6:6.2):a.type==='s'?(e.k==='ext'?5.2:3.2):(e.k==='ext'?2.2:1.9))/S;
+    const x=A[0]+dx*a.s-dy*off,y=A[1]+dy*a.s+dx*off;
+    c.globalAlpha=focus?(a.b===focus?1:.12):(a.bg?.55:1);
+    const[L,Wd]=DIM[a.type];
+    if(a.type==='p'){c.fillStyle=pal.ped;c.beginPath();c.arc(x,y,Math.max(.25,.35/S*m),0,7);c.fill()}
+    else{c.save();c.translate(x,y);c.rotate(Math.atan2(dy,dx));c.fillStyle=COL[a.type];c.fillRect(-L/S*m,-Wd/S*m/2,L/S*m,Wd/S*m);c.restore()}}
+  c.globalAlpha=1;}
+
+function drawMe(now){const c=ctx,u=1/V.k;
+  if(navPath){c.strokeStyle='#1a73e8';c.lineWidth=4*u;c.setLineDash([8*u,6*u]);c.lineDashOffset=-now/40*u;c.beginPath();c.moveTo(me.x,me.y);
+    navPath.forEach(p=>c.lineTo(p[0],p[1]));const L=navPath[navPath.length-1];c.lineTo(Math.max(target.x,Math.min(target.x+target.w,L[0])),Math.max(target.y,Math.min(target.y+target.h,L[1])));c.stroke();c.setLineDash([])}
+  c.fillStyle='rgba(26,115,232,.16)';c.beginPath();c.arc(me.x,me.y,gps&&gps.far<5e3?Math.max(gps.acc/S,8*u):Math.max(6/S,14*u),0,7);c.fill();if(gps){c.strokeStyle='rgba(26,115,232,.5)';c.lineWidth=1.2*u;c.stroke()}
+  const a=(me.hd-90)*Math.PI/180;c.fillStyle='rgba(26,115,232,.35)';c.beginPath();c.moveTo(me.x,me.y);c.arc(me.x,me.y,26*u,a-.45,a+.45);c.closePath();c.fill();
+  c.fillStyle='#fff';c.beginPath();c.arc(me.x,me.y,8*u,0,7);c.fill();
+  c.fillStyle='#1a73e8';c.beginPath();c.arc(me.x,me.y,(5.5+(me.moving?0:Math.sin(now/300)*.8))*u,0,7);c.fill();}
+
+function draw(now){pal=isDark()?PAL.dark:PAL.light;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  ctx.setTransform(dpr*V.k,0,0,dpr*V.k,dpr*V.x,dpr*V.y);drawMap();drawAgents();drawSim();drawMe(now);
+  ctx.setTransform(dpr,0,0,dpr,0,0);const len=100/S*V.k,x=14,y=H-14;ctx.strokeStyle=pal.txt;ctx.fillStyle=pal.txt;ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(x,y-5);ctx.lineTo(x,y);ctx.lineTo(x+len,y);ctx.lineTo(x+len,y-5);ctx.stroke();ctx.font='12px "Noto Sans TC",sans-serif';ctx.textAlign='left';ctx.fillText('100 m',x+len+6,y-1);}
+
+/* ---------- loop ---------- */
+let last=performance.now(),navT=0;
+function frame(now){const real=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){let sim=real*speed;while(sim>0){const d=Math.min(.25,sim);step(d);sim-=d}}
+  moveMe(real);simStep(real);
+  if(follow){const tx=W/2-me.x*V.k,ty=H/2-me.y*V.k;V.x+=(tx-V.x)*.15;V.y+=(ty-V.y)*.15}
+  if(now-navT>200){navT=now;if(!SIM)updateNav();
+    if(!SIM&&PLANR&&$('nFrom').value==='me'&&Math.hypot(me.x-PLANR.mx,me.y-PLANR.my)>1.5){const d=Math.hypot(me.x-PLANR.pts.at(-1)[0],me.y-PLANR.pts.at(-1)[1])*S;
+      if(d<6){const z=PLANR.to.l;PLANR=null;$('nOut').innerHTML=`<p class="note">已抵達 ${esc(z)}。</p>`;$('nav').textContent='已抵達 '+z}else plan()}
+    locUI()}
+  draw(now);requestAnimationFrame(frame)}
+
+/* ---------- position UI ---------- */
+function locUI(){const[la,ln]=toLL(me.x,me.y);$('ll').textContent=la.toFixed(6)+'°N, '+ln.toFixed(6)+'°E';
+  $('hd').textContent=dirName(me.hd)+'（'+Math.round(me.hd)+'°）'+(me.moving?' · 移動中':'');
+  let nb=null,nd=1e9;B.forEach(b=>{const d=rectDist(b,me.x,me.y);if(d<nd){nd=d;nb=b}});
+  const inside=nd===0,where=inside?`位於 ${nb.id}${nb.k==='b'?' 棟':''}`:`最近 ${nb.id}${nb.k==='b'?' 棟':''}，${fmt(nd*S)} m`;
+  $('where').textContent=where;
+  let nav='未設定目的地';
+  if(target){const d=navDist();if(d<12||rectDist(target,me.x,me.y)*S<4){nav=`已抵達 ${target.id}${target.k==='b'?' 棟':''}`;if(!arrived){arrived=true}}
+    else{arrived=false;nav=`往 ${target.id}${target.k==='b'?' 棟':''} · ${fmt(d)} m · 步行約 ${Math.max(1,Math.round(d/1.4/60))} 分`}}
+  if(SIM)nav=`模擬中：往 ${SIM.to.l} · 剩 ${fmt(SIM.total-SIM.d)} m`;else if(PLANR)nav=`往 ${PLANR.to.l} · ${fmt(PLANR.total)} m · ${simMode==='moto'?'機車':'步行'}約 ${Math.max(1,Math.round(PLANR.total/PLANR.v/60))} 分`;else if(!target&&$('nav').textContent.startsWith('已抵達'))nav=$('nav').textContent;
+  $('nav').textContent=nav;
+  $('hud').innerHTML=`<b>◉</b> ${gps?'<b>GPS</b> ±'+Math.round(gps.acc)+' m · ':''}${esc(where)}${target?'<br>'+esc(nav):''}`;}
+
+/* ---------- search & selection ---------- */
+const bLabel=b=>b.k==='b'?b.id+' 棟':b.id;
+function search(qs){qs=qs.trim().toLowerCase();if(!qs)return[];
+  const T=(t,a)=>a.map(x=>({t,x}));
+  if(qs==='營業中')return T('s',ST.filter(x=>openNow(x.hours)));
+  const bm=qs.match(/^([a-z])\s*棟?$/i);if(bm){const id=bm[1].toUpperCase();return[...T('s',ST.filter(x=>x.b===id)),...T('v',VN.filter(x=>x.b===id)),...T('c',COA.filter(c=>c.b===id))]}
+  const terms=qs.split(/\s+/),ok=x=>terms.every(w=>x.key.includes(w));
+  return[...T('v',VN.filter(ok)),...T('s',ST.filter(ok)),...T('c',COA.filter(ok))];}
+const bShort=id=>BY[id]?(BY[id].k==='b'?id:id.replace(/會館|營運中心/,'')):'—';
+function itemHtml({t,x}){if(t==='c')return`<li><button data-c="${x.i}"><span class="bd">${esc(x.b)}</span><span class="nm">${esc(x.name)} ${x.added?'<span class="tag">新增</span>':''}</span><span class="sub">${esc(x.floor||'—')} · ${esc(x.intro||x.en)}</span></button></li>`;
+  if(t==='s'){const o=openNow(x.hours);return`<li><button data-s="${x.i}"><span class="bd st">店</span><span class="nm">${esc(x.name)} ${o===null?'':`<span class="open${o?'':' no'}">${o?'營業中':'休息'}</span>`}</span><span class="sub">${esc(bShort(x.b))} · ${esc(x.cat)} · ${esc(x.desc)}</span></button></li>`}
+  return`<li><button data-v="${x.i}"><span class="bd vn">會</span><span class="nm">${esc(x.name)}</span><span class="sub">${esc(x.b?bShort(x.b)+' '+x.fl:'位置未標示')}${x.desc?' · '+esc(x.desc):''}</span></button></li>`}
+function renderRes(){const qs=$('q').value,r=search(qs);
+  $('cnt').textContent=qs.trim()?`${r.length} 筆`:`廠商 ${COA.length} · 店家 ${ST.length} · 場地 ${VN.length}`;
+  $('res').innerHTML=r.slice(0,40).map(itemHtml).join('')
+    +(r.length>40?`<li class="note">還有 ${r.length-40} 筆，請輸入更多關鍵字</li>`:'')+(qs.trim()&&!r.length?'<li class="note">找不到符合的廠商。</li>':'');}
+$('chips').innerHTML=['營業中','餐飲','咖啡','便利商店','會議室','IC設計','半導體設備'].map(s=>`<button data-q="${esc(s)}">${esc(s)}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('[data-q]');if(b){$('q').value=b.dataset.q;renderRes()}};
+$('q').oninput=renderRes;
+const openItem=e=>{const c=e.target.closest('[data-c]'),s=e.target.closest('[data-s]'),v=e.target.closest('[data-v]');
+  if(c){const x=coBy(c.dataset.c);if(x)showCo(x)}else if(s)showStore(ST[+s.dataset.s]);else if(v)showVenue(VN[+v.dataset.v]);return!!(c||s||v)};
+$('q').onkeydown=e=>{if(e.key==='Enter'){const r=search($('q').value)[0];if(r)(r.t==='c'?showCo:r.t==='s'?showStore:showVenue)(r.x)}};
+$('res').onclick=openItem;
+const safeUrl=u=>/^https?:\/\//i.test(u)?u:'';
+function showCo(c){const b=BY[c.b];focus=b;centerOn(b.x+b.w/2,b.y+b.h/2,Math.max(V.k,Math.min(W/MW,H/MH)*2.2));follow=false;$('follow').classList.remove('on');
+  const u=c.added?(/^https:\/\//i.test(c.web)?c.web:''):safeUrl(c.web);
+  $('sel').innerHTML=`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px"><b style="font-size:16px">${esc(c.name)}</b> ${c.added?'<span class="tag">使用者新增</span>':''}<br><span class="note">${esc(c.en)}</span>
+  <dl><dt>位置</dt><dd>${esc(bLabel(b))} ${esc(c.floor)}</dd><dt>地址</dt><dd>${esc(c.addr)}</dd><dt>電話</dt><dd>${esc(c.phone)}</dd><dt>傳真</dt><dd>${esc(c.fax)}</dd>
+  ${u?`<dt>網站</dt><dd><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,''))}</a></dd>`:''}</dl>
+  ${c.intro?`<p class="intro">${esc(c.intro.length>140?c.intro.slice(0,140)+'…':c.intro)}</p>`:''}
+  <div class="row"><button class="go" data-nav="c:${esc(c.i)}">導航到這裡</button><button data-bld="${esc(b.id)}">${esc(bLabel(b))}所有廠商</button>${c.added?`<button data-edit="${esc(c.id)}">編輯</button><button data-del="${esc(c.id)}">刪除</button>`:''}</div></div>`;}
+function goTo(b){focus=b;centerOn(b.x+b.w/2,b.y+b.h/2,Math.max(V.k,Math.min(W/MW,H/MH)*2.2));follow=false;$('follow').classList.remove('on')}
+const card=(h)=>`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px">${h}</div>`;
+function showStore(x){const b=BY[x.b];goTo(b);const o=openNow(x.hours);
+  $('sel').innerHTML=card(`<b style="font-size:16px">${esc(x.name)}</b> ${o===null?'':`<span class="open${o?'':' no'}">${o?'營業中':'休息中'}</span>`}<br><span class="note">${esc(x.cat)} · ${esc(x.desc)}</span>
+  <dl><dt>位置</dt><dd>${esc(bLabel(b))}</dd><dt>地址</dt><dd>${esc(x.addr)}</dd><dt>電話</dt><dd>${esc(x.phone||'官網未列')}</dd><dt>時間</dt><dd>${esc(hrsTxt(x.hours))}，週末公休</dd></dl>
+  ${x.note?`<p class="intro">${esc(x.note)}</p>`:''}<div class="row"><button class="go" data-nav="s:${x.i}">導航到這裡</button><button data-bld="${esc(b.id)}">${esc(bLabel(b))}全部</button></div>`)}
+function showVenue(x){const b=BY[x.b];if(b)goTo(b);
+  $('sel').innerHTML=card(`<b style="font-size:16px">${esc(x.name)}</b><br><span class="note">會議／活動場地</span>
+  <dl><dt>位置</dt><dd>${b?esc((b.hall?b.hall.name:bLabel(b))+' '+x.fl):'配置圖上未標示'}</dd>${x.desc?`<dt>規模</dt><dd>${esc(x.desc)}</dd>`:''}<dt>借用</dt><dd>洽管理服務中心（台元街26號會館 2 樓）</dd></dl>
+  <p class="intro"><a href="https://www.tyht-service.com.tw/service/conference.htm" target="_blank" rel="noopener">場地借用頁面</a></p>
+  ${b?`<div class="row"><button class="go" data-nav="v:${x.i}">導航到這裡</button><button data-bld="${esc(b.id)}">${esc(bLabel(b))}全部</button></div>`:''}`)}
+function showBld(b){focus=b;const pg=DATA.p[b.id];
+  $('sel').innerHTML=`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px"><b style="font-size:16px">${esc(bLabel(b))}</b> <span class="note">${esc(pg||b.no)}</span>
+  <p class="note" style="margin:4px 0">推估員工 ${fmt(b.H)} 人 · 目前在內 <span id="bOcc">${fmt(b.occ)}</span> 人 · 今日抵達 <span id="bArr">${fmt(b.arr)}</span></p>
+  <div class="row" style="margin:6px 0"><button class="go" data-nav="b:${esc(b.id)}">導航到這裡</button><button id="clr">顯示全部車流</button></div>
+  ${b.hall?`<p style="margin:6px 0 2px"><b>${esc(b.hall.name)}</b> <span class="note">${esc(b.hall.addr)}</span></p>${b.hall.fl.map(([f,t])=>`<div class="fl"><b>${esc(f)}</b>${esc(t)}</div>`).join('')}${b.hall.extra?`<p class="note">${esc(b.hall.extra)}</p>`:''}`:''}
+  ${(b.sts.length+b.vns.length+b.cos.length)?`<ul class="res">${[...b.sts.map(x=>({t:'s',x})),...b.vns.map(x=>({t:'v',x})),...b.cos.map(x=>({t:'c',x}))].map(itemHtml).join('')}</ul>`:'<p class="note">名錄中沒有這棟的廠商或店家資料。</p>'}</div>`;}
+$('sel').onclick=e=>{const ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');if(ed){editT(ed.dataset.edit);return}if(dl){delT(dl.dataset.del);return}
+  const n=e.target.closest('[data-nav]'),bd=e.target.closest('[data-bld]'),c=null;if(!n&&!bd&&openItem(e))return;
+  if(n){navTo(n.dataset.nav);if(mobile.matches)setTab('nav');else document.querySelector('#nGo').scrollIntoView({behavior:'smooth',block:'center'})}
+  else if(bd)showBld(BY[bd.dataset.bld]);else if(c){const x=coBy(c.dataset.c);if(x)showCo(x)}else if(e.target.id==='clr'){focus=null;$('sel').innerHTML=''}};
+
+/* ---------- stats ---------- */
+const hhmm=x=>{const m=Math.round(((x%24)+24)%24*60)%1440;return String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const phase=x=>x>=7&&x<9.5?'早上通勤尖峰':x>=11.8&&x<13.6?'午休進出':x>=16.8&&x<19.5?'傍晚下班尖峰':x>=22||x<6?'夜間':'平日日間';
+function stats(){$('clk').textContent=hhmm(t);$('phase').textContent=phase(t);
+  if(document.activeElement!==$('tod')){$('tod').value=Math.floor(t*4)/4;$('todo').textContent=hhmm(+$('tod').value)}
+  $('sPop').textContent=fmt(B.reduce((s,b)=>s+b.occ,0));
+  $('sVeh').textContent=fmt(agents.filter(a=>a.type!=='p').length);$('sPed').textContent=fmt(agents.filter(a=>a.type==='p').length);
+  const win=.25;const rates=Object.keys(GATES).map(n=>{const L=(gateLog[n]||[]).filter(x=>{let d=t-x[0];if(d<0)d+=24;return d<=win});gateLog[n]=L;
+    const c=k=>L.filter(x=>x[1]===k).length/win;return[n,c('c'),c('s'),c('p')]});
+  const mx=Math.max(1,...rates.map(r=>r[1]+r[2]));
+  $('gates').innerHTML=rates.map(([n,c,s,p])=>`<tr><td>${GATES[n]}<div class="bar" style="width:${(c+s)/mx*100}%"></div></td><td>${fmt(c)}</td><td>${fmt(s)}</td><td>${fmt(p)}</td></tr>`).join('');
+  if(focus&&$('bOcc')){$('bOcc').textContent=fmt(focus.occ);$('bArr').textContent=fmt(focus.arr)}}
+setInterval(stats,300);
+
+function reset(x){t=x;agents=[];gateLog={};E.forEach(e=>e.flow=0);recompute();initOcc();for(let i=0;i<120;i++)step(1);stats()}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'❚❚ 暫停':'▶ 播放';$('play').classList.toggle('on',playing)};
+document.querySelectorAll('input[name=spd]').forEach(r=>r.onchange=()=>speed=+r.value);
+document.querySelectorAll('input[name=size]').forEach(r=>r.onchange=()=>sizeMul=+r.value);
+document.querySelectorAll('input[name=mv]').forEach(r=>r.onchange=()=>me.v=+r.value);
+$('tod').oninput=()=>$('todo').textContent=hhmm(+$('tod').value);
+$('tod').onchange=()=>reset(+$('tod').value);
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>reset(+b.dataset.t));
+['mCar','mMoto','mWalk'].forEach(i=>$(i).oninput=()=>{const s=share();$('oCar').textContent=Math.round(s.c*100)+'%';$('oMoto').textContent=Math.round(s.m*100)+'%';$('oWalk').textContent=Math.round(s.w*100)+'%'});
+[['lCar','c'],['lMoto','s'],['lPed','p'],['lBg','bg'],['lHeat','heat']].forEach(([i,k])=>$(i).onchange=()=>show[k]=$(i).checked);
+$('scl').oninput=()=>{S=+$('scl').value;$('sclo').textContent=S.toFixed(2)};
+$('place').onclick=()=>{placing=!placing;$('place').classList.toggle('on',placing);cv.classList.toggle('place',placing)};
+$('toSt').onclick=()=>{if(gpsW!==null)gpsStop('GPS 已關閉。');me.x=P.s1[0]+4;me.y=P.s1[1]-6;navKey='';centerOn(me.x,me.y)};
+$('stopNav').onclick=()=>{target=null;navPath=null;locUI()};
+$('follow').onclick=()=>{follow=!follow;$('follow').classList.toggle('on',follow)};
+$('zme').onclick=()=>centerOn(me.x,me.y,Math.max(V.k,Math.min(W/MW,H/MH)*2.5));
+
+/* keyboard + d-pad movement */
+const KEY={ArrowUp:'n',KeyW:'n',ArrowDown:'s',KeyS:'s',ArrowLeft:'w',KeyA:'w',ArrowRight:'e',KeyD:'e'};
+const typing=e=>/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+addEventListener('keydown',e=>{if(typing(e)||!KEY[e.code])return;e.preventDefault();held.add(KEY[e.code]);padSync()});
+addEventListener('keyup',e=>{if(KEY[e.code]){held.delete(KEY[e.code]);padSync()}});
+addEventListener('blur',()=>{held.clear();padSync()});
+const padSync=()=>document.querySelectorAll('#pad [data-d]').forEach(b=>b.classList.toggle('held',held.has(b.dataset.d)));
+document.querySelectorAll('#pad [data-d]').forEach(b=>{const d=b.dataset.d;
+  b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);held.add(d);padSync()});
+  const off=()=>{held.delete(d);padSync()};b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('lostpointercapture',off);});
+
+/* map pan / zoom / pick */
+const toMap=(px,py)=>[(px-V.x)/V.k,(py-V.y)/V.k];
+const hit=(px,py)=>{const[x,y]=toMap(px,py);return B.find(b=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h)||null};
+function zoomAt(f,px,py){const k=Math.max(.5,Math.min(40,V.k*f));f=k/V.k;V.x=px-(px-V.x)*f;V.y=py-(py-V.y)*f;V.k=k}
+cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const pts=new Map();let moved=0,pinch=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);moved=0;cv.classList.add('drag');
+  if(pts.size===2){const[a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+  if(pts.has(e.pointerId)){const p=pts.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+    if(pts.size===1&&moved>4){V.x+=dx;V.y+=dy;if(follow){follow=false;$('follow').classList.remove('on')}}
+    else if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(d/pinch,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pinch=d}
+    tip.style.display='none';return}
+  hover=hit(px,py);if(hover){tip.style.display='block';tip.innerHTML=`<b>${esc(hover.hall?hover.hall.name:bLabel(hover))}</b> ${esc(hover.no)}<br>推估員工 ${fmt(hover.H)} 人 · 廠商 ${hover.cos.length} · 店家 ${hover.sts.length}${hover.vns.length?' · 場地 '+hover.vns.length:''}`;
+    tip.style.left=Math.max(6,Math.min(px+14,W-tip.offsetWidth-6))+'px';tip.style.top=Math.max(6,py-tip.offsetHeight-8)+'px'}else tip.style.display='none'});
+const up=e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+  if(pts.size===1&&moved<6){if(calibrating){const[x,y]=toMap(px,py);finishCal(x,y)}else if(placing){if(gpsW!==null)gpsStop('已手動設定位置，GPS 已關閉。');[me.x,me.y]=toMap(px,py);navKey='';placing=false;$('place').classList.remove('on');cv.classList.remove('place')}
+    else{const b=hit(px,py);if(b&&b!==focus)showBld(b);else{focus=null;$('sel').innerHTML=''}}}
+  pts.delete(e.pointerId);cv.classList.remove('drag')};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);cv.classList.remove('drag')});
+cv.addEventListener('pointerleave',()=>{hover=null;tip.style.display='none'});
+$('zin').onclick=()=>zoomAt(1.5,W/2,H/2);$('zout').onclick=()=>zoomAt(1/1.5,W/2,H/2);$('zfit').onclick=()=>{follow=false;$('follow').classList.remove('on');fit()};
+
+$('routes').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const k=b.dataset.r;RT=ROUTES[k]||null;
+  document.querySelectorAll('#routes button').forEach(x=>x.classList.toggle('on',x===b&&!!RT));
+  if(RT){const xs=RT.path.map(n=>P[n][0]),ys=RT.path.map(n=>P[n][1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    const k2=Math.min(W/(x1-x0+80),H/(y1-y0+80),Math.min(W/MW,H/MH)*2.5);centerOn((x0+x1)/2,(y0+y1)/2,k2);follow=false;$('follow').classList.remove('on')}};
+function fee(){const m=Math.max(0,+$('fM').value||0),ty=$('fT').value,same=$('fG').checked;let f,n='';
+  if(ty==='l'){f=m<=60?0:Math.ceil(m/60)*50;n=m<=60?'1 小時內免費':`以 ${Math.ceil(m/60)} 小時計`}
+  else if(m<=15){f=same?0:15;n=same?'15 分鐘內同門進出免費':'15 分鐘內不同門進出'}
+  else if(m<=30){f=15;n='未滿半小時'}else{f=Math.ceil(m/60)*30;n=`以 ${Math.ceil(m/60)} 小時計`}
+  $('fee').textContent=f;$('feeN').textContent='（'+n+'）';$('fG').closest('label').style.display=ty==='l'?'none':'flex'}
+['fT','fM','fG'].forEach(i=>$(i).addEventListener('input',fee));fee();
+function buildNavOpts(keepTo){const g=(lab,arr)=>arr.length?`<optgroup label="${esc(lab)}">${arr.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('')}</optgroup>`:'';
+  const base=g('交通',[['st','竹北火車站'],...Object.entries(GATES)])+g('廠房',B.filter(b=>b.k==='b').sort((a,b)=>a.id.localeCompare(b.id)).map(b=>['b:'+b.id,b.id+' 棟 '+b.no+(b.hall?' '+b.hall.name:'')]))
+   +g('會館',B.filter(b=>b.k!=='b').map(b=>['b:'+b.id,b.hall?b.hall.name:b.id]))+g('會議場地',VN.filter(x=>BY[x.b]).map(x=>['v:'+x.i,x.name]))
+   +g('店家',ST.map(x=>['s:'+x.i,x.name+'（'+bShort(x.b)+'）']))+g('廠商',COA.map(c=>['c:'+c.i,c.name+'（'+c.b+'）']));
+  const f=$('nFrom').value||'me',t=keepTo||$('nTo').value||'b:三期會館';
+  $('nFrom').innerHTML='<option value="me">我的藍點位置</option>'+base;$('nTo').innerHTML=base;
+  $('nFrom').value=f;if($('nFrom').value!==f)$('nFrom').value='me';$('nTo').value=t;if($('nTo').value!==t)$('nTo').value='b:三期會館'}
+buildNavOpts();
+const replan=()=>{stopSim();const r=plan();if(r){RT=null;target=null;navPath=null}return r};
+function setFrom(){const v=$('nFrom').value;if(v!=='me'){const A=placeOf(v);me.x=A.pt[0];me.y=A.pt[1]}replan();if(PLANR)showRoute()}
+function showRoute(){const xs=PLANR.pts.map(p=>p[0]),ys=PLANR.pts.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  centerOn((x0+x1)/2,(y0+y1)/2,Math.min(W/(x1-x0+90),H/(y1-y0+90),Math.min(W/MW,H/MH)*3));follow=false;$('follow').classList.remove('on');focus=PLANR.to.b||null}
+function navTo(v){$('nFrom').value='me';$('nTo').value=v;if($('nTo').value!==v)buildNavOpts(v);replan();if(PLANR)showRoute()}
+$('nFrom').onchange=setFrom;$('nTo').onchange=()=>{replan();if(PLANR)showRoute()};$('nClr').onclick=()=>{stopSim();PLANR=null;$('nOut').innerHTML=''};
+document.querySelectorAll('input[name=nm]').forEach(r=>r.onchange=()=>{simMode=r.value;replan()});
+document.querySelectorAll('input[name=nx]').forEach(r=>r.onchange=()=>simX=+r.value);
+$('nSwap').onclick=()=>{const a=$('nFrom').value,b=$('nTo').value;$('nFrom').value=b;$('nTo').value=a==='me'?'st':a;if($('nFrom').value!==b)$('nFrom').value='me';setFrom()};
+$('nGo').onclick=()=>{const r=replan();if(!r)return;if(gpsW!==null)gpsStop('模擬導航中，GPS 已暫停。');SIM=r;target=null;navPath=null;me.x=r.pts[0][0];me.y=r.pts[0][1];follow=true;$('follow').classList.add('on');
+  centerOn(me.x,me.y,Math.max(V.k,Math.min(W/MW,H/MH)*2.4));if(r.to.b)focus=r.to.b};
+$('nStop').onclick=stopSim;
+/* ---------- added tenants (shared db, local fallback) ---------- */
+let ADD=[],tdb=null,local=false,editId=null;
+const LKEY='tyht-added-tenants';
+$('tB').innerHTML=[...B.filter(b=>b.k==='b').sort((a,b)=>a.id.localeCompare(b.id)).map(b=>[b.id,b.id+' 棟（'+(DATA.p[b.id]||b.no)+'）']),...B.filter(b=>b.k!=='b').map(b=>[b.id,b.hall?b.hall.name:b.id])]
+  .map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');
+const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+function applyAdd(list){ADD=list.filter(x=>x&&BY[x.b]&&str(x.name,80).trim()).map(x=>{const b=BY[x.b],o={i:'a'+x.id,id:x.id,added:true,b:x.b,name:str(x.name,80),en:str(x.en,120),phone:str(x.phone,30),fax:str(x.fax,30),floor:str(x.floor,20),web:str(x.web,200),intro:str(x.intro,400),ts:+x.ts||0};
+    o.addr=(DATA.p[b.id]||'').replace(/\s*\(.*$/,'')+(o.floor?' '+o.floor:'');o.key=(o.name+' '+o.en+' '+o.intro+' '+o.b+'棟 '+o.addr+' 新增').toLowerCase();return o}).sort((a,b)=>b.ts-a.ts);
+  COA=CO.concat(ADD);B.forEach(b=>b.cos=COA.filter(c=>c.b===b.id));renderRes();renderMine();buildNavOpts();}
+function renderMine(){$('mine').innerHTML=ADD.length?`<li style="border:0;color:var(--mute);font-size:13px">已新增 ${ADD.length} 家${local?'（僅存於此瀏覽器）':'（所有檢視者共用）'}</li>`+ADD.map(c=>`<li><span>${esc(bShort(c.b))} · ${esc(c.name)}</span><span style="flex:none"><button data-show="${esc(c.id)}">查看</button> <button data-edit="${esc(c.id)}">編輯</button> <button data-del="${esc(c.id)}">刪除</button></span></li>`).join(''):''}
+$('mine').onclick=e=>{const a=e.target.closest('[data-show]'),ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');
+  if(a){const c=ADD.find(x=>x.id===a.dataset.show);if(c)showCo(c)}if(ed)editT(ed.dataset.edit);if(dl)delT(dl.dataset.del)};
+const msg=(t)=>{$('tMsg').textContent=t};
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(ADD.map(({id,b,name,en,floor,phone,fax,web,intro,ts})=>({id,b,name,en,floor,phone,fax,web,intro,ts}))))}catch(e){}}
+function loadLocal(){local=true;let l=[];try{l=JSON.parse(localStorage.getItem(LKEY)||'[]')}catch(e){}applyAdd(Array.isArray(l)?l:[]);$('addMode').textContent='存於此瀏覽器'}
+const errTxt=e=>e&&e.code==='invalid_argument'?'你目前的權限無法新增或修改（需為參與者以上）。':e&&e.code==='quota_exceeded'?'資料庫已滿，請先刪除部分資料。':'儲存失敗，請稍後再試。';
+function editT(id){const c=ADD.find(x=>x.id===id);if(!c)return;editId=id;$('tB').value=c.b;$('tFl').value=c.floor;$('tN').value=c.name;$('tEn').value=c.en;$('tPh').value=c.phone;$('tFx').value=c.fax;$('tW').value=c.web;$('tI').value=c.intro;
+  if(mobile.matches)setTab('more');$('fTitle').textContent='編輯廠戶';$('tSave').textContent='儲存修改';$('tCancel').hidden=false;$('addCard').scrollIntoView({behavior:'smooth',block:'start'});$('tN').focus();msg('')}
+function resetForm(){editId=null;$('tf').reset();$('fTitle').textContent='新增廠戶';$('tSave').textContent='新增廠戶';$('tCancel').hidden=true}
+$('tCancel').onclick=()=>{resetForm();msg('')};
+const confirmDel=new Set();
+async function delT(id){const c=ADD.find(x=>x.id===id);if(!c)return;
+  if(!confirmDel.has(id)){confirmDel.add(id);msg(`再按一次「刪除」以確認刪除「${c.name}」。`);setTimeout(()=>confirmDel.delete(id),5000);return}
+  confirmDel.delete(id);
+  if(local){applyAdd(ADD.filter(x=>x.id!==id));saveLocal();msg('已刪除。')}
+  else try{await tdb.collection('tenants').doc(id).delete();msg('已刪除。')}catch(e){msg(errTxt(e))}
+  if(focus&&$('sel').textContent.includes(c.name)){focus=null;$('sel').innerHTML=''}}
+$('tf').onsubmit=async e=>{e.preventDefault();const name=$('tN').value.trim();if(!name){msg('請填寫公司名稱。');return}
+  let web=$('tW').value.trim();if(web&&!/^https?:\/\//i.test(web))web='https://'+web;
+  const rec={b:$('tB').value,name,en:$('tEn').value.trim(),floor:$('tFl').value.trim(),phone:$('tPh').value.trim(),fax:$('tFx').value.trim(),web,intro:$('tI').value.trim(),ts:Date.now()};
+  const dup=COA.find(c=>c.name===name&&c.b===rec.b&&c.id!==editId);if(dup&&!editId){msg('這棟已有同名廠戶。');return}
+  $('tSave').disabled=true;
+  try{if(local){const id=editId||('l'+Date.now().toString(36));applyAdd([{...rec,id},...ADD.filter(x=>x.id!==id)]);saveLocal()}
+    else if(editId)await tdb.collection('tenants').doc(editId).set(rec);else await tdb.collection('tenants').add(rec);
+    msg(editId?'已儲存修改。':`已新增「${name}」到 ${bShort(rec.b)}。`);const b=BY[rec.b];resetForm();if(b)goTo(b)}
+  catch(err){msg(errTxt(err))}finally{$('tSave').disabled=false}};
+(async()=>{try{tdb=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){tdb=null}
+  if(!tdb){loadLocal();return}
+  $('addMode').textContent='載入中…';const tm=setTimeout(()=>$('addMode').textContent='暫時無法連線，資料可能不是最新',10000);
+  tdb.collection('tenants').orderBy('ts','desc').limit(1000).onSnapshot(snap=>{if(!snap.metadata.fromCache){clearTimeout(tm);$('addMode').textContent='所有檢視者共用'}
+    applyAdd(snap.docs.map(d=>({...d.data(),id:d.id})))},err=>{clearTimeout(tm);$('addMode').textContent=err.code==='revoked'?'':'無法讀取共用資料';});})();
+const mobile=matchMedia('(max-width:700px)');
+function setTab(t){document.querySelectorAll('aside .card').forEach(c=>c.classList.toggle('show',c.dataset.tab===t));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t2===t));if(mobile.matches)window.scrollTo({top:0})}
+$('mvT').onclick=()=>{const on=fig.classList.toggle('padon');$('mvT').classList.toggle('on',on)};
+const gpsToggle=()=>gpsW!==null?gpsStop('GPS 已關閉，目前為模擬位置。'):gpsStart();
+$('gpsB').onclick=gpsToggle;$('gpsOn').onclick=gpsToggle;$('gpsCal').onclick=startCal;
+$('gpsCalClr').onclick=()=>{cal={dx:0,dy:0};try{localStorage.removeItem('tyht-gps-cal')}catch(e){}toast('已清除校正')};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t2]');if(b)setTab(b.dataset.t2)};setTab('find');
+$('srcNote').innerHTML=`廠商名錄：<a href="${esc(safeUrl(DATA.src))}" target="_blank" rel="noopener" style="color:var(--blue)">台元科技園區服務網</a>，${esc(DATA.date)} 擷取，共 ${CO.length} 筆；店家、會館與場地資料取自同一網站 2026-12-03 頁面。`;
+renderRes();reset(7.75);locUI();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

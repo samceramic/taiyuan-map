@@ -125,6 +125,15 @@ ol.steps{margin:4px 0 0;padding-left:1.4em;font-size:14px;max-height:260px;overf
 #gpsB.on{background:#1a73e8;border-color:#1a73e8;color:#fff}
 .gpsrow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
 #gpsS{font-size:13px;color:var(--mute);margin:0 0 8px}
+.gm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+a.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:8px;background:#188038;color:#fff;font-weight:700;font-size:14px;text-decoration:none}
+a.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+a.gml{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #188038;color:#188038;font-size:14px;text-decoration:none}
+.gm select{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 6px}
+.browse{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+.browse b{grid-column:1/-1;font-size:13px;color:var(--mute);font-weight:500}
+.browse select{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 6px;width:100%}
+.browse .w{grid-column:1/-1}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .chips button{min-height:34px;padding:0 9px;font-size:13px}
 
@@ -156,6 +165,12 @@ ol.steps{margin:4px 0 0;padding-left:1.4em;font-size:14px;max-height:260px;overf
     <h2>搜尋園區 <small id="cnt"></small></h2>
     <input class="search" id="q" type="search" placeholder="廠商、店家、會議室或棟別，例如 咖啡、E棟" autocomplete="off" aria-label="搜尋廠商、店家與會館">
     <div class="chips" id="chips"></div>
+    <div class="browse">
+      <b>或從名單選擇</b>
+      <select id="bCat" aria-label="類別"><option value="c">廠商</option><option value="s">店家</option><option value="v">會議場地</option></select>
+      <select id="bBld" aria-label="棟別"></select>
+      <select id="bItem" class="w" aria-label="名稱"></select>
+    </div>
     <ul class="res" id="res"></ul>
     <div id="sel" class="co"></div>
   </div>
@@ -171,6 +186,9 @@ ol.steps{margin:4px 0 0;padding-left:1.4em;font-size:14px;max-height:260px;overf
       <div class="seg adv"><label><input type="radio" name="nx" value="1"><span>1×</span></label><label><input type="radio" name="nx" value="5" checked><span>5×</span></label><label><input type="radio" name="nx" value="20"><span>20×</span></label></div>
     </div>
     <div class="row" style="margin-top:8px"><button class="go" id="nGo">開始模擬導航</button><button id="nStop">停止</button><button id="nClr">清除路線</button></div>
+    <div class="gm"><a class="btn" id="gmA" href="https://www.google.com/maps" target="_blank" rel="noopener">Google 地圖導航</a>
+      <select id="gmM" aria-label="Google 地圖交通方式"><option value="driving">開車</option><option value="transit">大眾運輸</option><option value="walking">步行</option></select></div>
+    <p class="note" id="gmN" style="margin-top:4px"></p>
     <div id="nOut"></div>
   </div>
   <div class="card" data-tab="nav">
@@ -475,16 +493,27 @@ function gpsStart(){if(!('geolocation' in navigator)){gpsMsg('這個瀏覽器不
 function gpsStop(msg){if(gpsW!==null){try{navigator.geolocation.clearWatch(gpsW)}catch(e){}}gpsW=null;gps=null;calibrating=false;gpsUI(false);if(msg)gpsMsg(msg)}
 function onPos(p){if(gpsW===null)return;const{latitude:la,longitude:ln,accuracy:acc,heading:hd,speed:sp}=p.coords;let[x,y]=fromLL(la,ln);x+=cal.dx;y+=cal.dy;
   const far=Math.hypot(x-CEN[0],y-CEN[1])*S;gps={la,ln,acc,x,y,far};
-  if(x<-200||x>MW+200||y<-200||y>MH+200){const t=`你目前距離園區約 ${(far/1000).toFixed(1)} 公里，不在地圖範圍內，藍點維持原位置。`;gpsMsg(t);if(!gpsCentered){gpsCentered=true;toast(t,6000)}return}
+  if(x<-200||x>MW+200||y<-200||y>MH+200){const t=`你目前距離園區約 ${(far/1000).toFixed(1)} 公里，不在地圖範圍內。可用「Google 地圖導航」從目前位置開車前往。`;gpsMsg(t);gmSync();if(!gpsCentered){gpsCentered=true;toast(t,6000)}return}
   const d=Math.hypot(x-me.x,y-me.y)*S;if(hd!=null&&!isNaN(hd)&&sp>.5)me.hd=hd;else if(d>2)me.hd=bearing([me.x,me.y],[x,y]);
   me.x=x;me.y=y;if($('nFrom').value!=='me')$('nFrom').value='me';
   gpsMsg(`GPS 定位中 · 精度 ±${Math.round(acc)} m · ${new Date().toLocaleTimeString('zh-TW',{hour12:false})}${cal.dx||cal.dy?' · 已校正':''}`);
-  if(!gpsCentered){gpsCentered=true;centerOn(x,y,Math.max(V.k,Math.min(W/MW,H/MH)*2.5));follow=true;$('follow').classList.add('on');toast(`已定位，精度約 ±${Math.round(acc)} m`)}}
+  gmSync();if(!gpsCentered){gpsCentered=true;centerOn(x,y,Math.max(V.k,Math.min(W/MW,H/MH)*2.5));follow=true;$('follow').classList.add('on');toast(`已定位，精度約 ±${Math.round(acc)} m`)}}
 function onErr(e){const m=e.code===1?'無法使用 GPS：定位未獲允許，或目前的頁面環境不提供定位（在 Claude 中開啟即是如此）。請用 https 網址（例如 GitHub Pages）開啟，並允許瀏覽器取得位置。':e.code===2?'暫時無法取得位置，請移到戶外或開啟 Wi-Fi 後再試。':'定位逾時，持續嘗試中…';
   if(e.code!==1&&gps){gpsMsg(m+'（保留上次位置）');return}toast(m,7000);if(e.code!==1){gpsMsg(m);return}gpsStop(m)}
 function startCal(){if(!gps){toast('請先開啟 GPS 定位，再校正位置。');return}calibrating=true;cv.classList.add('place');toast('請在地圖上點選你實際所在的位置',5000)}
 function finishCal(x,y){const rx=gps.x-cal.dx,ry=gps.y-cal.dy;cal={dx:x-rx,dy:y-ry};try{localStorage.setItem('tyht-gps-cal',JSON.stringify(cal))}catch(e){}
   me.x=x;me.y=y;gps.x=x;gps.y=y;calibrating=false;cv.classList.remove('place');gpsMsg(`已校正，偏移約 ${fmt(Math.hypot(cal.dx,cal.dy)*S)} m`);toast('已校正 GPS 位置')}
+
+/* ---------- Google Maps hand-off ---------- */
+const ADDR={};for(const[k,v]of Object.entries(DATA.p))ADDR[k]=v.replace(/\s*[（(].*$/,'');
+Object.assign(ADDR,{L:'台元一街7號',Z:'台元二街16號',D:'台元街26號','二期會館':'台元街34號','三期會館':'台元一街3號','五期會館':'台元一街2號','八期會館':'台元二街7號'});
+function gmDest(v){const A=placeOf(v);if(A.b&&ADDR[A.b.id])return{q:'302新竹縣竹北市'+ADDR[A.b.id],lab:ADDR[A.b.id]+'（'+(A.b.hall?A.b.hall.name:bLabel(A.b))+'）'};
+  const[la,ln]=A.b?toLL(A.b.x+A.b.w/2,A.b.y+A.b.h/2):toLL(A.pt[0],A.pt[1]);return{q:la.toFixed(6)+','+ln.toFixed(6),lab:A.l+'（約略座標）'}}
+function gmUrl(v,mode){const d=gmDest(v);let u='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(d.q)+'&travelmode='+(mode||'driving');
+  if(gps&&gps.acc<500)u+='&origin='+gps.la.toFixed(6)+','+gps.ln.toFixed(6);return u}
+const gmLink=v=>`<a class="gml" href="${esc(gmUrl(v,$('gmM').value))}" target="_blank" rel="noopener">Google 地圖</a>`;
+function gmSync(){const v=$('nTo').value;if(!v)return;const d=gmDest(v);$('gmA').href=gmUrl(v,$('gmM').value);
+  $('gmA').textContent='Google 地圖導航';$('gmN').textContent='目的地：'+d.lab+(gps?' · 從你的 GPS 位置出發':' · 從手機目前位置出發');}
 
 /* ---------- view ---------- */
 let W=0,H=0,dpr=1,V={k:1,x:0,y:0};
@@ -622,22 +651,22 @@ function showCo(c){const b=BY[c.b];focus=b;centerOn(b.x+b.w/2,b.y+b.h/2,Math.max
   <dl><dt>位置</dt><dd>${esc(bLabel(b))} ${esc(c.floor)}</dd><dt>地址</dt><dd>${esc(c.addr)}</dd><dt>電話</dt><dd>${esc(c.phone)}</dd><dt>傳真</dt><dd>${esc(c.fax)}</dd>
   ${u?`<dt>網站</dt><dd><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//,''))}</a></dd>`:''}</dl>
   ${c.intro?`<p class="intro">${esc(c.intro.length>140?c.intro.slice(0,140)+'…':c.intro)}</p>`:''}
-  <div class="row"><button class="go" data-nav="c:${esc(c.i)}">導航到這裡</button><button data-bld="${esc(b.id)}">${esc(bLabel(b))}所有廠商</button>${c.added?`<button data-edit="${esc(c.id)}">編輯</button><button data-del="${esc(c.id)}">刪除</button>`:''}</div></div>`;}
+  <div class="row"><button class="go" data-nav="c:${esc(c.i)}">導航到這裡</button>${gmLink('c:'+c.i)}<button data-bld="${esc(b.id)}">${esc(bLabel(b))}所有廠商</button>${c.added?`<button data-edit="${esc(c.id)}">編輯</button><button data-del="${esc(c.id)}">刪除</button>`:''}</div></div>`;}
 function goTo(b){focus=b;centerOn(b.x+b.w/2,b.y+b.h/2,Math.max(V.k,Math.min(W/MW,H/MH)*2.2));follow=false;$('follow').classList.remove('on')}
 const card=(h)=>`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px">${h}</div>`;
 function showStore(x){const b=BY[x.b];goTo(b);const o=openNow(x.hours);
   $('sel').innerHTML=card(`<b style="font-size:16px">${esc(x.name)}</b> ${o===null?'':`<span class="open${o?'':' no'}">${o?'營業中':'休息中'}</span>`}<br><span class="note">${esc(x.cat)} · ${esc(x.desc)}</span>
   <dl><dt>位置</dt><dd>${esc(bLabel(b))}</dd><dt>地址</dt><dd>${esc(x.addr)}</dd><dt>電話</dt><dd>${esc(x.phone||'官網未列')}</dd><dt>時間</dt><dd>${esc(hrsTxt(x.hours))}，週末公休</dd></dl>
-  ${x.note?`<p class="intro">${esc(x.note)}</p>`:''}<div class="row"><button class="go" data-nav="s:${x.i}">導航到這裡</button><button data-bld="${esc(b.id)}">${esc(bLabel(b))}全部</button></div>`)}
+  ${x.note?`<p class="intro">${esc(x.note)}</p>`:''}<div class="row"><button class="go" data-nav="s:${x.i}">導航到這裡</button>${gmLink('s:'+x.i)}<button data-bld="${esc(b.id)}">${esc(bLabel(b))}全部</button></div>`)}
 function showVenue(x){const b=BY[x.b];if(b)goTo(b);
   $('sel').innerHTML=card(`<b style="font-size:16px">${esc(x.name)}</b><br><span class="note">會議／活動場地</span>
   <dl><dt>位置</dt><dd>${b?esc((b.hall?b.hall.name:bLabel(b))+' '+x.fl):'配置圖上未標示'}</dd>${x.desc?`<dt>規模</dt><dd>${esc(x.desc)}</dd>`:''}<dt>借用</dt><dd>洽管理服務中心（台元街26號會館 2 樓）</dd></dl>
   <p class="intro"><a href="https://www.tyht-service.com.tw/service/conference.htm" target="_blank" rel="noopener">場地借用頁面</a></p>
-  ${b?`<div class="row"><button class="go" data-nav="v:${x.i}">導航到這裡</button><button data-bld="${esc(b.id)}">${esc(bLabel(b))}全部</button></div>`:''}`)}
+  ${b?`<div class="row"><button class="go" data-nav="v:${x.i}">導航到這裡</button>${gmLink('v:'+x.i)}<button data-bld="${esc(b.id)}">${esc(bLabel(b))}全部</button></div>`:''}`)}
 function showBld(b){focus=b;const pg=DATA.p[b.id];
   $('sel').innerHTML=`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px"><b style="font-size:16px">${esc(bLabel(b))}</b> <span class="note">${esc(pg||b.no)}</span>
   <p class="note" style="margin:4px 0">推估員工 ${fmt(b.H)} 人 · 目前在內 <span id="bOcc">${fmt(b.occ)}</span> 人 · 今日抵達 <span id="bArr">${fmt(b.arr)}</span></p>
-  <div class="row" style="margin:6px 0"><button class="go" data-nav="b:${esc(b.id)}">導航到這裡</button><button id="clr">顯示全部車流</button></div>
+  <div class="row" style="margin:6px 0"><button class="go" data-nav="b:${esc(b.id)}">導航到這裡</button>${gmLink('b:'+b.id)}<button id="clr">顯示全部車流</button></div>
   ${b.hall?`<p style="margin:6px 0 2px"><b>${esc(b.hall.name)}</b> <span class="note">${esc(b.hall.addr)}</span></p>${b.hall.fl.map(([f,t])=>`<div class="fl"><b>${esc(f)}</b>${esc(t)}</div>`).join('')}${b.hall.extra?`<p class="note">${esc(b.hall.extra)}</p>`:''}`:''}
   ${(b.sts.length+b.vns.length+b.cos.length)?`<ul class="res">${[...b.sts.map(x=>({t:'s',x})),...b.vns.map(x=>({t:'v',x})),...b.cos.map(x=>({t:'c',x}))].map(itemHtml).join('')}</ul>`:'<p class="note">名錄中沒有這棟的廠商或店家資料。</p>'}</div>`;}
 $('sel').onclick=e=>{const ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');if(ed){editT(ed.dataset.edit);return}if(dl){delT(dl.dataset.del);return}
@@ -727,13 +756,13 @@ function buildNavOpts(keepTo){const g=(lab,arr)=>arr.length?`<optgroup label="${
   const f=$('nFrom').value||'me',t=keepTo||$('nTo').value||'b:三期會館';
   $('nFrom').innerHTML='<option value="me">我的藍點位置</option>'+base;$('nTo').innerHTML=base;
   $('nFrom').value=f;if($('nFrom').value!==f)$('nFrom').value='me';$('nTo').value=t;if($('nTo').value!==t)$('nTo').value='b:三期會館'}
-buildNavOpts();
+buildNavOpts();gmSync();
 const replan=()=>{stopSim();const r=plan();if(r){RT=null;target=null;navPath=null}return r};
 function setFrom(){const v=$('nFrom').value;if(v!=='me'){const A=placeOf(v);me.x=A.pt[0];me.y=A.pt[1]}replan();if(PLANR)showRoute()}
 function showRoute(){const xs=PLANR.pts.map(p=>p[0]),ys=PLANR.pts.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
   centerOn((x0+x1)/2,(y0+y1)/2,Math.min(W/(x1-x0+90),H/(y1-y0+90),Math.min(W/MW,H/MH)*3));follow=false;$('follow').classList.remove('on');focus=PLANR.to.b||null}
-function navTo(v){$('nFrom').value='me';$('nTo').value=v;if($('nTo').value!==v)buildNavOpts(v);replan();if(PLANR)showRoute()}
-$('nFrom').onchange=setFrom;$('nTo').onchange=()=>{replan();if(PLANR)showRoute()};$('nClr').onclick=()=>{stopSim();PLANR=null;$('nOut').innerHTML=''};
+function navTo(v){$('nFrom').value='me';$('nTo').value=v;if($('nTo').value!==v)buildNavOpts(v);replan();gmSync();if(PLANR)showRoute()}
+$('nFrom').onchange=setFrom;$('nTo').onchange=()=>{replan();gmSync();if(PLANR)showRoute()};$('gmM').onchange=gmSync;$('gmA').addEventListener('click',gmSync);$('nClr').onclick=()=>{stopSim();PLANR=null;$('nOut').innerHTML=''};
 document.querySelectorAll('input[name=nm]').forEach(r=>r.onchange=()=>{simMode=r.value;replan()});
 document.querySelectorAll('input[name=nx]').forEach(r=>r.onchange=()=>simX=+r.value);
 $('nSwap').onclick=()=>{const a=$('nFrom').value,b=$('nTo').value;$('nFrom').value=b;$('nTo').value=a==='me'?'st':a;if($('nFrom').value!==b)$('nFrom').value='me';setFrom()};
@@ -748,7 +777,7 @@ $('tB').innerHTML=[...B.filter(b=>b.k==='b').sort((a,b)=>a.id.localeCompare(b.id
 const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 function applyAdd(list){ADD=list.filter(x=>x&&BY[x.b]&&str(x.name,80).trim()).map(x=>{const b=BY[x.b],o={i:'a'+x.id,id:x.id,added:true,b:x.b,name:str(x.name,80),en:str(x.en,120),phone:str(x.phone,30),fax:str(x.fax,30),floor:str(x.floor,20),web:str(x.web,200),intro:str(x.intro,400),ts:+x.ts||0};
     o.addr=(DATA.p[b.id]||'').replace(/\s*\(.*$/,'')+(o.floor?' '+o.floor:'');o.key=(o.name+' '+o.en+' '+o.intro+' '+o.b+'棟 '+o.addr+' 新增').toLowerCase();return o}).sort((a,b)=>b.ts-a.ts);
-  COA=CO.concat(ADD);B.forEach(b=>b.cos=COA.filter(c=>c.b===b.id));renderRes();renderMine();buildNavOpts();}
+  COA=CO.concat(ADD);B.forEach(b=>b.cos=COA.filter(c=>c.b===b.id));renderRes();renderMine();buildNavOpts();bFill(true);}
 function renderMine(){$('mine').innerHTML=ADD.length?`<li style="border:0;color:var(--mute);font-size:13px">已新增 ${ADD.length} 家${local?'（僅存於此瀏覽器）':'（所有檢視者共用）'}</li>`+ADD.map(c=>`<li><span>${esc(bShort(c.b))} · ${esc(c.name)}</span><span style="flex:none"><button data-show="${esc(c.id)}">查看</button> <button data-edit="${esc(c.id)}">編輯</button> <button data-del="${esc(c.id)}">刪除</button></span></li>`).join(''):''}
 $('mine').onclick=e=>{const a=e.target.closest('[data-show]'),ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');
   if(a){const c=ADD.find(x=>x.id===a.dataset.show);if(c)showCo(c)}if(ed)editT(ed.dataset.edit);if(dl)delT(dl.dataset.del)};
@@ -789,6 +818,25 @@ const gpsToggle=()=>gpsW!==null?gpsStop('GPS 已關閉，目前為模擬位置�
 $('gpsB').onclick=gpsToggle;$('gpsOn').onclick=gpsToggle;$('gpsCal').onclick=startCal;
 $('gpsCalClr').onclick=()=>{cal={dx:0,dy:0};try{localStorage.removeItem('tyht-gps-cal')}catch(e){}toast('已清除校正')};
 $('tabs').onclick=e=>{const b=e.target.closest('[data-t2]');if(b)setTab(b.dataset.t2)};setTab('find');
+/* ---------- dropdown browsing ---------- */
+function bOrder(id){const b=BY[id];return(b&&b.k==='b'?'0':'1')+id}
+function bList(){const cat=$('bCat').value;return(cat==='c'?COA:cat==='s'?ST:VN.filter(x=>BY[x.b])).slice().sort((a,b)=>bOrder(a.b).localeCompare(bOrder(b.b))||a.name.localeCompare(b.name,'zh-Hant'))}
+function bName(id){const b=BY[id];return b?(b.k==='b'?id+' 棟':(b.hall?b.hall.name:id)):id}
+function bFill(keep){const cat=$('bCat').value,all=bList(),unit=cat==='c'?'家':cat==='s'?'家':'處';
+  const ids=[...new Set(all.map(x=>x.b))],bv=keep?$('bBld').value:'';
+  $('bBld').innerHTML=`<option value="">全部棟別（${all.length}）</option>`+ids.map(id=>`<option value="${esc(id)}">${esc(bName(id))}（${all.filter(x=>x.b===id).length}）</option>`).join('');
+  $('bBld').value=ids.includes(bv)?bv:'';bItems()}
+function bItems(){const cat=$('bCat').value,bv=$('bBld').value,list=bList().filter(x=>!bv||x.b===bv),word=cat==='c'?'廠商':cat==='s'?'店家':'場地';
+  const opt=x=>`<option value="${cat}:${esc(x.i)}">${esc(x.name)}${cat==='c'&&x.floor?'　'+esc(x.floor):''}${x.added?'（新增）':''}</option>`;
+  $('bItem').innerHTML=`<option value="">選擇${word}（${list.length}）</option>`+(bv?list.map(opt).join(''):[...new Set(list.map(x=>x.b))].map(id=>`<optgroup label="${esc(bName(id))}">${list.filter(x=>x.b===id).map(opt).join('')}</optgroup>`).join(''));
+  return list}
+function bShow(){const list=bItems(),cat=$('bCat').value;$('q').value='';
+  $('cnt').textContent=`${bName($('bBld').value)||'全部'} · ${list.length} 筆`;
+  $('res').innerHTML=list.slice(0,200).map(x=>itemHtml({t:cat,x})).join('')}
+$('bCat').onchange=()=>{bFill(false);bShow()};$('bBld').onchange=bShow;
+$('bItem').onchange=()=>{const v=$('bItem').value;if(!v)return;const k=v[0],id=v.slice(2);
+  if(k==='c'){const x=coBy(id);if(x)showCo(x)}else if(k==='s')showStore(ST[+id]);else showVenue(VN[+id])};
+bFill(false);
 $('srcNote').innerHTML=`廠商名錄：<a href="${esc(safeUrl(DATA.src))}" target="_blank" rel="noopener" style="color:var(--blue)">台元科技園區服務網</a>，${esc(DATA.date)} 擷取，共 ${CO.length} 筆；店家、會館與場地資料取自同一網站 2026-12-03 頁面。`;
 renderRes();reset(7.75);locUI();requestAnimationFrame(frame);
 }

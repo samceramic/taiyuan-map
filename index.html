@@ -199,6 +199,7 @@ a.gml{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;bord
 .lbw{background:none;border:0}.lbw span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#1f4fa8;color:#fff;font:700 12px/1 "Noto Sans TC",sans-serif;padding:4px 6px;border-radius:5px;border:1.5px solid #fff;box-shadow:0 1px 4px #0006;cursor:pointer}
 .lbw span.r{background:#d7262e}.lbw span.g{background:#c62828;font-size:11px;padding:3px 5px}.lbw span.pa{background:#1e8e3e;border-radius:50%;padding:5px}.lbw span.pz{background:#d7262e;border-radius:50%;padding:5px}
 .lbw span.f{outline:3px solid #ffd400}
+.lmap.picking,.lmap.picking .leaflet-interactive{cursor:crosshair!important}
 </style>
 </head>
 <body>
@@ -583,11 +584,12 @@ function finishCal(x,y){const off=Math.round(mDist([gps.x,gps.y],[x,y]));
 /* ---------- Google Maps hand-off ---------- */
 const ADDR={};for(const[k,v]of Object.entries(DATA.p))ADDR[k]=v.replace(/\s*[（(].*$/,'');
 Object.assign(ADDR,{L:'台元一街7號',Z:'台元二街16號',D:'台元街26號','二期會館':'台元街34號','三期會館':'台元一街3號','五期會館':'台元一街2號','八期會館':'台元二街7號'});
-function gmDest(v){const A=placeOf(v);if(A.b&&ADDR[A.b.id])return{q:'302新竹縣竹北市'+ADDR[A.b.id],lab:ADDR[A.b.id]+'（'+(A.b.hall?A.b.hall.name:bLabel(A.b))+'）'};
+function gmDest(v){if(v==='st')return{q:'竹北車站',lab:'竹北火車站'};if(v==='h6')return{q:'竹北交流道',lab:'竹北交流道'};const A=placeOf(v);if(A.b&&ADDR[A.b.id])return{q:'302新竹縣竹北市'+ADDR[A.b.id],lab:ADDR[A.b.id]+'（'+(A.b.hall?A.b.hall.name:bLabel(A.b))+'）'};
   const[la,ln]=A.b?toLL(A.b.x+A.b.w/2,A.b.y+A.b.h/2):toLL(A.pt[0],A.pt[1]);return{q:la.toFixed(6)+','+ln.toFixed(6),lab:A.l+'（約略座標）'}}
 function gmUrl(v,mode){const d=gmDest(v);let u='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(d.q)+'&travelmode='+(mode||'driving');
-  if(gps&&gps.acc<500)u+='&origin='+gps.la.toFixed(6)+','+gps.ln.toFixed(6);return u}
-const gmMode=()=>gps&&gps.far>1500?'driving':gps?'walking':'driving';
+  const o=gmOrigin();if(o)u+='&origin='+encodeURIComponent(o);return u}
+function gmOrigin(){const f=$('nFrom').value;if(f==='me')return gps&&gps.acc<500?gps.la.toFixed(6)+','+gps.ln.toFixed(6):'';return gmDest(f).q}
+const gmMode=()=>$('nFrom').value!=='me'?(simMode==='moto'?'driving':'walking'):gps&&gps.far>1500?'driving':gps?(simMode==='moto'?'driving':'walking'):'driving';
 const gmLink=v=>`<a class="gml" href="${esc(gmUrl(v,gmMode()))}" target="_blank" rel="noopener">Google 地圖</a>`;
 function gmSync(){const v=$('nTo').value;if(!v)return;const d=gmDest(v);$('gmA').href=gmUrl(v,gmMode());
   $('gmA').textContent='Google 地圖';$('gmN').textContent='目的地：'+d.lab+(gps?' · 從你的 GPS 位置出發':' · 從手機目前位置出發');}
@@ -834,8 +836,8 @@ buildNavOpts();gmSync();
 const replan=()=>{stopSim();const r=plan();if(r){RT=null;target=null;navPath=null}return r};
 function setFrom(){const v=$('nFrom').value;if(v==='pick'&&!PICK.from){$('nFrom').value='me';startPick('from');return}replan();gmSync();if(PLANR)showRoute()}
 function setTo(){const v=$('nTo').value;if(v==='pickTo'&&!PICK.to){$('nTo').value=PLANR?$('nTo').dataset.prev||'b:三期會館':'b:三期會館';startPick('to');return}$('nTo').dataset.prev=v;replan();gmSync();if(PLANR)showRoute()}
-function pickBtns(){$('place').classList.toggle('on',pickMode==='from');cv.classList.toggle('place',!!pickMode)}
-function startPick(w){pickMode=pickMode===w?null:w;pickBtns();if(pickMode){toast(w==='from'?'請在平面圖上點選起點':'請在平面圖上點選目的地',4000);if(mobile.matches)window.scrollTo({top:0})}}
+function pickBtns(){$('place').classList.toggle('on',pickMode==='from');cv.classList.toggle('place',!!pickMode);$('lmap').classList.toggle('picking',!!pickMode)}
+function startPick(w){if(mapType==='g'||mapType==='gk'){toast('Google 地圖內無法點選，已切換到平面圖讓你點選',3500);setMapType('plan')}pickMode=pickMode===w?null:w;pickBtns();if(pickMode){toast(w==='from'?'請在平面圖上點選起點':'請在平面圖上點選目的地',4000);if(mobile.matches)window.scrollTo({top:0})}}
 function finishPick(x,y){const w=pickMode;pickMode=null;pickBtns();
   if(w==='from'){PICK.from=[x,y];buildNavOpts();$('nFrom').value='pick'}else{PICK.to=[x,y];buildNavOpts('pickTo');$('nTo').value='pickTo'}
   toast((w==='from'?'起點':'目的地')+'：'+pickLabel([x,y]),2500);if(w==='to')hasDest=true;replan();gmSync();navUI()}
@@ -951,7 +953,8 @@ function initLM(){if(LM)return;LM=L.map('lmap',{zoomControl:false,attributionCon
     b.lm=L.marker(ll,{icon:L.divIcon({className:'lbw',html:`<span class="${b.k==='b'?'':'r'}">${esc(t)}</span>`,iconSize:[0,0]}),keyboard:false}).addTo(LO.b).on('click',()=>{showBld(b);if(mobile.matches)setTab('find')})});
   Object.entries(GATES).forEach(([n,l])=>L.marker(llOf(...P[n]),{icon:L.divIcon({className:'lbw',html:`<span class="g">${esc(l)}</span>`,iconSize:[0,0]}),interactive:false}).addTo(LO.b));
   LM.fitBounds(L.latLngBounds(B.map(b=>llOf(b.x+b.w/2,b.y+b.h/2))).pad(.08));
-  LM.on('dragstart',()=>{if(follow){follow=false;$('follow').classList.remove('on')}})}
+  LM.on('dragstart',()=>{if(follow){follow=false;$('follow').classList.remove('on')}});
+  LM.on('click',e=>{if(pickMode){const[x,y]=fromLL(e.latlng.lat,e.latlng.lng);finishPick(x,y)}})}
 function lsync(force){if(!LM||!(mapType==='osm'||mapType==='sat'))return;
   // my position
   LO.me.clearLayers();const m=gps&&gps.far<2500?[gps.la,gps.ln]:llOf(me.x,me.y);
@@ -968,12 +971,12 @@ function lsync(force){if(!LM||!(mapType==='osm'||mapType==='sat'))return;
   B.forEach(b=>{if(b.lm){const el=b.lm.getElement();if(el)el.firstChild.classList.toggle('f',b===focus)}})}
 function gSrc(){const t=mapType==='gk'?'k':'m';
   if(hasDest&&PLANR){const d=gmDest($('nTo').value).q;let sa;
-    if($('nFrom').value==='me'&&gps)sa=gps.la.toFixed(5)+','+gps.ln.toFixed(5);else{const a=placeOf($('nFrom').value).pt,ll=toLL(a[0],a[1]);sa=ll[0].toFixed(5)+','+ll[1].toFixed(5)}
+    sa=gmOrigin();if(!sa){const a=placeOf($('nFrom').value).pt,ll=toLL(a[0],a[1]);sa=ll[0].toFixed(5)+','+ll[1].toFixed(5)}
     return`https://maps.google.com/maps?saddr=${encodeURIComponent(sa)}&daddr=${encodeURIComponent(d)}&dirflg=${simMode==='moto'?'d':'w'}&t=${t}&hl=zh-TW&output=embed`}
   if(hasDest)return`https://maps.google.com/maps?q=${encodeURIComponent(gmDest($('nTo').value).q)}&z=18&t=${t}&hl=zh-TW&output=embed`;
   if(focus)return`https://maps.google.com/maps?q=${encodeURIComponent(ADDR[focus.id]?'302新竹縣竹北市'+ADDR[focus.id]:toLL(focus.x+focus.w/2,focus.y+focus.h/2).map(v=>v.toFixed(6)).join(','))}&z=18&t=${t}&hl=zh-TW&output=embed`;
   return`https://maps.google.com/maps?q=${encodeURIComponent('台元科技園區')}&ll=24.8403,121.0160&z=17&t=${t}&hl=zh-TW&output=embed`}
-function gsync(){if(!(mapType==='g'||mapType==='gk'))return;const src=gSrc(),k=src.replace(/saddr=[^&]*/,'')+($('nFrom').value==='me'?'':src);
+function gsync(){if(!(mapType==='g'||mapType==='gk'))return;const src=gSrc(),k=$('nFrom').value==='me'?src.replace(/saddr=[^&]*/,''):src;
   if(k!==gKey){gKey=k;$('gmf').src=src;
     const open=hasDest?gmUrl($('nTo').value,gmMode()):'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('台元科技園區');
     note(`Google 地圖內嵌${hasDest?'（顯示到目的地的路線）':''} · <a href="${esc(open)}" target="_blank" rel="noopener">在 Google 地圖開啟</a><br><span style="color:var(--mute)">若沒有出現地圖：Claude 預覽環境不允許內嵌外部網站，請在 GitHub Pages 網址開啟。</span>`)}}

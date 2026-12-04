@@ -200,12 +200,13 @@ a.gml{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;bord
 .lbw span.r{background:#d7262e}.lbw span.g{background:#c62828;font-size:11px;padding:3px 5px}.lbw span.pa{background:#1e8e3e;border-radius:50%;padding:5px}.lbw span.pz{background:#d7262e;border-radius:50%;padding:5px}
 .lbw span.f{outline:3px solid #ffd400}
 .lmap.picking,.lmap.picking .leaflet-interactive{cursor:crosshair!important}
-.bpop{position:absolute;z-index:8;transform:translate(-50%,calc(-100% - 12px));background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0004;padding:10px 12px 10px;width:min(270px,calc(100% - 24px));font-size:14px;line-height:1.45}
+.bpop{position:absolute;z-index:8;transform:translate(-50%,calc(-100% - 12px));background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0004;padding:10px 12px 10px;width:min(270px,calc(100% - 76px));font-size:14px;line-height:1.45}
 .bpop[hidden]{display:none}
 .bpop::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:var(--panel);border:1px solid var(--line);border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg)}
 .bpop b{font-size:16px;display:block;padding-right:26px}.bpop .ad{color:var(--ink);margin:2px 0}.bpop .mt{color:var(--mute);font-size:12px}
 .bpop .bx{position:absolute;right:4px;top:4px;width:36px;height:36px;min-height:0;padding:0;border:0;background:none;font-size:20px;color:var(--mute)}
 .bpop .acts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.bpop .acts button{min-height:40px;padding:0 6px;font-size:14px}
+.bpop .acts .gg{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:8px;background:#188038;color:#fff;font-weight:700;font-size:14px;text-decoration:none}
 .bpop .acts .a{background:#1e8e3e;border-color:#1e8e3e;color:#fff}.bpop .acts .z{background:#d7262e;border-color:#d7262e;color:#fff}.bpop .acts .w{grid-column:1/-1}
 .leaflet-popup-content .bpop{position:static;transform:none;box-shadow:none;border:0;padding:0;width:230px}.leaflet-popup-content .bpop::after{display:none}
 .pinw{background:none;border:0}
@@ -218,6 +219,26 @@ a.gml{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;bord
 @keyframes pindrop{0%{transform:translateY(-60px) rotate(-45deg);opacity:0}60%{opacity:1}100%{transform:translateY(0) rotate(-45deg)}}
 @keyframes pinpulse{0%{transform:scale(.4);opacity:.9}100%{transform:scale(2.4);opacity:0}}
 @media(prefers-reduced-motion:reduce){.pinw .body,.pinw .pulse{animation:none}}
+@keyframes popIn{0%{opacity:0;transform:translate(-50%,calc(-100% - 2px)) scale(.85)}100%{opacity:1;transform:translate(-50%,calc(-100% - 12px)) scale(1)}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+@keyframes dropIn{0%{opacity:0;transform:translateY(-8px) scaleY(.96)}100%{opacity:1;transform:none}}
+@keyframes menuIn{0%{opacity:0;transform:scale(.9)}100%{opacity:1;transform:none}}
+@keyframes barIn{0%{opacity:0;transform:translateY(-6px);max-height:0}100%{opacity:1;transform:none;max-height:140px}}
+@keyframes btnPop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:none}}
+.bpop:not([hidden]){animation:popIn .28s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:50% 100%}
+.bpop .acts>*{animation:fadeUp .3s ease both}.bpop .acts>*:nth-child(2){animation-delay:.04s}.bpop .acts>*:nth-child(3){animation-delay:.08s}.bpop .acts>*:nth-child(4){animation-delay:.12s}
+.leaflet-popup{animation:menuIn .25s ease both;transform-origin:50% 100%}
+.sug:not([hidden]){animation:dropIn .2s ease both;transform-origin:50% 0}
+.sug li{animation:fadeUp .25s ease both;animation-delay:calc(var(--i,0) * 30ms)}
+.laym:not([hidden]){animation:menuIn .2s ease both;transform-origin:100% 0}
+.laym button{animation:fadeUp .22s ease both;animation-delay:calc(var(--i,0) * 35ms)}
+.rbar:not([hidden]){animation:barIn .3s ease both;overflow:hidden}
+.rbar .go,.rbar a.btn{animation:btnPop .35s ease .15s both}
+#sel>div{animation:fadeUp .3s ease both}
+.res li{animation:fadeUp .25s ease both}.res li:nth-child(2){animation-delay:25ms}.res li:nth-child(3){animation-delay:50ms}.res li:nth-child(4){animation-delay:75ms}.res li:nth-child(5){animation-delay:100ms}.res li:nth-child(6){animation-delay:125ms}.res li:nth-child(7){animation-delay:150ms}.res li:nth-child(8){animation-delay:175ms}.res li:nth-child(9){animation-delay:200ms}.res li:nth-child(10){animation-delay:225ms}.res li:nth-child(11){animation-delay:250ms}.res li:nth-child(12){animation-delay:275ms}
+button,a.btn,a.gml{transition:transform .12s ease,background-color .15s ease,box-shadow .15s ease}
+button:active,a.btn:active,a.gml:active,.bpop .acts .gg:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -742,11 +763,11 @@ function bAddrFull(b){return ADDR[b.id]?'新竹縣竹北市'+ADDR[b.id]:(b.hall&
 function popHtml(b){const nm=b.hall?b.hall.name:bLabel(b);
   return`<button class="bx" data-pclose aria-label="關閉">×</button><b>${esc(nm)}${b.hall&&b.k==='b'?'':b.k==='b'?'':''}</b>
   <div class="ad">${esc(bAddrFull(b))}</div><div class="mt">廠商 ${b.cos.length} · 店家 ${b.sts.length}${b.vns.length?' · 場地 '+b.vns.length:''}</div>
-  <div class="acts"><button class="a" data-pfrom="${esc(b.id)}">設為起點</button><button class="z" data-pto="${esc(b.id)}">設為終點</button><button class="w" data-pinfo="${esc(b.id)}">詳細資料與廠商名單</button></div>`}
+  <div class="acts"><button class="a" data-pfrom="${esc(b.id)}">設為起點</button><button class="z" data-pto="${esc(b.id)}">設為終點</button><a class="gg" href="${esc(gmUrl('b:'+b.id,gmMode()))}" target="_blank" rel="noopener">Google 導航</a><button data-pinfo="${esc(b.id)}">詳細資料</button></div>`}
 let popT=0,popXY=[0,0];function showPop(b,cx,cy){popT=performance.now();popXY=[cx||0,cy||0];popB=b;$('bpop').innerHTML=popHtml(b);$('bpop').hidden=false;placePop()}
 function hidePop(){popB=null;$('bpop').hidden=true}
 function placePop(){if(!popB||mapType!=='plan'){if(mapType!=='plan')$('bpop').hidden=true;return}const sx=V.x+(popB.x+popB.w/2)*V.k,sy=V.y+popB.y*V.k;
-  const el=$('bpop'),w=el.offsetWidth;el.style.left=Math.max(w/2+6,Math.min(W-w/2-6,sx))+'px';el.style.top=Math.max(el.offsetHeight+18,sy)+'px'}
+  const el=$('bpop'),w=el.offsetWidth;el.style.left=Math.max(w/2+6,Math.min(W-w/2-60,sx))+'px';el.style.top=Math.max(el.offsetHeight+18,sy)+'px'}
 document.addEventListener('click',e=>{const t=e.target;
   const f=t.closest('[data-pfrom]'),z=t.closest('[data-pto]'),i=t.closest('[data-pinfo]'),x=t.closest('[data-pclose]');if(!(f||z||i||x))return;if(t.closest('#bpop')&&performance.now()-popT<700&&Math.hypot(e.clientX-popXY[0],e.clientY-popXY[1])<14)return;
   if(LM)LM.closePopup();hidePop();if(x)return;
@@ -851,7 +872,7 @@ function sugBuild(q){const sel=pf==='to'?$('nTo'):$('nFrom'),all=optList(sel).fi
 function sugShow(){const q=$('toQ').value;sugL=sugBuild(q);sugI=sugL.findIndex(x=>!x.hd);
   $('sug').innerHTML=sugL.map((x,i)=>{if(x.hd)return`<li class="hd" role="presentation">${esc(x.hd)}</li>`;const ic=x.ic||ICON[x.g]||['•','#5d646d'];
     const t=x.l.replace(/（[^）]*）$/,''),d=x.d||((x.l.match(/（([^）]*)）$/)||[])[1]||'')+(x.g?' · '+x.g:'');
-    return`<li role="option" id="sg${i}" data-i="${i}" aria-selected="${i===sugI}"><span class="ic" style="background:${ic[1]}">${esc(ic[0])}</span><span class="t">${esc(t)}</span><span class="d">${esc(d)}</span></li>`}).join('');
+    return`<li role="option" id="sg${i}" data-i="${i}" style="--i:${i}" aria-selected="${i===sugI}"><span class="ic" style="background:${ic[1]}">${esc(ic[0])}</span><span class="t">${esc(t)}</span><span class="d">${esc(d)}</span></li>`}).join('');
   $('sug').hidden=false;$('toQ').setAttribute('aria-expanded','true')}
 function sugHide(){$('sug').hidden=true;$('toQ').setAttribute('aria-expanded','false');if(pf==='from'){pf='to';navUI()}}
 function sugMove(d){const idx=sugL.map((x,i)=>x.hd?-1:i).filter(i=>i>=0);if(!idx.length)return;let k=idx.indexOf(sugI)+d;k=Math.max(0,Math.min(idx.length-1,k));sugI=idx[k];
@@ -914,7 +935,7 @@ $('srcNote').innerHTML=`廠商名錄：<a href="${esc(safeUrl(DATA.src))}" targe
 const MT=[['plan','平面圖','#3ea25f'],['osm','街道圖','#f2efe9'],['sat','衛星圖','#3b4a3a'],['g','Google 地圖','#aadaff'],['gk','Google 衛星','#2d3b2a']];
 let lPinKey='',mapType='plan',LM=null,Lready=null,LT=null,LO={},lKey='',gKey='',tileOk=false,tileErr=0;
 const EXT_OK=!/claude|anthropic/i.test(location.hostname);
-$('layM').innerHTML=MT.map(([k,l,c])=>`<button role="menuitemradio" data-mt="${k}"><i style="background:${c}"></i><span>${l}${!EXT_OK&&k!=='plan'?`<br><small style="opacity:.7;font-size:11px">${k[0]==='g'?'在新分頁開啟':'需在 GitHub Pages 開啟'}</small>`:''}</span></button>`).join('')
+$('layM').innerHTML=MT.map(([k,l,c],i)=>`<button role="menuitemradio" data-mt="${k}" style="--i:${i}"><i style="background:${c}"></i><span>${l}${!EXT_OK&&k!=='plan'?`<br><small style="opacity:.7;font-size:11px">${k[0]==='g'?'在新分頁開啟':'需在 GitHub Pages 開啟'}</small>`:''}</span></button>`).join('')
  +(EXT_OK?'':'<p style="margin:4px 6px 2px;font-size:12px;color:var(--mute);line-height:1.4">Claude 預覽環境不允許載入外部地圖，部署到 GitHub Pages 後即可切換。</p>');
 function gOpenUrl(t){const base=hasDest?gmUrl($('nTo').value,gmMode()):'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('台元科技園區 新竹縣竹北市');return t==='gk'?base+(base.includes('?')?'&':'?')+'basemap=satellite':base}
 const layOpen=o=>{$('layM').hidden=!o;$('layB').setAttribute('aria-expanded',o)};

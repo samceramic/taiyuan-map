@@ -239,6 +239,17 @@ a.gml{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;bord
 button,a.btn,a.gml{transition:transform .12s ease,background-color .15s ease,box-shadow .15s ease}
 button:active,a.btn:active,a.gml:active,.bpop .acts .gg:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tmap{position:absolute;inset:0;z-index:2;background:#dfe8ee;touch-action:none}.tmap[hidden]{display:none}.tmap canvas{display:block;width:100%;height:100%;cursor:grab}
+.t3hint{position:absolute;left:8px;bottom:8px;z-index:5;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:12px;color:var(--mute);max-width:calc(100% - 76px)}
+.t3hint[hidden]{display:none}
+.t3load{position:absolute;inset:0;display:grid;place-items:center;z-index:3;font-size:14px;color:var(--mute)}
+.bpop .fl3{margin:6px 0 0;padding:6px 8px;border-radius:8px;background:color-mix(in srgb,#ffd400 18%,transparent);font-size:13px}
+.bpop .fl3 b{display:inline;font-size:13px;padding:0}
+.flist{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
+.flist li{display:grid;grid-template-columns:3em minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.flist .fn{font-weight:700;font-variant-numeric:tabular-nums;color:var(--blue)}
+.flist button{border:0;background:none;padding:0;min-height:0;color:var(--ink);text-align:left;font-size:14px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.flist .em{color:var(--mute)}
 </style>
 </head>
 <body>
@@ -279,6 +290,8 @@ button:active,a.btn:active,a.gml:active,.bpop .acts .gg:active{transform:scale(.
   <div id="lmap" class="lmap" hidden></div>
   <iframe id="gmf" class="gmf" hidden title="Google 地圖" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   <div class="mapnote" id="mapNote" hidden></div>
+  <div id="tmap" class="tmap" hidden></div>
+  <div class="t3hint" id="t3hint" hidden>拖曳旋轉、雙指或滾輪縮放、右鍵／雙指拖曳平移。樓層高度為估算（每層約 4.2 m）。</div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 </div>
@@ -410,9 +423,16 @@ const FAC=[['D','一期管理服務中心','2F'],['二期會館','二期管理�
  ['二期會館','室內溫水游泳池','1F'],['二期會館','壁球室','2F'],['二期會館','籃網球場','戶外'],['五期會館','複合式羽球場','2F'],
  ['二期會館','四季花園','戶外'],['五期會館','陽光花園','1F'],['三期會館','宴會廳','2F'],['D','展示中心','1F'],['F','台元科技幼兒園','1F']]
  .map(([b,name,fl],i)=>({i,b,name,fl,key:(name+' 公共設施 設施 '+fl).toLowerCase()}));
+const flNum=f=>{const m=String(f||'').match(/(B?)(\d+)\s*(?:樓|F)/i);return m?(m[1]?-(+m[2]):+m[2]):null};
 B.forEach(b=>{b.sts=ST.filter(x=>x.b===b.id);b.vns=VN.filter(x=>x.b===b.id);b.hall=HALLS[b.id]});
 function openNow(h){if(!h)return null;const d=new Date(),wd=d.getDay();if(wd===0||wd===6)return false;const m=d.getHours()*60+d.getMinutes();
   return h.split(',').some(r=>{const[a,b]=r.split('-').map(x=>{const[hh,mm]=x.split(':');return hh*60+ +mm});return m>=a&&m<b})}
+const HALLF={'二期會館':2,'三期會館':2,'五期會館':2,'八期會館':2,'九期營運中心':3};
+function bFloors(b){if(HALLF[b.id])return HALLF[b.id];const mx=Math.max(0,...COA.filter(c=>c.b===b.id).map(c=>flNum(c.floor)||0));return mx?Math.max(6,mx):8}
+function floorDir(b){const m=new Map();const add=(n,item)=>{if(!n)n=1;if(!m.has(n))m.set(n,[]);m.get(n).push(item)};
+  COA.filter(c=>c.b===b.id).forEach(c=>add(flNum(c.floor),{t:'c',x:c,room:c.floor}));
+  ST.filter(x=>x.b===b.id).forEach(x=>add(flNum(x.addr)||1,{t:'s',x,room:''}));
+  FAC.filter(x=>x.b===b.id).forEach(x=>add(flNum(x.fl)||1,{t:'f',x,room:x.fl}));return m}
 const hrsTxt=h=>h?'週一至五 '+h.replace(/,/g,'、').replace(/-/g,'–'):'官網未列';
 
 B.forEach((b,i)=>{const cx=b.x+b.w/2,cy=b.y+b.h/2;let best=null;
@@ -534,6 +554,8 @@ function plan(){if($('nFrom').value==='me'&&gps&&gps.far>=2500){PLANR=null;$('nO
     const d=((L.br-legs[i-1].br+540)%360)-180,turn=d>30?'右轉':d<-30?'左轉':'直行';
     if(i===legs.length-1&&Z.b)return`${turn}，往${DIRS(L.br)} ${m} 抵達 ${Z.l}`;return`${turn}進入${L.n}，往${DIRS(L.br)} ${m}`});
   if(!Z.b)steps.push(`抵達 ${Z.l}`);
+  {const v=$('nTo').value,k=v[0],id=v.slice(2);let fx=null,rm='';if(k==='c'){const c=coBy(id);if(c){fx=flNum(c.floor);rm=c.floor}}else if(k==='s'){fx=flNum(ST[+id].addr)}else if(k==='f'){fx=flNum(FAC[+id].fl);rm=FAC[+id].fl}
+   if(fx&&fx>1)steps.push(`進入大樓後搭電梯到 ${fx} 樓${rm?'（'+rm+'）':''}`);else if(fx===1&&rm)steps.push(`位於 1 樓${rm?'（'+rm+'）':''}`)}
   const v=simMode==='moto'?6:1.4,mins=Math.max(1,Math.round(cum/v/60));
   $('nOut').innerHTML=`<div class="sum"><span><b>${fmt(cum)}</b> m</span><span><b>${mins}</b> 分鐘</span><span class="note">${simMode==='moto'?'機車':'步行'}${mode==='walk'&&simMode==='moto'?'（此段僅能步行）':''}</span></div>
     <ol class="steps">${steps.map((t,i)=>`<li data-i="${i}">${esc(t)}</li>`).join('')}</ol>`;
@@ -699,7 +721,7 @@ function frame(now){const real=Math.min(.1,(now-last)/1000);last=now;
   draw(now);if(popB)placePop();requestAnimationFrame(frame)}
 
 /* ---------- position UI ---------- */
-function locUI(){navUI();placePop();if(mapType!=='plan'){lsync();gsync()}const[la,ln]=toLL(me.x,me.y);$('ll').textContent=la.toFixed(6)+'°N, '+ln.toFixed(6)+'°E';
+function locUI(){navUI();placePop();if(mapType!=='plan'){lsync();gsync();if(mapType==='3d'&&T3)T3.refresh()}const[la,ln]=toLL(me.x,me.y);$('ll').textContent=la.toFixed(6)+'°N, '+ln.toFixed(6)+'°E';
   $('hd').textContent=dirName(me.hd)+'（'+Math.round(me.hd)+'°）'+(me.moving?' · 移動中':'');
   let nb=null,nd=1e9;B.forEach(b=>{const d=rectDist(b,me.x,me.y);if(d<nd){nd=d;nb=b}});
   const inside=nd===0,where=inside?`位於 ${nb.id}${nb.k==='b'?' 棟':''}`:`最近 ${nb.id}${nb.k==='b'?' 棟':''}，${fmt(nd*S)} m`;
@@ -736,7 +758,8 @@ const openItem=e=>{const c=e.target.closest('[data-c]'),s=e.target.closest('[dat
 $('q').onkeydown=e=>{if(e.key==='Enter'){const r=search($('q').value)[0];if(r)({c:showCo,s:showStore,v:showVenue,f:showFac})[r.t](r.x)}};
 $('res').onclick=openItem;
 const safeUrl=u=>/^https?:\/\//i.test(u)?u:'';
-function showCo(c){const b=BY[c.b];focus=b;centerOn(b.x+b.w/2,b.y+b.h/2,Math.max(V.k,Math.min(W/MW,H/MH)*2.2));follow=false;$('follow').classList.remove('on');
+function showCo(c){const b0=BY[c.b];if(mapType==='3d'&&T3){T3.select(b0,flNum(c.floor))}
+  const b=BY[c.b];focus=b;centerOn(b.x+b.w/2,b.y+b.h/2,Math.max(V.k,Math.min(W/MW,H/MH)*2.2));follow=false;$('follow').classList.remove('on');
   const u=c.added?(/^https:\/\//i.test(c.web)?c.web:''):safeUrl(c.web);
   $('sel').innerHTML=`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px"><b style="font-size:16px">${esc(c.name)}</b> ${c.added?'<span class="tag">使用者新增</span>':''}<br><span class="note">${esc(c.en)}</span>
   <dl><dt>位置</dt><dd>${esc(bLabel(b))} ${esc(c.floor)}</dd><dt>地址</dt><dd>${esc(c.addr)}</dd><dt>電話</dt><dd>${esc(c.phone)}</dd><dt>傳真</dt><dd>${esc(c.fax)}</dd>
@@ -760,13 +783,14 @@ function showVenue(x){const b=BY[x.b];if(b)goTo(b);
   ${b?`<div class="row"><button class="go" data-nav="v:${x.i}">導航到這裡</button>${gmLink('v:'+x.i)}<button data-bld="${esc(b.id)}">${esc(bLabel(b))}全部</button></div>`:''}`)}
 let popB=null;
 function bAddrFull(b){return ADDR[b.id]?'新竹縣竹北市'+ADDR[b.id]:(b.hall&&b.hall.addr?'新竹縣竹北市'+b.hall.addr.replace(/（.*$/,''):'門牌未列')}
-function popHtml(b){const nm=b.hall?b.hall.name:bLabel(b);
+function popHtml(b,fl){const nm=b.hall?b.hall.name:bLabel(b);const fi=fl?(floorDir(b).get(fl)||[]):null;
   return`<button class="bx" data-pclose aria-label="關閉">×</button><b>${esc(nm)}${b.hall&&b.k==='b'?'':b.k==='b'?'':''}</b>
-  <div class="ad">${esc(bAddrFull(b))}</div><div class="mt">廠商 ${b.cos.length} · 店家 ${b.sts.length}${b.vns.length?' · 場地 '+b.vns.length:''}</div>
+  <div class="ad">${esc(bAddrFull(b))}</div><div class="mt">共 ${bFloors(b)} 層 · 廠商 ${b.cos.length} · 店家 ${b.sts.length}${b.vns.length?' · 場地 '+b.vns.length:''}</div>${fi?`<div class="fl3"><b>${fl}F</b>：${fi.length?fi.map(o=>esc(o.x.name)+(o.room&&o.t==='c'?'（'+esc(o.room)+'）':'')).join('、'):'名錄中沒有這層的資料'}</div>`:''}
   <div class="acts"><button class="a" data-pfrom="${esc(b.id)}">設為起點</button><button class="z" data-pto="${esc(b.id)}">設為終點</button><a class="gg" href="${esc(gmUrl('b:'+b.id,gmMode()))}" target="_blank" rel="noopener">Google 導航</a><button data-pinfo="${esc(b.id)}">詳細資料</button></div>`}
-let popT=0,popXY=[0,0];function showPop(b,cx,cy){popT=performance.now();popXY=[cx||0,cy||0];popB=b;$('bpop').innerHTML=popHtml(b);$('bpop').hidden=false;placePop()}
+let popT=0,popXY=[0,0];function showPop(b,cx,cy,fl){popT=performance.now();popXY=[cx||0,cy||0];popB=b;$('bpop').innerHTML=popHtml(b,fl);$('bpop').hidden=false;placePop()}
 function hidePop(){popB=null;$('bpop').hidden=true}
-function placePop(){if(!popB||mapType!=='plan'){if(mapType!=='plan')$('bpop').hidden=true;return}const sx=V.x+(popB.x+popB.w/2)*V.k,sy=V.y+popB.y*V.k;
+function placePop(){if(popB&&mapType==='3d'&&T3){const q=T3.top(popB);if(!q){$('bpop').hidden=true;return}$('bpop').hidden=false;const el=$('bpop'),w=el.offsetWidth;el.style.left=Math.max(w/2+6,Math.min(W-w/2-60,q[0]))+'px';el.style.top=Math.max(el.offsetHeight+18,q[1])+'px';return}
+  if(!popB||mapType!=='plan'){if(mapType!=='plan')$('bpop').hidden=true;return}const sx=V.x+(popB.x+popB.w/2)*V.k,sy=V.y+popB.y*V.k;
   const el=$('bpop'),w=el.offsetWidth;el.style.left=Math.max(w/2+6,Math.min(W-w/2-60,sx))+'px';el.style.top=Math.max(el.offsetHeight+18,sy)+'px'}
 document.addEventListener('click',e=>{const t=e.target;
   const f=t.closest('[data-pfrom]'),z=t.closest('[data-pto]'),i=t.closest('[data-pinfo]'),x=t.closest('[data-pclose]');if(!(f||z||i||x))return;if(t.closest('#bpop')&&performance.now()-popT<700&&Math.hypot(e.clientX-popXY[0],e.clientY-popXY[1])<14)return;
@@ -777,6 +801,8 @@ document.addEventListener('click',e=>{const t=e.target;
 function showBld(b){focus=b;const pg=DATA.p[b.id];
   $('sel').innerHTML=`<div style="border-top:1px solid var(--line);margin-top:10px;padding-top:10px"><b style="font-size:16px">${esc(bLabel(b))}</b> <span class="note">${esc(pg||b.no)}</span>
   <div class="row" style="margin:6px 0"><button class="go" data-nav="b:${esc(b.id)}">導航到這裡</button>${gmLink('b:'+b.id)}<button id="clr">顯示全部車流</button></div>
+  ${(()=>{const d=floorDir(b),n=bFloors(b);let rows='';for(let f=n;f>=1;f--){const it=d.get(f)||[];rows+=`<li><span class="fn">${f}F</span><span>${it.length?it.map(o=>`<button data-${o.t}="${esc(o.x.i)}">${esc(o.x.name)}</button>${o.room&&o.t==='c'?` <span class="em">${esc(o.room)}</span>`:''}`).join('、'):'<span class="em">—</span>'}</span></li>`}
+    return`<p style="margin:8px 0 0"><b>樓層索引</b> <span class="note">共 ${n} 層（推估）</span></p><ul class="flist">${rows}</ul>`})()}
   ${b.hall?`<p style="margin:6px 0 2px"><b>${esc(b.hall.name)}</b> <span class="note">${esc(b.hall.addr)}</span></p>${b.hall.fl.map(([f,t])=>`<div class="fl"><b>${esc(f)}</b>${esc(t)}</div>`).join('')}${b.hall.extra?`<p class="note">${esc(b.hall.extra)}</p>`:''}`:''}
   ${(b.sts.length+b.vns.length+b.cos.length)?`<ul class="res">${[...b.sts.map(x=>({t:'s',x})),...b.vns.map(x=>({t:'v',x})),...b.cos.map(x=>({t:'c',x}))].map(itemHtml).join('')}</ul>`:'<p class="note">名錄中沒有這棟的廠商或店家資料。</p>'}</div>`;}
 $('sel').onclick=e=>{
@@ -883,12 +909,13 @@ function sugPick(i){const x=sugL[i];if(!x||x.hd)return;const v=x.v,who=pf;$('toQ
   else $('nFrom').value=v;
   if($('nFrom').value==='me')ensureGps();
   replan();gmSync();navUI();if(PLANR)showRoute()}
+function destFloor(){if(!hasDest)return 0;const v=$('nTo').value,k=v[0],id=v.slice(2);if(k==='c'){const c=coBy(id);return c?flNum(c.floor)||0:0}if(k==='s')return flNum(ST[+id].addr)||0;if(k==='f')return flNum(FAC[+id].fl)||0;return 0}
 function navUI(){const editingFrom=pf==='from';$('qPin').textContent=editingFrom?'起':'終';$('qPin').className='pin '+(editingFrom?'a':'z');
   $('toQ').placeholder=editingFrom?'從哪裡出發？輸入地點或選「我的位置」':'要去哪裡？輸入公司、棟別或店家';
   if(document.activeElement!==$('toQ'))$('toQ').value=editingFrom?'':(hasDest?shortL($('nTo').value):'');
   $('toX').hidden=!$('toQ').value&&!hasDest;$('fromBtn').textContent=shortL($('nFrom').value);
   $('rBar').hidden=!hasDest;$('nGo').hidden=!PLANR;
-  $('rSum').textContent=PLANR?`${Math.max(1,Math.round(PLANR.total/PLANR.v/60))} 分鐘 · ${fmt(PLANR.total)} m`:gps&&gps.far>=2500?`距園區約 ${(gps.far/1000).toFixed(1)} km`:'';
+  $('rSum').textContent=PLANR?`${Math.max(1,Math.round(PLANR.total/PLANR.v/60))} 分鐘 · ${fmt(PLANR.total)} m${destFloor()?' · '+destFloor()+'F':''}`:gps&&gps.far>=2500?`距園區約 ${(gps.far/1000).toFixed(1)} km`:'';
   $('nGo').textContent=SIM?'停止':gpsLive()?(follow?'導航中':'開始導航'):'模擬行進';$('nGo').classList.toggle('on',gpsLive()&&follow)}
 $('toQ').addEventListener('focus',()=>{if(pf==='to'&&hasDest)$('toQ').select();sugShow()});
 $('toQ').addEventListener('input',()=>{$('toX').hidden=false;sugShow()});
@@ -932,16 +959,16 @@ $('bGrid').onchange=e=>{const sel=e.target.closest('select');if(!sel||!sel.value
 bFill();
 $('srcNote').innerHTML=`廠商名錄：<a href="${esc(safeUrl(DATA.src))}" target="_blank" rel="noopener" style="color:var(--blue)">台元科技園區服務網</a>，${esc(DATA.date)} 擷取，共 ${CO.length} 筆；店家、會館與場地資料取自同一網站 2026-12-03 頁面。`;
 /* ---------- map types: plan / OSM / satellite / Google ---------- */
-const MT=[['plan','平面圖','#3ea25f'],['osm','街道圖','#f2efe9'],['sat','衛星圖','#3b4a3a'],['g','Google 地圖','#aadaff'],['gk','Google 衛星','#2d3b2a']];
+const MT=[['plan','平面圖','#3ea25f'],['3d','立體圖','#8fa3b8'],['osm','街道圖','#f2efe9'],['sat','衛星圖','#3b4a3a'],['g','Google 地圖','#aadaff'],['gk','Google 衛星','#2d3b2a']];
 let lPinKey='',mapType='plan',LM=null,Lready=null,LT=null,LO={},lKey='',gKey='',tileOk=false,tileErr=0;
 const EXT_OK=!/claude|anthropic/i.test(location.hostname);
-$('layM').innerHTML=MT.map(([k,l,c],i)=>`<button role="menuitemradio" data-mt="${k}" style="--i:${i}"><i style="background:${c}"></i><span>${l}${!EXT_OK&&k!=='plan'?`<br><small style="opacity:.7;font-size:11px">${k[0]==='g'?'在新分頁開啟':'需在 GitHub Pages 開啟'}</small>`:''}</span></button>`).join('')
+$('layM').innerHTML=MT.map(([k,l,c],i)=>`<button role="menuitemradio" data-mt="${k}" style="--i:${i}"><i style="background:${c}"></i><span>${l}${!EXT_OK&&k!=='plan'&&k!=='3d'?`<br><small style="opacity:.7;font-size:11px">${k[0]==='g'?'在新分頁開啟':'需在 GitHub Pages 開啟'}</small>`:''}</span></button>`).join('')
  +(EXT_OK?'':'<p style="margin:4px 6px 2px;font-size:12px;color:var(--mute);line-height:1.4">Claude 預覽環境不允許載入外部地圖，部署到 GitHub Pages 後即可切換。</p>');
 function gOpenUrl(t){const base=hasDest?gmUrl($('nTo').value,gmMode()):'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('台元科技園區 新竹縣竹北市');return t==='gk'?base+(base.includes('?')?'&':'?')+'basemap=satellite':base}
 const layOpen=o=>{$('layM').hidden=!o;$('layB').setAttribute('aria-expanded',o)};
 $('layB').onclick=e=>{e.stopPropagation();layOpen($('layM').hidden)};
 $('layM').onclick=e=>{const b=e.target.closest('[data-mt]');if(!b)return;layOpen(false);const t=b.dataset.mt;
-  if(!EXT_OK&&t!=='plan'){if(t[0]==='g'){const a=document.createElement('a');a.href=gOpenUrl(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  if(!EXT_OK&&t!=='plan'&&t!=='3d'){if(t[0]==='g'){const a=document.createElement('a');a.href=gOpenUrl(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
       toast('已在新分頁開啟 Google 地圖'+(hasDest?'（含路線）':''),3500)}
     else toast('街道圖與衛星圖需在 GitHub Pages 網址開啟才會顯示；Claude 預覽環境會封鎖外部地圖。',6000);return}
   setMapType(t)};
@@ -987,10 +1014,93 @@ function gsync(){if(!(mapType==='g'||mapType==='gk'))return;const src=gSrc(),k=$
   if(k!==gKey){gKey=k;$('gmf').src=src;
     const open=hasDest?gmUrl($('nTo').value,gmMode()):'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('台元科技園區');
     note(`Google 地圖內嵌${hasDest?'（顯示到目的地的路線）':''} · <a href="${esc(open)}" target="_blank" rel="noopener">在 Google 地圖開啟</a><br><span style="color:var(--mute)">若沒有出現地圖：Claude 預覽環境不允許內嵌外部網站，請在 GitHub Pages 網址開啟。</span>`)}}
+/* ---------- 3D view (three.js r147) ---------- */
+let T3=null,T3ready=null;
+function loadScript(u){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+function load3D(){if(window.THREE&&THREE.OrbitControls)return Promise.resolve();if(T3ready)return T3ready;
+  T3ready=loadScript('https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js').then(()=>loadScript('https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js')).catch(e=>{T3ready=null;throw e});return T3ready}
+async function start3D(){const el=$('tmap');if(!T3){el.innerHTML='<div class="t3load">正在載入立體圖…</div>';try{await load3D()}catch(e){el.innerHTML='<div class="t3load">無法載入立體圖元件，請檢查網路連線。</div>';return}el.innerHTML='';T3=make3D(el)}
+  T3.resize();T3.refresh(true);T3.run();const zb=hasDest&&placeOf($('nTo').value).b;if(zb)T3.flyTo(zb.x+zb.w/2,zb.y+zb.h/2,260,18)}
+function make3D(el){const TH=THREE,FH=4.2,K=1.4,M=(x,y)=>[(x-340)*K,(y-300)*K];
+  const dark=isDark(),R=new TH.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=TH.PCFSoftShadowMap;el.appendChild(R.domElement);
+  const S3=new TH.Scene();S3.background=new TH.Color(dark?0x161b20:0xdfe8ee);S3.fog=new TH.Fog(S3.background,900,2200);
+  const C=new TH.PerspectiveCamera(42,1,1,6000);C.position.set(-150,560,640);
+  const O=new TH.OrbitControls(C,R.domElement);O.target.set(-10,0,-30);O.enableDamping=true;O.dampingFactor=.08;O.maxPolarAngle=Math.PI*.47;O.minDistance=40;O.maxDistance=1500;O.screenSpacePanning=false;
+  S3.add(new TH.HemisphereLight(0xffffff,dark?0x223344:0x8899aa,dark?.7:.85));
+  const sun=new TH.DirectionalLight(0xffffff,dark?.55:.75);sun.position.set(-320,620,260);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+  Object.assign(sun.shadow.camera,{left:-520,right:520,top:520,bottom:-520,near:50,far:1600});S3.add(sun);
+  const mat=c=>new TH.MeshStandardMaterial({color:c,roughness:.8,metalness:.05});
+  const flat=(pts,col,y)=>{const sh=new TH.Shape();pts.forEach(([x,yy],i)=>{const[a,b]=M(x,yy);i?sh.lineTo(a,-b):sh.moveTo(a,-b)});const g=new TH.ShapeGeometry(sh);g.rotateX(-Math.PI/2);const m=new TH.Mesh(g,mat(col));m.position.y=y;m.receiveShadow=true;S3.add(m);return m};
+  const ground=new TH.Mesh(new TH.PlaneGeometry(4000,4000).rotateX(-Math.PI/2),mat(dark?0x1d2328:0xebe8de));ground.receiveShadow=true;S3.add(ground);
+  flat(SITE,dark?0x2a5a3a:0x67a274,.05);flat([[190,312],[400,312],[400,350],[575,350],[575,420],[400,452],[190,482]],dark?0x262c31:0xf7f7f4,.06);flat([[192,196],[294,196],[294,306],[192,306]],dark?0x34483a:0xcfe7cf,.07);
+  const water=new TH.Mesh(new TH.CircleGeometry(1,40).rotateX(-Math.PI/2),mat(0x8cc8e6));{const[a,b]=M(335,290);water.position.set(a,.09,b);water.scale.set(26*K,1,7*K);S3.add(water)}
+  // roads
+  E.forEach(e=>{if(e.k==='walk')return;const A=P[e.a],Bp=P[e.b],[ax,az]=M(A[0],A[1]),[bx,bz]=M(Bp[0],Bp[1]),len=Math.hypot(bx-ax,bz-az),w=(e.k==='ext'?13:9)*K;
+    const m=new TH.Mesh(new TH.PlaneGeometry(len+w*.6,w).rotateX(-Math.PI/2),mat(dark?0x4a5058:(e.k==='ext'?0xa9aeb5:0xbfc3c9)));m.position.set((ax+bx)/2,e.k==='ext'?.1:.11,(az+bz)/2);m.rotation.y=-Math.atan2(bz-az,bx-ax);m.receiveShadow=true;S3.add(m)});
+  // label sprites
+  const label=(txt,bg,fg,sc)=>{const cv=document.createElement('canvas'),c=cv.getContext('2d'),f=48;c.font=`700 ${f}px "Noto Sans TC",sans-serif`;const w=Math.ceil(c.measureText(txt).width)+36;cv.width=w;cv.height=f+28;
+    c.font=`700 ${f}px "Noto Sans TC",sans-serif`;c.fillStyle=bg;c.beginPath();c.roundRect(2,2,w-4,f+24,14);c.fill();c.strokeStyle='#fff';c.lineWidth=4;c.stroke();c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';c.fillText(txt,w/2,(f+28)/2+2);
+    const t=new TH.CanvasTexture(cv);t.minFilter=TH.LinearFilter;const sp=new TH.Sprite(new TH.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.renderOrder=10;const s0=(sc||1)*.16;sp.scale.set(w*s0,(f+28)*s0,1);return sp};
+  // buildings, floor by floor
+  const PICK3=[],BLD={},matSlab=mat(dark?0x9aa3ad:0xe9edf2),matRoof=mat(dark?0x5a6470:0x6f7d8c);
+  const colB=dark?0x3b6fd0:0x2d5fbd,colBt=dark?0x5b8ff0:0x3f78db,colR=0xc9343a,colRt=0xe0484e;
+  B.forEach(b=>{const n=bFloors(b),dir=floorDir(b),[cx,cz]=M(b.x+b.w/2,b.y+b.h/2),w=b.w*K,d=b.h*K,fl=[];
+    for(let i=0;i<n;i++){const occ=(dir.get(i+1)||[]).length>0,m=new TH.Mesh(new TH.BoxGeometry(w,FH-.45,d),mat(b.k==='r'?(occ?colRt:colR):(occ?colBt:colB)));
+      m.position.set(cx,i*FH+.45+(FH-.45)/2,cz);m.castShadow=true;m.receiveShadow=true;m.userData={b,f:i+1,base:m.material.color.getHex()};S3.add(m);PICK3.push(m);fl.push(m);
+      const sl=new TH.Mesh(new TH.BoxGeometry(w+.8,.45,d+.8),matSlab);sl.position.set(cx,i*FH+.22,cz);sl.receiveShadow=true;S3.add(sl)}
+    const roof=new TH.Mesh(new TH.BoxGeometry(w+1,.8,d+1),matRoof);roof.position.set(cx,n*FH+.4,cz);roof.castShadow=true;S3.add(roof);
+    const lb=label((b.k==='b'?b.id:b.id.replace(/會館|營運中心/,''))+' · '+n+'F',b.k==='b'?'#1f4fa8':'#d7262e','#fff');lb.position.set(cx,n*FH+9,cz);S3.add(lb);
+    BLD[b.id]={fl,cx,cz,top:n*FH+1,n}});
+  Object.entries(GATES).forEach(([g,l])=>{const[a,b]=M(...P[g]);const sp=label(l,'#c62828','#fff',.7);sp.position.set(a,7,b);S3.add(sp)});
+  {const[a,b]=M(28,483);const st=new TH.Mesh(new TH.BoxGeometry(20*K,10,42*K),mat(0x1e2b6e));st.position.set(a,5,b);st.castShadow=true;S3.add(st);const sp=label('竹北車站','#1e2b6e','#fff',.7);sp.position.set(a,16,b);S3.add(sp)}
+  // route + pins + me
+  const RG=new TH.Group();S3.add(RG);let rKey='',pins=[];
+  const pin=(col,txt)=>{const g=new TH.Group(),m=mat(col);m.emissive=new TH.Color(col);m.emissiveIntensity=.25;const cone=new TH.Mesh(new TH.ConeGeometry(6,20,24),m);cone.rotation.x=Math.PI;cone.position.y=10;
+    const head=new TH.Mesh(new TH.SphereGeometry(10,24,16),m);head.position.y=26;const sp=label(txt,col===0x1e8e3e?'#1e8e3e':'#d7262e','#fff',1.1);sp.position.y=26;g.add(cone,head,sp);
+    const ring=new TH.Mesh(new TH.RingGeometry(6,8.5,40).rotateX(-Math.PI/2),new TH.MeshBasicMaterial({color:col,transparent:true,opacity:.8}));ring.position.y=.3;g.add(ring);g.userData={ring,body:[cone,head,sp]};return g};
+  const meM=new TH.Group();{const s=new TH.Mesh(new TH.SphereGeometry(3,24,16),new TH.MeshStandardMaterial({color:0x1a73e8,emissive:0x1a73e8,emissiveIntensity:.4}));s.position.y=3;
+    const r=new TH.Mesh(new TH.RingGeometry(4,5.5,40).rotateX(-Math.PI/2),new TH.MeshBasicMaterial({color:0x1a73e8,transparent:true,opacity:.5}));r.position.y=.35;meM.add(s,r)}S3.add(meM);
+  function refresh(force){const Rr=SIM||PLANR,key=Rr?Rr.pk+':'+Rr.pts.length+':'+Rr.total.toFixed(0):'';
+    if(key!==rKey||force){rKey=key;RG.clear();pins=[];
+      if(Rr){const pts=Rr.pts.map(p=>M(p[0],p[1])),rm=mat(0x7a1fa2);rm.emissive=new TH.Color(0x7a1fa2);rm.emissiveIntensity=.35;
+        for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,d]=pts[i],L=Math.hypot(c-a,d-b);if(L<.1)continue;const seg=new TH.Mesh(new TH.BoxGeometry(L+2.4,.5,2.4),rm);seg.position.set((a+c)/2,.5,(b+d)/2);seg.rotation.y=-Math.atan2(d-b,c-a);RG.add(seg)}
+        const p0=pin(0x1e8e3e,'起'),p1=pin(0xd7262e,'終');p0.position.set(pts[0][0],0,pts[0][1]);p1.position.set(pts.at(-1)[0],0,pts.at(-1)[1]);RG.add(p0,p1);pins=[p0,p1];T0=performance.now();if(!force&&hasDest){const zb=placeOf($('nTo').value).b;if(zb){const o=BLD[zb.id];flyTo(zb.x+zb.w/2,zb.y+zb.h/2,Math.max(200,o?o.top*4:200),o?o.top*.4:15)}}}}
+    // destination floor highlight
+    PICK3.forEach(m=>{if(m!==selM)m.material.color.setHex(m.userData.base);m.material.emissive&&m.material.emissive.setHex(0)});dstM=null;
+    const df=destFloor();if(hasDest&&df){const v=$('nTo').value,bid=placeOf(v).b&&placeOf(v).b.id,o=BLD[bid];if(o&&o.fl[df-1]){dstM=o.fl[df-1]}}
+    if(selM){selM.material.color.setHex(0xffd400)}}
+  let selM=null,dstM=null,T0=0,fly=null;
+  function select(b,f){if(selM){selM.material.color.setHex(selM.userData.base);selM=null}const o=BLD[b.id];if(!o)return;if(f&&o.fl[f-1]){selM=o.fl[f-1];selM.material.color.setHex(0xffd400)}flyTo(b.x+b.w/2,b.y+b.h/2,Math.max(120,o.top*2.2),o.top*.5)}
+  function flyTo(x,y,dist,ty){const[a,b]=M(x,y),t0=performance.now(),fromT=O.target.clone(),fromC=C.position.clone(),toT=new TH.Vector3(a,ty||0,b),dirv=C.position.clone().sub(O.target).normalize(),toC=toT.clone().add(dirv.multiplyScalar(dist||160));fly={t0,fromT,fromC,toT,toC}}
+  const ray=new TH.Raycaster(),v2=new TH.Vector2(),gPlane=new TH.Plane(new TH.Vector3(0,1,0),0);let down=null;
+  R.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];fly=null});
+  R.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6){down=null;return}down=null;const r=R.domElement.getBoundingClientRect();
+    v2.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(v2,C);
+    if(pickMode){const hit=new TH.Vector3();if(ray.ray.intersectPlane(gPlane,hit)){finishPick(hit.x/K+340,hit.z/K+300)}return}
+    const h=ray.intersectObjects(PICK3,false)[0];if(h){const{b,f}=h.object.userData;if(selM)selM.material.color.setHex(selM.userData.base);selM=h.object;selM.material.color.setHex(0xffd400);focus=b;showPop(b,e.clientX,e.clientY,f)}else{hidePop();if(selM){selM.material.color.setHex(selM.userData.base);selM=null}}});
+  const v3=new TH.Vector3();
+  function top(b){const o=BLD[b.id];if(!o)return null;v3.set(o.cx,o.top+4,o.cz).project(C);if(v3.z>1)return null;return[(v3.x+1)/2*R.domElement.clientWidth,(1-v3.y)/2*R.domElement.clientHeight]}
+  function resize(){const w=el.clientWidth||1,h=el.clientHeight||1;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+  new ResizeObserver(resize).observe(el);
+  let running=false;
+  function frame3(now){if(mapType!=='3d'){running=false;return}
+    if(fly){const k=Math.min(1,(now-fly.t0)/700),e=1-Math.pow(1-k,3);O.target.lerpVectors(fly.fromT,fly.toT,e);C.position.lerpVectors(fly.fromC,fly.toC,e);if(k>=1)fly=null}
+    O.update();
+    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    pins.forEach((g,i)=>{const age=(now-T0)/1000-i*.15,k=Math.max(0,Math.min(1,age/.6)),drop=still?0:(1-(k<1?1-Math.pow(1-k,3)*Math.cos(k*7):1))*40;
+      g.userData.body.forEach(o=>o.position.y=(o.geometry&&o.geometry.type==='ConeGeometry'?10:26)+drop+(still?0:Math.sin(now/400+i)*.8));
+      const ph=still?0:(now/1600+i*.3)%1;g.userData.ring.scale.setScalar(1+ph*3);g.userData.ring.material.opacity=.8*(1-ph)});
+    if(dstM&&dstM!==selM){const p=.5+.5*Math.sin(now/260);dstM.material.color.setHex(0xd7262e);dstM.material.emissive.setRGB(.5*p,.05*p,.05*p)}
+    const mp=gps&&gps.far<2500?fromLL(gps.la,gps.ln):[me.x,me.y],[mx,mz]=M(mp[0],mp[1]);meM.position.set(mx,0,mz);
+    if(follow)O.target.lerp(new TH.Vector3(mx,0,mz),.08);
+    R.render(S3,C);if(popB)placePop();requestAnimationFrame(frame3)}
+  function run(){if(!running){running=true;requestAnimationFrame(frame3)}}
+  return{resize,refresh,run,select,flyTo,top}}
 async function setMapType(t){if(!MT.some(m=>m[0]===t))t='plan';mapType=t;
   document.querySelectorAll('#layM [data-mt]').forEach(b=>b.classList.toggle('on',b.dataset.mt===t));
   $('layB').textContent=t==='plan'?'圖層':MT.find(m=>m[0]===t)[1].replace('Google ','G·').slice(0,4);
-  fig.classList.toggle('ext',t!=='plan');$('lmap').hidden=!(t==='osm'||t==='sat');$('gmf').hidden=!(t==='g'||t==='gk');note('');
+  fig.classList.toggle('ext',t!=='plan');$('lmap').hidden=!(t==='osm'||t==='sat');$('gmf').hidden=!(t==='g'||t==='gk');$('tmap').hidden=t!=='3d';$('t3hint').hidden=t!=='3d';note('');if(t!=='3d'&&t!=='plan')hidePop();
+  if(t==='3d'){start3D();}
   try{localStorage.setItem('tyht-maptype',t)}catch(e){}
   if(t==='osm'||t==='sat'){try{await loadLeaflet()}catch(e){note('無法載入地圖元件，請檢查網路連線。');return}
     initLM();if(LT)LM.removeLayer(LT);tileOk=false;tileErr=0;
@@ -999,9 +1109,9 @@ async function setMapType(t){if(!MT.some(m=>m[0]===t))t='plan';mapType=t;
     LT.on('tileerror',()=>{if(!tileOk&&++tileErr>3){note('外部地圖圖磚無法載入：Claude 預覽環境會封鎖外部圖片，請在 GitHub Pages 網址開啟。');$('mapNote').dataset.err='1'}});
     setTimeout(()=>{LM.invalidateSize();lsync(true)},50)}
   if(t==='g'||t==='gk'){gKey='';gsync()}}
-$('zme').onclick=(f=>()=>{if(LM&&(mapType==='osm'||mapType==='sat')){const m=gps&&gps.far<2500?[gps.la,gps.ln]:llOf(me.x,me.y);LM.setView(m,18)}else f()})($('zme').onclick);
+$('zme').onclick=(f=>()=>{if(mapType==='3d'&&T3){T3.flyTo(me.x,me.y,140)}else if(LM&&(mapType==='osm'||mapType==='sat')){const m=gps&&gps.far<2500?[gps.la,gps.ln]:llOf(me.x,me.y);LM.setView(m,18)}else f()})($('zme').onclick);
 recompute();B.forEach(b=>{b.occ=0;b.arr=0});renderRes();locUI();$('nTo').dataset.prev=$('nTo').value;gpsAuto();
-try{const t=localStorage.getItem('tyht-maptype');if(EXT_OK&&t&&t!=='plan')setMapType(t)}catch(e){}
+try{const t=localStorage.getItem('tyht-maptype');if(t&&t!=='plan'&&(EXT_OK||t==='3d'))setMapType(t)}catch(e){}
 requestAnimationFrame(frame);
 }
 </script>

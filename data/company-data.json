@@ -1202,7 +1202,8 @@
    "floor": "12樓-1",
    "website": "http://www.a-power.com.tw",
    "intro": "電子元件設計、積體電路設計、半導體設計",
-   "source": "https://www.tyht-service.com.tw/service/company/defaultM.asp"
+   "source": "https://www.tyht-service.com.tw/service/company/defaultM.asp",
+   "benpai": true
   },
   {
    "id": "T0085",
@@ -2323,5 +2324,6 @@
    "source": "園區廠戶查詢看板照片（2026-12-07）"
   }
  ],
- "kioskAdded": "2026-12-07"
+ "kioskAdded": "2026-12-07",
+ "updated": "2026/12/7 23:27:40（40165）"
 }

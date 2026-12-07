@@ -320,9 +320,20 @@ async function diagnose(){const box=$('gdiag'),o=$('gOwner').value.trim(),rp=$('
     const hits=tree.filter(t=>t.type==='blob'&&/(^|\/)company-data\.json$/.test(t.path)).map(t=>t.path);
     const top=tree.filter(t=>!t.path.includes('/')).map(t=>t.path+(t.type==='tree'?'/':''));
     if(hits.length){const pre=hits[0].replace(/data\/company-data\.json$|company-data\.json$/,'');
-      say(`<b>檔案在 repository 裡，但位置不對：</b>找到「${esc(hits.join('、'))}」，管理頁需要的是「${PATH}」。<br>${pre?`看起來網站檔案被放在「${esc(pre)}」資料夾裡。請把該資料夾<b>裡面的</b>所有檔案（index.html、admin.html、data 資料夾…）移到 repository 最上層，或重新上傳：解開 zip 後，進入資料夾，全選裡面的檔案拖曳上傳。`:'請把 company-data.json 放進最上層的 data 資料夾。'}<br><span class="hint">目前最上層有：${esc(top.join('、')||'（空的）')}</span>`);return}
+      say(`<b>檔案在 repository 裡，但位置不對：</b>找到「${esc(hits.join('、'))}」，管理頁需要的是「${PATH}」。<br>${pre?`看起來網站檔案被放在「${esc(pre)}」資料夾裡。請把該資料夾<b>裡面的</b>所有檔案（index.html、admin.html、data 資料夾…）移到 repository 最上層，或重新上傳：解開 zip 後，進入資料夾，全選裡面的檔案拖曳上傳。`:'請把 company-data.json 放進最上層的 data 資料夾。'}<br><span class="hint">目前最上層有：${esc(top.join('、')||'（空的）')}</span>
+        <div class="row" style="margin-top:8px"><button class="pri" id="bMove">幫我移到 data 資料夾</button></div>`);
+      $('bMove').onclick=()=>moveFiles(tree.filter(t=>t.type==='blob').map(t=>t.path),hits[0]);return}
     say(`<b>repository 中沒有 ${PATH}。</b>目前最上層有：${esc(top.join('、')||'（空的）')}。<br>可能是上傳時漏了 data 資料夾。可以按下面的按鈕，直接用管理頁內建的資料在 GitHub 建立：<div class="row" style="margin-top:8px"><button class="pri" id="bSeed">在 GitHub 建立 data 資料檔</button></div>`);
     $('bSeed').onclick=seedRepo}catch(e){say('檢查失敗：'+esc(e.message))}}
+async function moveFiles(all,hit){const box=$('gdiag');$('bMove').disabled=true;box.insertAdjacentHTML('beforeend','<p class="status" id="mvSt">搬移中…</p>');
+  const dir=hit.replace(/company-data\.json$/,'');const done=[];
+  try{for(const name of['company-data.json','users.json','changelog.json']){const from=dir+name,to='data/'+name;if(from===to||!all.includes(from))continue;
+      const f=await ghGet(from);if(!f)continue;const exist=await ghGet(to);
+      if(!exist)await ghPut(to,f.text,null,`將 ${from} 移到 ${to}（管理頁）`);
+      const r=await fetch(api(from),{method:'DELETE',headers:{...hdr(),'Content-Type':'application/json'},body:JSON.stringify({message:`刪除舊位置 ${from}（已移到 ${to}）`,sha:f.sha,branch:br()})});
+      if(!r.ok)throw new Error('刪除舊檔 '+from+' 失敗（'+r.status+'）');done.push(to)}
+    box.innerHTML=`<b>已完成：</b>${esc(done.join('、'))}。約 1～2 分鐘後網站會讀到資料，現在可以按「從 GitHub 重新載入最新資料」。`;$('gst').className='status good';await loadUsers(true)}
+  catch(e){$('mvSt').textContent='搬移失敗：'+e.message;$('mvSt').className='status err';$('bMove').disabled=false}}
 async function seedRepo(){const box=$('gdiag');$('bSeed').disabled=true;
   try{if(!doc)take(JSON.parse(JSON.stringify(SEED)),'內建資料');const files=[[PATH,JSON.stringify({...doc,companies:clean()},null,1)],[LPATH,JSON.stringify({entries:[]},null,1)]];
     if(!(await ghGet(UPATH)))files.push([UPATH,JSON.stringify(SEEDU,null,1)]);

@@ -1,6 +1,45 @@
 {
  "entries": [
   {
+   "t": "2026-12-07T15:29:03.892Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 0,
+   "m": 2,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0109",
+     "building": "X",
+     "company": "台灣穎傳科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0141",
+     "building": "X",
+     "company": "香港商默升科技有限公司台灣分公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/8bafb6ee62d5d3dbe3447571a8b769a5a45a3a5e"
+  },
+  {
    "t": "2026-12-07T15:27:42.349Z",
    "u": "40165",
    "name": "管理員",

@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>廠戶資料管理</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain back-office tool, calm and exact.
+   IDEA: the park's tenant board, as an editable ledger with a staff roster beside it.
+   PICTURE: the ledger itself — toolbar, table of tenants by building and floor, edit dialog.
+   COLOUR and TYPE: the map's blue, white panels, green for import/export, red only for delete; Noto Sans TC.
+   LAYOUT: header with the signed-in person, tabs for 廠戶資料 / 使用者 / GitHub, one card each. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#111417);--panel:light-dark(#fff,#1a1f24);--ink:light-dark(#1b1f24,#e8eaed);--mute:light-dark(#5d646d,#9aa3ad);--line:light-dark(#e1e3e8,#2c333a);--blue:light-dark(#1f4fa8,#5b8ff0);--red:#c62828;--green:#188038;--warn:light-dark(#fff4d6,#3a3214)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+header{padding:16px max(3vw,16px) 8px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+h1{font-size:clamp(22px,3vw,30px);margin:0;line-height:1.1}
+.me{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+.me .av{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.me a{color:var(--blue)}
+.role{font-size:12px;border-radius:4px;padding:1px 6px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);font-weight:700}
+nav.tabs{display:flex;gap:4px;padding:0 max(3vw,16px);border-bottom:1px solid var(--line);overflow-x:auto}
+nav.tabs button{border:0;background:none;border-bottom:3px solid transparent;border-radius:0;min-height:46px;font-size:15px;color:var(--mute);padding:0 14px}
+nav.tabs button.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}
+main{padding:14px max(3vw,16px) 40px;display:grid;gap:14px}
+section[hidden]{display:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h2{font-size:16px;margin:0 0 10px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.card h2 small{font-weight:400;color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 10px}
+label{display:grid;gap:3px;font-size:13px;color:var(--mute)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:42px;padding:6px 10px;width:100%}
+textarea{min-height:70px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+button{font:inherit;font-size:14px;min-height:42px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:transform .1s}
+button:active{transform:scale(.97)}
+button.pri{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+button.ok{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+button.gr{border-color:var(--green);color:var(--green);font-weight:700}
+button.del{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,var(--line))}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.status{font-size:14px;color:var(--mute);margin:8px 0 0}
+.status.err{color:var(--red)}.status.good{color:var(--green)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.bar>label{flex:1 1 150px}
+.pending{background:var(--warn);border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;margin-top:10px}
+.pending[hidden]{display:none}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:500}
+td.b{font-weight:700;color:var(--blue);white-space:nowrap}td.f{white-space:nowrap;font-variant-numeric:tabular-nums}
+td .en{display:block;color:var(--mute);font-size:12px}
+td.act{white-space:nowrap;text-align:right}td.act button{min-height:36px;padding:0 10px}
+tr.new td{background:color-mix(in srgb,var(--green) 8%,transparent)}tr.mod td{background:color-mix(in srgb,#ffb300 12%,transparent)}
+.tag{font-size:11px;font-weight:700;border-radius:4px;padding:1px 5px;margin-left:4px;white-space:nowrap}
+.tag.n{background:var(--green);color:#fff}.tag.m{background:#b26a00;color:#fff}
+.empty{padding:20px;text-align:center;color:var(--mute)}
+dialog{border:0;border-radius:14px;padding:0;width:min(660px,calc(100vw - 24px));background:var(--panel);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0006}
+dialog form,dialog .in{padding:18px}
+dialog h2{margin:0 0 12px;font-size:18px}
+.w2{grid-column:1/-1}
+.hint{font-size:12px;color:var(--mute)}
+details{font-size:14px}details summary{cursor:pointer;color:var(--blue);min-height:32px}
+.sumbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:8px 0}
+.sumbox div{background:var(--bg);border-radius:10px;padding:10px;text-align:center}.sumbox b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.sumbox span{font-size:12px;color:var(--mute)}
+.errs{max-height:180px;overflow:auto;font-size:13px;color:var(--red);margin:6px 0;padding-left:1.2em}
+.map{font-size:13px;color:var(--mute);margin:4px 0}
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:16px}
+#gate[hidden]{display:none}
+#gate form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;width:min(360px,100%);display:grid;gap:10px;box-shadow:0 10px 30px #0002}
+#gate h2{margin:0;font-size:20px}
+body.locked>header,body.locked>main,body.locked>nav{visibility:hidden}
+@media(max-width:700px){
+  table.tt thead{display:none}table.tt tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  table.tt td{border:0;padding:2px 0}table.tt td.b{grid-row:1/3}table.tt td.n{grid-column:2}table.tt td.f{grid-column:2;color:var(--mute)}table.tt td.p{display:none}table.tt td.act{grid-row:1/3;grid-column:3}
+}
+</style>
+</head>
+<body class="locked">
+<div id="gate"><form id="gForm" autocomplete="off">
+  <h2>管理登入</h2><p class="hint" style="margin:0">廠戶資料管理僅供管理者與編輯者使用。</p>
+  <label>帳號<input id="lU" autocomplete="username" required></label>
+  <label>密碼<input id="lP" type="password" autocomplete="current-password" required></label>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px"><input id="lR" type="checkbox" style="width:18px;min-height:0;height:18px">在這台裝置記住我</label>
+  <p class="status err" id="lErr" style="margin:0;min-height:1.2em"></p>
+  <button class="pri" type="submit">登入</button>
+  <a href="./" class="hint" style="text-align:center">回到地圖</a>
+</form></div>
+
+<header>
+  <h1>廠戶資料管理</h1>
+  <div class="me"><span class="av" id="meAv">管</span><span id="meName"></span><span class="role" id="meRole"></span><a href="./">回到地圖</a><button id="bOut">登出</button></div>
+</header>
+<nav class="tabs" aria-label="管理功能">
+  <button data-tab="data" class="on">廠戶資料</button><button data-tab="log" id="tabLog">異動紀錄</button><button data-tab="users" id="tabUsers">使用者管理</button><button data-tab="gh">GitHub 連線</button>
+</nav>
+<main>
+  <section id="s-data">
+    <div class="card">
+      <h2>廠戶名單 <small id="cnt"></small></h2>
+      <div class="bar">
+        <label>棟別<select id="fB"></select></label>
+        <label>搜尋<input id="fQ" placeholder="公司名稱、英文名、樓層"></label>
+        <button class="ok" id="bAdd">＋ 新增廠戶</button>
+      </div>
+      <div class="bar" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
+        <label>Excel 匯出／匯入範圍<select id="xB"></select></label>
+        <button class="gr" id="bExport">匯出 Excel</button>
+        <button class="gr" id="bTpl">下載新增範本</button>
+        <button class="gr" id="bImport">匯入 Excel／CSV</button>
+        <input type="file" id="fImport" accept=".xlsx,.csv" hidden>
+      </div>
+      <p class="hint" style="margin:4px 0 0">選一棟時，只匯出該棟；匯入時也只處理該棟的資料，其他棟的列會略過。「新增範本」是同格式的空白表，已預填棟別與門牌，填好公司資料即可匯入。</p>
+      <div class="pending" id="pend" hidden>
+        <span id="pendTxt"></span>
+        <span class="row" style="margin-left:auto"><button id="bDiscard">放棄變更</button><button id="bDownload">下載 JSON</button><button class="pri" id="bSave">儲存到 GitHub</button></span>
+      </div>
+      <p class="status" id="st">載入中…</p>
+      <div class="scroll" style="margin-top:6px">
+        <table class="tt"><thead><tr><th>棟</th><th>公司</th><th>樓層</th><th class="p">電話</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-log" hidden>
+    <div class="card">
+      <h2>異動紀錄 <small>每次儲存都會記錄是誰、何時、改了哪些欄位</small></h2>
+      <div class="bar">
+        <label>使用者<select id="lgU"><option value="">全部使用者</option></select></label>
+        <label>從<input type="date" id="lgFrom"></label><label>到<input type="date" id="lgTo"></label>
+        <label>搜尋<input id="lgQ" placeholder="公司名稱、編號"></label>
+        <button id="lgReload">重新整理</button><button class="gr" id="lgExport">匯出 Excel</button>
+      </div>
+      <p class="status" id="lgSt"></p>
+      <div id="lgList"></div>
+      <p class="hint">紀錄存在 data/changelog.json；每筆都附 GitHub 變更連結，GitHub 的提交歷史是不可竄改的完整紀錄，可用來核對。</p>
+    </div>
+  </section>
+
+  <section id="s-users" hidden>
+    <div class="card">
+      <h2>使用者管理 <small>只有管理者可以新增、修改、刪除使用者</small></h2>
+      <div class="row"><button class="ok" id="bUAdd">＋ 新增使用者</button><button class="pri" id="bUSave" disabled>儲存使用者到 GitHub</button></div>
+      <p class="status" id="ust"></p>
+      <div class="scroll"><table><thead><tr><th>帳號</th><th>姓名</th><th>角色</th><th>建立日期</th><th></th></tr></thead><tbody id="utb"></tbody></table></div>
+      <details style="margin-top:8px"><summary>角色說明</summary>
+        <ul style="margin:6px 0 0;padding-left:1.3em"><li><b>管理者</b>：新增、修改、刪除使用者；新增、修改、刪除廠戶；匯入、匯出。</li><li><b>編輯者</b>：新增、修改、刪除廠戶；匯入、匯出。所做的修改會記錄在「異動紀錄」，管理者可以查看。</li><li>查看地圖不需要帳號。</li></ul>
+        <p class="hint">密碼只以 PBKDF2 雜湊保存在 data/users.json，不保存明碼。登入只在瀏覽器內核對；真正能寫入 repository 的仍只有持有 GitHub 權杖的人。</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s-gh" hidden>
+    <div class="card">
+      <h2>GitHub 連線 <small>儲存變更時需要</small></h2>
+      <div class="grid">
+        <label>帳號或組織<input id="gOwner" autocomplete="off" placeholder="your-account"></label>
+        <label>Repository<input id="gRepo" autocomplete="off" placeholder="taiyuan-map"></label>
+        <label>分支<input id="gBranch" value="main" autocomplete="off"></label>
+        <label>存取權杖（Token）<input id="gToken" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input id="gRemember" type="checkbox" style="width:18px;min-height:0;height:18px">在這台裝置記住權杖</label>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="pri" id="bLoad">從 GitHub 重新載入最新資料</button></div>
+      <p class="status" id="gst"></p>
+      <details style="margin-top:6px"><summary>如何取得權杖、設定誰可以寫入</summary>
+        <ol style="margin:6px 0 0;padding-left:1.3em">
+          <li>能寫入的人：repository 的 Settings → Collaborators 加入的 GitHub 帳號。</li>
+          <li>取得權杖：GitHub 右上頭像 → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token。</li>
+          <li>Repository access 只選這個 repository；Permissions → Contents 設為 Read and write；設定有效期限。</li>
+          <li>權杖只存在你的瀏覽器，不會寫進任何檔案；共用電腦請不要勾選「記住權杖」。</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+</main>
+<footer style="text-align:center;font-size:13px;color:var(--mute);padding:4px 16px 26px">曾義昌 製作</footer>
+
+<dialog id="dlg"><form method="dialog" id="frm">
+  <h2 id="dTitle">新增廠戶</h2>
+  <div class="grid">
+    <label>棟別 *<select id="eB" required></select></label>
+    <label>樓層／室號<input id="eF" maxlength="30" placeholder="例如 5樓-1"></label>
+    <label class="w2">公司名稱 *<input id="eN" required maxlength="120"></label>
+    <label class="w2">英文名稱<input id="eEn" maxlength="160"></label>
+    <label>電話<input id="eP" maxlength="40" inputmode="tel"></label>
+    <label>傳真<input id="eX" maxlength="40" inputmode="tel"></label>
+    <label class="w2">地址<input id="eA" maxlength="160"><span class="hint">依棟別與樓層自動帶入，可修改</span></label>
+    <label class="w2">網站<input id="eW" maxlength="300" placeholder="https://"></label>
+    <label class="w2">業務簡介<textarea id="eI" maxlength="600"></textarea></label>
+  </div>
+  <p class="status err" id="eErr"></p>
+  <div class="row" style="justify-content:flex-end;margin-top:6px"><button type="button" id="eCancel">取消</button><button class="pri" type="submit" id="eOk">確定</button></div>
+</form></dialog>
+
+<dialog id="udlg"><form method="dialog" id="ufrm">
+  <h2 id="uTitle">新增使用者</h2>
+  <div class="grid">
+    <label>帳號 *<input id="uU" maxlength="30" required autocomplete="off"><span class="hint">英數字、底線、點或連字號，3～30 字</span></label>
+    <label>姓名<input id="uN" maxlength="40"></label>
+    <label>角色<select id="uR"><option value="admin">管理者</option><option value="editor" selected>編輯者</option></select></label>
+    <label>密碼<input id="uP" type="password" maxlength="100" autocomplete="new-password"><span class="hint" id="uPh">至少 8 字，建議混合英數</span></label>
+  </div>
+  <p class="status err" id="uErr"></p>
+  <div class="row" style="justify-content:flex-end;margin-top:6px"><button type="button" id="uCancel">取消</button><button class="pri" type="submit" id="uOk">確定</button></div>
+</form></dialog>
+
+<dialog id="idlg"><div class="in">
+  <h2>匯入預覽</h2>
+  <p class="map" id="iFile"></p>
+  <p class="map" id="iMap"></p>
+  <div class="sumbox"><div><b id="iNew">0</b><span>新增</span></div><div><b id="iMod">0</b><span>更新</span></div><div><b id="iSame">0</b><span>相同（略過）</span></div><div><b id="iErr">0</b><span>錯誤（略過）</span></div><div><b id="iDel">0</b><span>將刪除</span></div></div>
+  <ul class="errs" id="iErrs"></ul>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px"><input id="iReplace" type="checkbox" style="width:18px;min-height:0;height:18px"><span id="iRepTxt">以匯入檔取代全部名單（檔案中沒有的廠戶會被刪除）</span></label>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button id="iCancel">取消</button><button class="pri" id="iOk">套用到名單</button></div>
+  <p class="hint">套用後仍需按「儲存到 GitHub」才會生效。</p>
+</div></dialog>
+
+<script>
+{
+const BLD=[{"id": "A", "hall": false, "addr": "台元街18號"}, {"id": "B", "hall": false, "addr": "台元街20號"}, {"id": "C", "hall": false, "addr": "台元街22號"}, {"id": "D", "hall": false, "addr": "台元街26號"}, {"id": "E", "hall": false, "addr": "台元街28號"}, {"id": "F", "hall": false, "addr": "台元街30號"}, {"id": "I", "hall": false, "addr": "台元街32號"}, {"id": "J", "hall": false, "addr": "台元街36號"}, {"id": "K", "hall": false, "addr": "台元街38號"}, {"id": "L", "hall": false, "addr": "台元一街7號"}, {"id": "M", "hall": false, "addr": "台元一街5號"}, {"id": "O", "hall": false, "addr": "台元一街1號"}, {"id": "P", "hall": false, "addr": "台元一街8號"}, {"id": "Q", "hall": false, "addr": "台元一街6號"}, {"id": "S", "hall": false, "addr": "台元二街1號"}, {"id": "T", "hall": false, "addr": "台元二街3號"}, {"id": "U", "hall": false, "addr": "台元二街6號-8號"}, {"id": "V", "hall": false, "addr": "台元二街9號"}, {"id": "X", "hall": false, "addr": "台元二街10號"}, {"id": "Y", "hall": false, "addr": "台元二街12號"}, {"id": "Z", "hall": false, "addr": "台元二街16號"}, {"id": "三期會館", "hall": true, "addr": "台元一街3號"}, {"id": "九期營運中心", "hall": true, "addr": ""}, {"id": "二期會館", "hall": true, "addr": "台元街34號"}, {"id": "五期會館", "hall": true, "addr": "台元一街2號"}, {"id": "八期會館", "hall": true, "addr": "台元二街7號"}];
+/* Staff login, shared by index.html and admin.html.
+   Users come from data/users.json (PBKDF2-SHA256 hashes). Where that file can't be read (e.g. inside Claude),
+   the built-in account below is used. Checked in the browser only: a convenience gate, not a security boundary.
+   Writing to the repository always needs the person's own GitHub token. */
+const AUTH0={u:'40165',salt:'8759650f3ca11e8a',hash:'5d0fa2ed3653932365985d92c4554ec1076ac8065c241c217682bbd30c9a633f'};
+const SKEY='tyht-session';
+const hexOf=buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+async function pbkdf2(pw,saltHex,iter){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+  const salt=Uint8Array.from((saltHex.match(/../g)||[]).map(h=>parseInt(h,16)));return hexOf(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},key,256))}
+const sha256=async s=>hexOf(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+let USERS=null;
+async function loadUsers(force){if(USERS&&!force)return USERS;
+  if(/^https?:$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname)){try{const r=await fetch('data/users.json',{cache:'no-cache'});if(r.ok){const j=await r.json();if(Array.isArray(j.users)&&j.users.length)return USERS=j.users}}catch(e){}}
+  return USERS=[]}
+async function verifyLogin(u,p){const list=await loadUsers();
+  if(list.length){const x=list.find(z=>z.u===u);if(!x||!x.hash)return null;return(await pbkdf2(p,x.salt,x.iter||150000))===x.hash?{u:x.u,name:x.name||x.u,role:x.role||'viewer'}:null}
+  return u===AUTH0.u&&(await sha256(AUTH0.salt+':'+u+':'+p))===AUTH0.hash?{u,name:'管理員',role:'admin'}:null}
+function getSession(){try{const j=JSON.parse(sessionStorage.getItem(SKEY)||localStorage.getItem(SKEY)||'null');return j&&j.u?j:null}catch(e){return null}}
+function setSession(s,remember){try{(remember?localStorage:sessionStorage).setItem(SKEY,JSON.stringify(s))}catch(e){}}
+function clearSession(){try{[sessionStorage,localStorage].forEach(st=>{st.removeItem(SKEY);st.removeItem('tyht-admin-ok');st.removeItem('tyht-user');st.removeItem('tyht-admin-token')})}catch(e){}}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PATH='data/company-data.json',UPATH='data/users.json';
+const ROLE={admin:'管理者',editor:'編輯者',viewer:'檢視者'};
+let ME=null,doc=null,orig='[]',rows=[],editIdx=-1,seq=0;
+
+/* ---------- login ---------- */
+async function enter(s){ME=s;$('gate').hidden=true;document.body.classList.remove('locked');
+  $('meName').textContent=s.name||s.u;$('meRole').textContent=ROLE[s.role]||s.role;$('meAv').textContent=(s.name||s.u).slice(0,1);
+  $('tabUsers').hidden=$('tabLog').hidden=s.role!=='admin';loadData();renderUsers();if(s.role==='admin')loadLog()}
+{const s=getSession();if(s&&(s.role==='admin'||s.role==='editor'))loadUsers().then(list=>{if(list.length&&!list.some(x=>x.u===s.u&&x.role===s.role)){clearSession();return}enter(s)});
+ else setTimeout(()=>$('lU').focus(),60)}
+{let fails=0,wait=0;
+ $('gForm').addEventListener('submit',async e=>{e.preventDefault();const err=$('lErr');if(Date.now()<wait){err.textContent='請稍候再試。';return}
+  err.textContent='驗證中…';let s=null;try{s=await verifyLogin($('lU').value.trim(),$('lP').value)}catch(x){err.textContent='此瀏覽器無法驗證，請改用 https 網址開啟。';return}
+  if(!s){fails++;if(fails>=3)wait=Date.now()+Math.min(30000,2000*2**(fails-3));err.textContent='帳號或密碼不正確。'+(fails>=3?'請稍候再試。':'');$('lP').value='';return}
+  if(s.role!=='admin'&&s.role!=='editor'){err.textContent='這個帳號沒有編輯權限。';return}
+  setSession(s,$('lR').checked);$('lP').value='';err.textContent='';enter(s)});}
+$('bOut').onclick=()=>{clearSession();location.reload()};
+document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav.tabs [data-tab]').forEach(x=>x.classList.toggle('on',x===b));
+  ['data','log','users','gh'].forEach(k=>$('s-'+k).hidden=k!==b.dataset.tab)});
+
+/* ---------- GitHub connection ---------- */
+try{const c=JSON.parse(localStorage.getItem('tyht-admin')||'{}');['gOwner','gRepo','gBranch'].forEach(k=>{if(c[k])$(k).value=c[k]});
+  const t=localStorage.getItem('tyht-admin-token')||sessionStorage.getItem('tyht-admin-token');if(t){$('gToken').value=t;$('gRemember').checked=!!localStorage.getItem('tyht-admin-token')}}catch(e){}
+if(!$('gOwner').value&&/\.github\.io$/.test(location.hostname)){$('gOwner').value=location.hostname.split('.')[0];const seg=location.pathname.split('/').filter(Boolean)[0];if(seg&&!/\.html$/.test(seg))$('gRepo').value=seg}
+function saveConn(){try{localStorage.setItem('tyht-admin',JSON.stringify({gOwner:$('gOwner').value.trim(),gRepo:$('gRepo').value.trim(),gBranch:$('gBranch').value.trim()}));
+  const t=$('gToken').value.trim();localStorage.removeItem('tyht-admin-token');sessionStorage.removeItem('tyht-admin-token');if(t)($('gRemember').checked?localStorage:sessionStorage).setItem('tyht-admin-token',t)}catch(e){}}
+['gOwner','gRepo','gBranch','gToken','gRemember'].forEach(k=>$(k).addEventListener('change',saveConn));
+const b64e=s=>{const u=new TextEncoder().encode(s);let b='';for(let i=0;i<u.length;i+=0x8000)b+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(b)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+const api=p=>`https://api.github.com/repos/${encodeURIComponent($('gOwner').value.trim())}/${encodeURIComponent($('gRepo').value.trim())}/contents/${p}`;
+const hdr=()=>{const h={'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};const t=$('gToken').value.trim();if(t)h.Authorization='Bearer '+t;return h};
+const br=()=>$('gBranch').value.trim()||'main';
+function needGh(){if(!$('gOwner').value.trim()||!$('gRepo').value.trim()||!$('gToken').value.trim()){document.querySelector('[data-tab=gh]').click();$('gst').textContent='請先填寫 GitHub 帳號、Repository 與權杖。';$('gst').className='status err';return false}return true}
+async function ghGet(p){const r=await fetch(api(p)+'?ref='+encodeURIComponent(br()),{headers:hdr(),cache:'no-store'});
+  if(r.status===404)return null;if(r.status===401)throw new Error('權杖無效或已過期');if(!r.ok)throw new Error('GitHub 回應 '+r.status);const j=await r.json();return{sha:j.sha,text:b64d(j.content)}}
+async function ghPut(p,text,sha,msg){const body={message:msg,content:b64e(text),branch:br()};if(sha)body.sha=sha;
+  const r=await fetch(api(p),{method:'PUT',headers:{...hdr(),'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(r.status===409||r.status===422)throw new Error('GitHub 上的檔案已被其他人更新，請重新載入後再試');if(r.status===401)throw new Error('權杖無效或已過期');
+  if(r.status===403||r.status===404)throw new Error('這個權杖沒有寫入此 repository 的權限');if(!r.ok)throw new Error('GitHub 回應 '+r.status);return r.json()}
+
+/* ---------- tenant data ---------- */
+const st=(t,k)=>{$('st').textContent=t;$('st').className='status'+(k?' '+k:'')};
+const fl=f=>{const m=String(f||'').match(/(B?)(\d+)\s*(?:樓|F)/i);return m?(m[1]?-(+m[2]):+m[2]):0};
+const bLabel=id=>{const b=BLD.find(x=>x.id===id);return b&&!b.hall?id+' 棟':id};
+$('fB').innerHTML='<option value="">全部棟別</option>'+BLD.map(b=>`<option value="${esc(b.id)}">${esc(bLabel(b.id))}</option>`).join('');
+$('xB').innerHTML='<option value="">全部棟別</option>'+BLD.map(b=>`<option value="${esc(b.id)}">${esc(bLabel(b.id))}${b.addr?'（'+esc(b.addr)+'）':''}</option>`).join('');$('fB').addEventListener('change',()=>$('xB').value=$('fB').value);
+$('eB').innerHTML=BLD.map(b=>`<option value="${esc(b.id)}">${esc(bLabel(b.id))}${b.addr?'（'+esc(b.addr)+'）':''}</option>`).join('');
+function ensureIds(list){let mx=0;list.forEach(c=>{const m=String(c.id||'').match(/^T(\d+)$/);if(m)mx=Math.max(mx,+m[1])});list.forEach(c=>{if(!/^T\d+$/.test(c.id||''))c.id='T'+String(++mx).padStart(4,'0')});return list}
+const nextId=()=>{let mx=0;rows.forEach(c=>{const m=String(c.id||'').match(/^T(\d+)$/);if(m)mx=Math.max(mx,+m[1])});return'T'+String(mx+1).padStart(4,'0')};
+function take(d,from){if(!d||!Array.isArray(d.companies))throw new Error('資料格式不正確');doc=d;ensureIds(d.companies);
+  rows=d.companies.map(c=>({...c,_st:''}));orig=JSON.stringify(d.companies);render();pending();st(`已載入 ${rows.length} 筆（${from}）。`,'good')}
+async function loadData(){try{const r=await fetch(PATH,{cache:'no-store'});if(!r.ok)throw new Error('找不到 '+PATH);take(await r.json(),'網站資料')}catch(e){st('載入失敗：'+e.message+'。可到「GitHub 連線」從 GitHub 載入。','err')}}
+$('bLoad').onclick=async()=>{saveConn();if(!needGh())return;if(dirty()&&!confirm2('bLoad'))return;$('gst').textContent='載入中…';
+  try{const f=await ghGet(PATH);if(!f)throw new Error('repository 中找不到 '+PATH);take(JSON.parse(f.text),'GitHub '+br());await loadUsers(true);renderUsers();$('gst').textContent='已從 GitHub 載入最新的廠戶與使用者資料。';$('gst').className='status good';document.querySelector('[data-tab=data]').click()}
+  catch(e){$('gst').textContent='載入失敗：'+e.message;$('gst').className='status err'}};
+const armed={};function confirm2(k){if(Date.now()-(armed[k]||0)<5000)return true;armed[k]=Date.now();st('有尚未儲存的變更，再按一次以放棄並繼續。','err');return false}
+
+function view(){const b=$('fB').value,q=$('fQ').value.trim().toLowerCase();
+  return rows.map((r,i)=>({r,i})).filter(({r})=>r._st!=='del'&&(!b||r.building===b)&&(!q||[r.company,r.companyEn,r.floor,r.address,r.id].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>a.r.building.localeCompare(b.r.building)||fl(a.r.floor)-fl(b.r.floor)||String(a.r.floor).localeCompare(String(b.r.floor))||a.r.company.localeCompare(b.r.company,'zh-Hant'))}
+function render(){if(!doc)return;const v=view();$('cnt').textContent=`顯示 ${v.length} 筆／共 ${rows.filter(r=>r._st!=='del').length} 筆`;
+  $('tb').innerHTML=v.length?v.map(({r,i})=>`<tr class="${r._st==='new'?'new':r._st==='mod'?'mod':''}"><td class="b">${esc(r.building)}</td>
+    <td class="n">${esc(r.company)}${r._st==='new'?'<span class="tag n">新增</span>':r._st==='mod'?'<span class="tag m">已修改</span>':''}<span class="en">${esc(r.companyEn||'')}</span></td>
+    <td class="f">${esc(r.floor||'—')}</td><td class="p">${esc(r.phone||'')}</td>
+    <td class="act"><button data-e="${i}">編輯</button> <button class="del" data-d="${i}">刪除</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">沒有符合的廠戶。</td></tr>'}
+$('fB').onchange=render;$('fQ').oninput=render;
+const dirty=()=>rows.some(r=>r._st);
+function pending(){const n=rows.filter(r=>r._st==='new').length,m=rows.filter(r=>r._st==='mod').length,d=rows.filter(r=>r._st==='del').length;
+  $('pend').hidden=!(n||m||d);$('pendTxt').textContent=`尚未儲存：新增 ${n}、修改 ${m}、刪除 ${d}`}
+$('tb').onclick=e=>{const ed=e.target.closest('[data-e]'),dl=e.target.closest('[data-d]');if(ed)openEdit(+ed.dataset.e);
+  if(dl){const i=+dl.dataset.d,r=rows[i];if(dl.dataset.c!=='1'){dl.dataset.c='1';dl.textContent='確定刪除？';setTimeout(()=>{if(dl.isConnected){dl.dataset.c='';dl.textContent='刪除'}},4000);return}
+    if(r._st==='new')rows.splice(i,1);else r._st='del';render();pending();st(`已標記刪除「${r.company}」，按「儲存到 GitHub」後生效。`)}};
+
+/* ---------- address helpers ---------- */
+const streetOf=s=>{const m=String(s||'').replace(/\s/g,'').match(/(台元[一二]?街)(\d+)(?:-(\d+))?號?/);return m?{st:m[1],no:+m[2]}:null};
+const ADDRMAP={};BLD.forEach(b=>{const a=String(b.addr||'');const st0=(a.match(/台元[一二]?街/)||[])[0];if(!st0)return;(a.match(/\d+/g)||[]).forEach(n=>ADDRMAP[st0+n]=b.id)});
+const bldFromAddr=s=>{const x=streetOf(s);return x?ADDRMAP[x.st+x.no]||null:null};
+const plateOf=b=>{const x=BLD.find(z=>z.id===b);return x&&x.addr?x.addr.replace(/-\d+號$/,''):''};
+const splitFloor=f=>{const m=String(f||'').trim().match(/^(B)?(\d+)\s*(?:樓|F)?\s*(?:[-之](\d+))?$/i);return m?{f:(m[1]?-1:1)*+m[2],room:m[3]||''}:{f:String(f||'').trim(),room:''}};
+const joinFloor=(f,room)=>{f=String(f??'').trim();room=String(room??'').trim().replace(/^[-之]/,'');if(!f)return room?'':'';if(/^-?\d+$/.test(f)){const n=+f;return(n<0?'B'+(-n)+'樓':n+'樓')+(room?'-'+room:'')}return f+(room?'-'+room:'')};
+const plateFromAddress=(a,b)=>{const m=String(a||'').replace(/\s/g,'').match(/台元[一二]?街\d+(?:-\d+)?號(?:之\d+)?/);return m?m[0]:plateOf(b)};
+
+/* ---------- edit dialog ---------- */
+function autoAddr(){const p=plateOf($('eB').value);if(p)$('eA').value='新竹縣竹北市'+p+($('eF').value.trim()||'')}
+let addrTouched=false;$('eA').oninput=()=>addrTouched=true;['eB','eF'].forEach(k=>$(k).addEventListener('input',()=>{if(!addrTouched)autoAddr()}));
+function openEdit(i){editIdx=i;const r=i>=0?rows[i]:{building:$('fB').value||BLD[0].id};
+  $('dTitle').textContent=i>=0?'編輯廠戶 '+(r.id||''):'新增廠戶';$('eOk').textContent=i>=0?'套用修改':'加入名單';
+  $('eB').value=r.building;$('eF').value=r.floor||'';$('eN').value=r.company||'';$('eEn').value=r.companyEn||'';$('eP').value=r.phone||'';$('eX').value=r.fax||'';$('eA').value=r.address||'';$('eW').value=r.website||'';$('eI').value=r.intro||'';
+  addrTouched=i>=0&&!!r.address;if(!addrTouched)autoAddr();$('eErr').textContent='';$('dlg').showModal();$('eN').focus()}
+$('bAdd').onclick=()=>{if(!doc){st('資料尚未載入。','err');return}openEdit(-1)};$('eCancel').onclick=()=>$('dlg').close();
+$('frm').onsubmit=e=>{e.preventDefault();const name=$('eN').value.trim();if(!name){$('eErr').textContent='請填寫公司名稱。';return}
+  let web=$('eW').value.trim();if(web&&!/^https?:\/\//i.test(web))web='https://'+web;
+  const rec={building:$('eB').value,company:name,companyEn:$('eEn').value.trim(),phone:$('eP').value.trim(),fax:$('eX').value.trim(),address:$('eA').value.trim(),floor:$('eF').value.trim(),website:web,intro:$('eI').value.trim()};
+  if(rows.find((r,j)=>j!==editIdx&&r._st!=='del'&&r.building===rec.building&&r.company===rec.company&&(r.floor||'')===rec.floor)){$('eErr').textContent='同一棟同樓層已有這家公司。';return}
+  if(editIdx>=0){const r=rows[editIdx];Object.assign(r,rec);if(r._st!=='new')r._st='mod'}else rows.push({id:nextId(),...rec,source:'管理頁：'+(ME&&ME.u||''),_st:'new'});
+  $('dlg').close();render();pending();st(`已${editIdx>=0?'修改':'加入'}「${name}」，按「儲存到 GitHub」後生效。`)};
+
+/* ---------- save ---------- */
+const clean=()=>rows.filter(r=>r._st!=='del').map(({_st,...c})=>c);
+const outDoc=()=>({...doc,companies:clean(),updated:new Date().toLocaleString('zh-TW',{hour12:false})+(ME?'（'+ME.u+'）':'')});
+$('bDiscard').onclick=()=>{rows=JSON.parse(orig).map(c=>({...c,_st:''}));render();pending();st('已放棄變更。')};
+function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('bDownload').onclick=()=>{download('company-data.json',new Blob([JSON.stringify(outDoc(),null,1)],{type:'application/json'}));st('已下載 company-data.json，可手動上傳到 repository 的 data 資料夾覆蓋。')};
+$('bSave').onclick=async()=>{saveConn();if(!needGh())return;const n=rows.filter(r=>r._st==='new').length,m=rows.filter(r=>r._st==='mod').length,d=rows.filter(r=>r._st==='del').length;
+  $('bSave').disabled=true;st('儲存中…');
+  try{const cur=await ghGet(PATH);if(cur){const remote=JSON.parse(cur.text).companies||[];const strip=a=>JSON.stringify(a.map(({id,...c})=>c));
+      if(strip(remote)!==strip(JSON.parse(orig)))throw new Error('GitHub 上的資料比你載入的版本新（可能有人剛更新）。請先「下載 JSON」備份，再到「GitHub 連線」重新載入');}
+    const out=outDoc();const j=await ghPut(PATH,JSON.stringify(out,null,1),cur&&cur.sha,`更新廠戶資料：新增 ${n}、修改 ${m}、刪除 ${d}（${ME?ME.u:'管理頁'}）`);
+    const items=diffItems(JSON.parse(orig),out.companies);
+    doc=out;rows=out.companies.map(c=>({...c,_st:''}));orig=JSON.stringify(out.companies);render();pending();
+    let logMsg='';try{await addLog({kind:'tenants',n,m,d,items,commit:j.commit.html_url})}catch(e){logMsg='（異動紀錄寫入失敗：'+esc(e.message)+'，GitHub 提交歷史仍有完整紀錄）'}
+    $('st').innerHTML=`已儲存到 GitHub，地圖約 1～2 分鐘後更新。<a href="${esc(j.commit.html_url)}" target="_blank" rel="noopener">查看這次變更</a>${logMsg}`;$('st').className='status good'}
+  catch(e){st('儲存失敗：'+e.message,'err')}finally{$('bSave').disabled=false}};
+addEventListener('beforeunload',e=>{if(dirty()||uDirty){e.preventDefault();e.returnValue=''}});
+
+/* ---------- Excel export / import (ExcelJS, loaded on demand) ---------- */
+let XL=null;function loadXL(){if(window.ExcelJS)return Promise.resolve();if(XL)return XL;XL=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';s.onload=res;s.onerror=()=>{XL=null;rej(new Error('無法載入 Excel 元件'))};document.head.appendChild(s)});return XL}
+const COLS=[['id','編號',9],['building','棟別',9],['plate','門牌',17],['fnum','樓層',7],['room','室號',7],['company','公司名稱',36],['companyEn','英文名稱',34],['phone','電話',14],['fax','傳真',14],['website','網站',28],['intro','業務簡介',42],['source','資料來源',20]];
+const ymdNow=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+const hdrStyle=(row,argb)=>{row.height=24;row.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb}};c.alignment={vertical:'middle',horizontal:'center'}})};
+const toXRow=r=>{const sp=splitFloor(r.floor);return{id:r.id,building:r.building,plate:plateFromAddress(r.address,r.building),fnum:sp.f===''?'':sp.f,room:sp.room,company:r.company,companyEn:r.companyEn,phone:r.phone,fax:r.fax,website:r.website,intro:r.intro,source:r.source||''}};
+async function makeBook(list,{template=false,scope=''}={}){await loadXL();const wb=new ExcelJS.Workbook();wb.creator=ME?ME.u:'';wb.created=new Date();
+  const ws=wb.addWorksheet('廠戶資料',{views:[{state:'frozen',ySplit:1}]});ws.columns=COLS.map(([key,header,width])=>({key,header,width}));
+  list.forEach(r=>ws.addRow(toXRow(r)));
+  if(template){const plate=scope?plateOf(scope):'';for(let k=0;k<200;k++){const row=ws.addRow({building:scope,plate});if(scope){['B','C'].forEach(c=>row.getCell(c).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFEAF1FB'}})}}
+    ws.getColumn('A').hidden=true}
+  hdrStyle(ws.getRow(1),'FF1F4FA8');['F1'].forEach(a=>ws.getCell(a).value='公司名稱 *');ws.autoFilter={from:'A1',to:'L1'};
+  const n=Math.max(ws.rowCount+300,500);
+  for(let i=2;i<=n;i++){ws.getCell('B'+i).dataValidation={type:'list',allowBlank:true,formulae:[`'棟別對照'!$A$2:$A$${BLD.length+1}`],showErrorMessage:true,errorTitle:'棟別',error:'請從清單選擇棟別'};
+    ws.getCell('D'+i).dataValidation={type:'whole',operator:'between',allowBlank:true,formulae:[-5,40],showErrorMessage:true,error:'樓層請填數字，地下樓用負數（例如 -1）'}}
+  if(template&&scope){const ex=wb.addWorksheet('本棟現有廠戶',{views:[{state:'frozen',ySplit:1}]});ex.columns=[{header:'樓層',key:'f',width:12},{header:'公司名稱',key:'c',width:40},{header:'電話',key:'p',width:16}];
+    rows.filter(r=>r._st!=='del'&&r.building===scope).sort((a,b)=>fl(a.floor)-fl(b.floor)).forEach(r=>ex.addRow({f:r.floor,c:r.company,p:r.phone}));hdrStyle(ex.getRow(1),'FF5D646D')}
+  const wsB=wb.addWorksheet('棟別對照',{views:[{state:'frozen',ySplit:1}]});wsB.columns=[{header:'棟別',key:'id',width:14},{header:'門牌',key:'addr',width:24},{header:'類型',key:'t',width:10},{header:'目前廠戶數',key:'n',width:12}];
+  BLD.forEach(b=>wsB.addRow({id:b.id,addr:b.addr,t:b.hall?'會館':'廠辦',n:rows.filter(r=>r._st!=='del'&&r.building===b.id).length}));hdrStyle(wsB.getRow(1),'FF188038');
+  const wsH=wb.addWorksheet('填寫說明');wsH.getColumn(1).width=100;
+  [template?`台元科技園區 — ${scope?bLabel(scope)+' ':''}新增廠戶範本`:'台元科技園區廠戶資料 — 匯入格式說明','',
+   template?'1. 在「廠戶資料」工作表由第 2 列開始，一列填一家公司；公司名稱必填，其餘可留空。':'1. 請在「廠戶資料」工作表填寫，第一列標題請勿修改或刪除；欄位順序可調整，系統依標題名稱對應。',
+   template?(scope?`2. 棟別與門牌已預填為 ${bLabel(scope)}（${plateOf(scope)}），不需修改；${scope&&rows.some(r=>r.building===scope)?'「本棟現有廠戶」可對照避免重複。':''}`:'2. 棟別請從下拉清單選擇；也可只填門牌，由系統判斷棟別。'):'2. 編號：既有廠戶請保留（例如 T0012），系統用它比對並更新；新增的廠戶請留空，匯入時自動編號。',
+   '3. 棟別：從下拉清單選擇（A、B、…、二期會館）。若留空，系統會依「門牌」自動判斷棟別（見「棟別對照」）。',
+   '4. 門牌：例如「台元二街10號」，不含樓層。留空時依棟別自動帶入。',
+   '5. 樓層：只填數字，例如 5；地下樓填 -1。室號：例如 1（代表 5樓-1）。',
+   '6. 匯入時可選擇範圍：選某一棟時，只處理該棟的列。',
+   '7. 匯入時會先顯示預覽（新增、更新、略過、錯誤），確認後再按「儲存到 GitHub」才會生效。',
+   '8. 也接受 CSV（UTF-8）格式，標題名稱相同即可。'].forEach((t,i)=>{const c=wsH.getCell('A'+(i+1));c.value=t;if(i===0)c.font={bold:true,size:14}});
+  if(template)wb.views=[{activeTab:0}];
+  return new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+$('bExport').onclick=async()=>{if(!doc){st('資料尚未載入。','err');return}const sc=$('xB').value;st('正在產生 Excel…');
+  try{const list=rows.filter(r=>r._st!=='del'&&(!sc||r.building===sc)).sort((a,b)=>a.building.localeCompare(b.building)||fl(a.floor)-fl(b.floor)||String(a.floor).localeCompare(String(b.floor)));
+    download(`台元園區廠戶資料_${sc?sc+'棟_':'全部_'}${ymdNow()}.xlsx`,await makeBook(list));st(`已匯出${sc?' '+bLabel(sc)+' ':'全部棟別 '}${list.length} 筆。修改後可直接用「匯入 Excel／CSV」載回。`,'good')}catch(e){st('匯出失敗：'+e.message,'err')}};
+$('bTpl').onclick=async()=>{const sc=$('xB').value;st('正在產生範本…');
+  try{download(`台元園區新增廠戶範本_${sc?sc+'棟':'全部棟別'}.xlsx`,await makeBook([],{template:true,scope:sc}));st(`已下載${sc?' '+bLabel(sc)+' ':''}新增範本。填好後用「匯入 Excel／CSV」載入（範圍選同一棟或全部）。`,'good')}catch(e){st('產生範本失敗：'+e.message,'err')}};
+const ALIAS={id:['編號','id','代碼','序號'],building:['棟別','棟','大樓','建物','棟號'],plate:['門牌','地址','門牌地址','完整地址','address'],fnum:['樓層','樓','floor'],room:['室號','室','單位','戶號'],
+  company:['公司名稱','公司','廠商名稱','廠商','名稱','中文名稱','company'],companyEn:['英文名稱','英文','英文公司名稱','english name'],phone:['電話','聯絡電話','tel','phone'],fax:['傳真','fax'],
+  website:['網站','網址','website','url'],intro:['業務簡介','簡介','營業項目','主要產品','業務'],source:['資料來源','來源','備註']};
+const normH=s=>String(s??'').replace(/\s|＊|\*/g,'').toLowerCase();
+function mapHeader(h){const m={};h.forEach((t,i)=>{const n=normH(t);for(const[k,al]of Object.entries(ALIAS)){if(m[k]==null&&al.some(a=>normH(a)===n)){m[k]=i;break}}});return m}
+function parseCSV(text){const out=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);out.push(row)}return out}
+const cellText=v=>{if(v==null)return'';if(typeof v==='object'){if(v.richText)return v.richText.map(t=>t.text).join('');if(v.text!=null)return String(v.text);if(v.result!=null)return String(v.result);if(v.hyperlink)return v.hyperlink}return String(v).trim()};
+const normB=s=>{s=String(s||'').trim().replace(/\s/g,'');if(!s)return'';const t=s.replace(/棟$/,'').toUpperCase();const b=BLD.find(x=>x.id===s||x.id.toUpperCase()===t||x.id===s.replace(/棟$/,''));return b?b.id:null};
+let IMP=null;
+$('bImport').onclick=()=>{if(!doc){st('資料尚未載入。','err');return}$('fImport').value='';$('fImport').click()};
+$('fImport').onchange=async()=>{const file=$('fImport').files[0];if(!file)return;st('讀取中…');
+  try{let table=[];
+    if(/\.csv$/i.test(file.name)){table=parseCSV((await file.text()).replace(/^﻿/,''))}
+    else{await loadXL();const wb=new ExcelJS.Workbook();await wb.xlsx.load(await file.arrayBuffer());const ws=wb.getWorksheet('廠戶資料')||wb.worksheets[0];
+      ws.eachRow({includeEmpty:false},r=>{const a=[];for(let c=1;c<=r.cellCount;c++)a[c-1]=cellText(r.getCell(c).value);table.push(a)})}
+    const hi=table.findIndex(r=>{const m=mapHeader(r);return m.company!=null});if(hi<0)throw new Error('找不到「公司名稱」欄位，請確認第一列為標題');
+    const H=mapHeader(table[hi]);const g=(r,k)=>H[k]==null?'':String(r[H[k]]??'').trim();
+    const live=rows.filter(r=>r._st!=='del');const byId=new Map(live.map(r=>[r.id,r]));const key=r=>r.building+'|'+r.company+'|'+String(r.floor||'').replace(/之/g,'-');const byKey=new Map(live.map(r=>[key(r),r]));
+    const res={add:[],mod:[],same:0,errs:[],seen:new Set()};
+    const scope=$('xB').value;let other=0;
+    table.slice(hi+1).forEach((r,ri)=>{const line=hi+ri+2;if(r.every((v,ci)=>ci===H.building||ci===H.plate||ci===H.id||!String(v??'').trim()))return;
+      const company=g(r,'company');if(!company){res.errs.push(`第 ${line} 列：缺少公司名稱`);return}
+      let b=normB(g(r,'building'));const plate=g(r,'plate');if(b===null){res.errs.push(`第 ${line} 列：棟別「${g(r,'building')}」不在清單中`);return}
+      if(!b)b=bldFromAddr(plate);if(!b){if(scope)b=scope;else{res.errs.push(`第 ${line} 列：無法判斷「${company}」的棟別（請填棟別或門牌）`);return}}
+      if(scope&&b!==scope){other++;return}
+      let fnum=g(r,'fnum'),room=g(r,'room');if(!fnum&&/樓/.test(plate)){const m=plate.match(/(B?\d+)樓(?:[-之](\d+))?/);if(m){fnum=m[1].replace(/^B/,'-');room=room||m[2]||''}}
+      const floor=joinFloor(fnum,room);const p0=(plateFromAddress(plate,b)||plateOf(b)).replace(/(B?\d+)樓.*$/,'');
+      let web=g(r,'website');if(web&&!/^https?:\/\//i.test(web))web='https://'+web;
+      const rec={building:b,company,companyEn:g(r,'companyEn'),phone:g(r,'phone'),fax:g(r,'fax'),address:'新竹縣竹北市'+p0+floor,floor,website:web,intro:g(r,'intro')};
+      const src=g(r,'source');const id=g(r,'id');const hit=(id&&byId.get(id))||byKey.get(key(rec));
+      if(hit){const nf=x=>String(x||'').replace(/之/g,'-').replace(/\s/g,'');
+        if(nf(hit.floor)===nf(rec.floor)){rec.floor=hit.floor;if(!plate||plate===plateFromAddress(hit.address,hit.building)||rec.building===hit.building&&rec.address.includes(plate))rec.address=hit.address}
+        res.seen.add(hit.id);const same=['building','company','companyEn','phone','fax','floor','website','intro'].every(k=>String(hit[k]||'')===String(rec[k]||''));
+        if(same)res.same++;else res.mod.push({hit,rec:{...rec,source:src||hit.source}})}
+      else res.add.push({...rec,id:'',source:src||'匯入：'+file.name})});
+    res.scope=scope;res.other=other;IMP=res;$('iFile').textContent=`檔案：${file.name}（${table.length-hi-1} 列）　匯入範圍：${scope?bLabel(scope):'全部棟別'}${other?`，其他棟 ${other} 列已略過`:''}`;
+    $('iRepTxt').textContent=scope?`以匯入檔取代 ${bLabel(scope)} 的名單（檔案中沒有的該棟廠戶會被刪除）`:'以匯入檔取代全部名單（檔案中沒有的廠戶會被刪除）';
+    $('iMap').textContent='欄位對應：'+Object.entries(H).map(([k,i])=>`${table[hi][i]}→${(COLS.find(c=>c[0]===k)||[,k])[1]}`).join('、');
+    $('iReplace').checked=false;updImp();$('iErrs').innerHTML=res.errs.slice(0,50).map(t=>`<li>${esc(t)}</li>`).join('')+(res.errs.length>50?`<li>…另有 ${res.errs.length-50} 筆</li>`:'');
+    $('idlg').showModal();st('')}catch(e){st('匯入失敗：'+e.message,'err')}};
+function updImp(){const r=IMP;const del=$('iReplace').checked?rows.filter(x=>x._st!=='del'&&!r.seen.has(x.id)&&(!r.scope||x.building===r.scope)).length:0;
+  $('iNew').textContent=r.add.length;$('iMod').textContent=r.mod.length;$('iSame').textContent=r.same;$('iErr').textContent=r.errs.length;$('iDel').textContent=del}
+$('iReplace').onchange=updImp;$('iCancel').onclick=()=>$('idlg').close();
+$('iOk').onclick=()=>{const r=IMP;r.mod.forEach(({hit,rec})=>{Object.assign(hit,rec);if(hit._st!=='new')hit._st='mod'});
+  r.add.forEach(rec=>rows.push({...rec,id:nextId(),_st:'new'}));
+  if($('iReplace').checked)rows.forEach(x=>{if(x._st!=='new'&&!r.seen.has(x.id)&&x._st!=='del'&&(!r.scope||x.building===r.scope))x._st='del'});
+  $('idlg').close();render();pending();st(`已套用匯入：新增 ${r.add.length}、更新 ${r.mod.length}。確認無誤後按「儲存到 GitHub」。`,'good')};
+
+/* ---------- change log ---------- */
+const LPATH='data/changelog.json';
+const FL={building:'棟別',company:'公司名稱',companyEn:'英文名稱',phone:'電話',fax:'傳真',address:'地址',floor:'樓層',website:'網站',intro:'業務簡介',source:'資料來源',role:'角色',name:'姓名',password:'密碼'};
+function diffItems(before,after){const A=new Map(before.map(c=>[c.id,c])),B=new Map(after.map(c=>[c.id,c])),items=[];
+  after.forEach(c=>{const o=A.get(c.id);if(!o){items.push({a:'add',id:c.id,building:c.building,company:c.company,ch:Object.keys(FL).filter(k=>c[k]&&k!=='source').map(k=>[k,'',c[k]])});return}
+    const ch=Object.keys(FL).filter(k=>String(o[k]??'')!==String(c[k]??'')).map(k=>[k,o[k]??'',c[k]??'']);if(ch.length)items.push({a:'mod',id:c.id,building:c.building,company:c.company,ch})});
+  before.forEach(o=>{if(!B.has(o.id))items.push({a:'del',id:o.id,building:o.building,company:o.company,ch:Object.keys(FL).filter(k=>o[k]&&k!=='source').map(k=>[k,o[k],''])})});return items}
+async function addLog(e){if(!e.items.length)return;const ent={t:new Date().toISOString(),u:ME.u,name:ME.name,role:ME.role,...e};
+  for(let k=0;k<3;k++){const cur=await ghGet(LPATH);const j=cur?JSON.parse(cur.text):{entries:[]};j.entries=[ent,...(j.entries||[])].slice(0,3000);
+    try{await ghPut(LPATH,JSON.stringify(j,null,1),cur&&cur.sha,`異動紀錄：${ME.u}`);LOG=j.entries;if(ME.role==='admin')renderLog();return}catch(x){if(k===2||!/其他人更新/.test(x.message))throw x}}}
+let LOG=[];
+async function loadLog(){$('lgSt').textContent='載入中…';
+  try{let j=null;if($('gOwner').value.trim()&&$('gRepo').value.trim()&&$('gToken').value.trim()){const f=await ghGet(LPATH);j=f?JSON.parse(f.text):{entries:[]}}
+    else{const r=await fetch(LPATH,{cache:'no-store'});j=r.ok?await r.json():{entries:[]}}
+    LOG=j.entries||[];renderLog()}catch(e){$('lgSt').textContent='載入失敗：'+e.message;$('lgSt').className='status err'}}
+const tw=t=>new Date(t).toLocaleString('zh-TW',{hour12:false,timeZone:'Asia/Taipei'});
+const ymdTW=t=>new Date(new Date(t).getTime()+8*3600e3).toISOString().slice(0,10);
+function logView(){const u=$('lgU').value,f=$('lgFrom').value,to=$('lgTo').value,q=$('lgQ').value.trim().toLowerCase();
+  return LOG.filter(e=>(!u||e.u===u)&&(!f||ymdTW(e.t)>=f)&&(!to||ymdTW(e.t)<=to)).map(e=>({...e,items:q?e.items.filter(i=>(i.company+' '+i.id).toLowerCase().includes(q)):e.items})).filter(e=>e.items.length)}
+const AL={add:['新增','n'],mod:['修改','m'],del:['刪除','d']};
+function renderLog(){const us=[...new Set(LOG.map(e=>e.u))];const cu=$('lgU').value;$('lgU').innerHTML='<option value="">全部使用者</option>'+us.map(u=>{const e=LOG.find(x=>x.u===u);return`<option value="${esc(u)}">${esc(u)} ${esc(e.name||'')}</option>`}).join('');$('lgU').value=cu;
+  const v=logView();$('lgSt').textContent=LOG.length?`共 ${LOG.length} 次儲存，符合條件 ${v.length} 次。`:'目前沒有異動紀錄。之後每次儲存都會記錄在這裡。';$('lgSt').className='status';
+  $('lgList').innerHTML=v.slice(0,200).map(e=>`<details class="card" style="margin:8px 0;padding:10px 12px"><summary style="color:var(--ink)"><b>${esc(tw(e.t))}</b>　${esc(e.u)} ${esc(e.name||'')} <span class="role">${esc(ROLE[e.role]||e.role||'')}</span>　${e.kind==='users'?'使用者帳號':'廠戶'}：${e.items.length} 項
+     ${['add','mod','del'].map(a=>{const c=e.items.filter(i=>i.a===a).length;return c?`<span class="tag ${AL[a][1]==='d'?'m':AL[a][1]}" ${a==='del'?'style="background:var(--red)"':''}>${AL[a][0]} ${c}</span>`:''}).join('')}</summary>
+     <table style="margin-top:6px"><thead><tr><th>動作</th><th>編號</th><th>棟</th><th>名稱</th><th>變更內容（原本 → 改為）</th></tr></thead><tbody>
+     ${e.items.map(i=>`<tr><td>${AL[i.a][0]}</td><td>${esc(i.id)}</td><td>${esc(i.building)}</td><td>${esc(i.company)}</td><td>${i.a==='mod'?i.ch.map(([k,b,a])=>`<div><b>${esc(FL[k]||k)}</b>：<s style="color:var(--mute)">${esc(b)||'（空白）'}</s> → ${esc(a)||'（空白）'}</div>`).join(''):i.a==='del'?'<span style="color:var(--red)">整筆刪除</span>':i.ch.filter(c=>['floor','phone'].includes(c[0])).map(([k,,a])=>esc(FL[k])+'：'+esc(a)).join('　')}</td></tr>`).join('')}
+     </tbody></table>${e.commit?`<p class="hint"><a href="${esc(e.commit)}" target="_blank" rel="noopener">在 GitHub 查看這次變更</a></p>`:''}</details>`).join('')}
+['lgU','lgFrom','lgTo'].forEach(k=>$(k).onchange=renderLog);$('lgQ').oninput=renderLog;$('lgReload').onclick=()=>{saveConn();loadLog()};
+$('lgExport').onclick=async()=>{try{await loadXL();const wb=new ExcelJS.Workbook();const ws=wb.addWorksheet('異動紀錄',{views:[{state:'frozen',ySplit:1}]});
+  ws.columns=[['時間',20],['帳號',10],['姓名',12],['角色',8],['類別',8],['動作',7],['編號',9],['棟別',8],['名稱',34],['欄位',10],['原本',34],['改為',34],['GitHub 連結',40]].map(([header,width])=>({header,width}));
+  logView().forEach(e=>e.items.forEach(i=>{const base=[tw(e.t),e.u,e.name||'',ROLE[e.role]||e.role||'',e.kind==='users'?'使用者':'廠戶',AL[i.a][0],i.id,i.building,i.company];
+    if(i.a==='mod')i.ch.forEach(([k,b,a])=>ws.addRow([...base,FL[k]||k,b,a,e.commit||'']));else ws.addRow([...base,'','','',e.commit||''])}));
+  ws.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF1F4FA8'}}});ws.autoFilter={from:'A1',to:'M1'};
+  const buf=await wb.xlsx.writeBuffer();download(`台元園區異動紀錄_${ymdTW(Date.now()).replace(/-/g,'')}.xlsx`,new Blob([buf]));$('lgSt').textContent='已匯出異動紀錄。'}catch(e){$('lgSt').textContent='匯出失敗：'+e.message}};
+
+/* ---------- users (admin only) ---------- */
+let UL=[],uDirty=false,uEdit=-1,uSha=null;
+async function renderUsers(){if(!ME||ME.role!=='admin')return;if(!uDirty){const list=await loadUsers();UL=list.length?list.map(x=>({...x})):[{u:AUTH0.u,name:'管理員',role:'admin',salt:'',iter:0,hash:'',created:'',builtin:true}]}
+  $('utb').innerHTML=UL.map((x,i)=>`<tr><td><b>${esc(x.u)}</b>${x.u===ME.u?' <span class="tag n">你</span>':''}</td><td>${esc(x.name||'')}</td><td>${esc(ROLE[x.role]||x.role)}</td><td>${esc(x.created||'')}</td>
+    <td class="act"><button data-ue="${i}">編輯</button> <button class="del" data-ud="${i}" ${x.u===ME.u?'disabled title="不能刪除自己"':''}>刪除</button></td></tr>`).join('');
+  $('bUSave').disabled=!uDirty;if(UL.some(x=>x.builtin))$('ust').textContent='目前使用內建管理員帳號。新增第一位使用者並儲存後，會建立 data/users.json，並請為內建帳號 40165 設定新密碼。'}
+function openUser(i){uEdit=i;const x=i>=0?UL[i]:{u:'',name:'',role:'editor'};$('uTitle').textContent=i>=0?'編輯使用者':'新增使用者';
+  $('uU').value=x.u;$('uU').disabled=i>=0;$('uN').value=x.name||'';$('uR').value=x.role;$('uP').value='';$('uPh').textContent=i>=0?'留空表示不變更密碼；至少 8 字':'至少 8 字，建議混合英數';$('uErr').textContent='';$('udlg').showModal();(i>=0?$('uN'):$('uU')).focus()}
+$('bUAdd').onclick=()=>openUser(-1);$('uCancel').onclick=()=>$('udlg').close();
+$('utb').onclick=e=>{const ed=e.target.closest('[data-ue]'),dl=e.target.closest('[data-ud]');if(ed)openUser(+ed.dataset.ue);
+  if(dl&&!dl.disabled){const i=+dl.dataset.ud,x=UL[i];if(x.role==='admin'&&UL.filter(y=>y.role==='admin').length<=1){$('ust').textContent='至少要保留一位管理者。';return}
+    if(dl.dataset.c!=='1'){dl.dataset.c='1';dl.textContent='確定刪除？';setTimeout(()=>{if(dl.isConnected){dl.dataset.c='';dl.textContent='刪除'}},4000);return}
+    UL.splice(i,1);uDirty=true;renderUsers();$('ust').textContent=`已刪除「${x.u}」，按「儲存使用者到 GitHub」後生效。`}};
+$('ufrm').onsubmit=async e=>{e.preventDefault();const u=$('uU').value.trim(),p=$('uP').value,role=$('uR').value;
+  if(uEdit<0){if(!/^[A-Za-z0-9_.-]{3,30}$/.test(u)){$('uErr').textContent='帳號需為 3～30 個英數字、底線、點或連字號。';return}if(UL.some(x=>x.u===u)){$('uErr').textContent='帳號已存在。';return}if(p.length<8){$('uErr').textContent='密碼至少 8 字。';return}}
+  else if(p&&p.length<8){$('uErr').textContent='密碼至少 8 字。';return}
+  const x=uEdit>=0?UL[uEdit]:{u,created:new Date().toISOString().slice(0,10)};
+  if(uEdit>=0&&x.role==='admin'&&role!=='admin'&&UL.filter(y=>y.role==='admin').length<=1){$('uErr').textContent='至少要保留一位管理者。';return}
+  if(x.builtin&&!p){$('uErr').textContent='請為內建管理員帳號設定新密碼（至少 8 字）。';return}
+  x.name=$('uN').value.trim();x.role=role;
+  if(p){$('uOk').disabled=true;const salt=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');x.salt=salt;x.iter=150000;x.hash=await pbkdf2(p,salt,150000);delete x.builtin;$('uOk').disabled=false}
+  if(uEdit<0)UL.push(x);uDirty=true;$('udlg').close();renderUsers();$('ust').textContent=`已${uEdit>=0?'修改':'新增'}「${x.u}」，按「儲存使用者到 GitHub」後生效。`};
+$('bUSave').onclick=async()=>{saveConn();if(!needGh())return;if(UL.some(x=>x.builtin)){$('ust').textContent='請先編輯內建管理員帳號並設定新密碼。';return}
+  $('bUSave').disabled=true;$('ust').textContent='儲存中…';
+  try{const cur=await ghGet(UPATH);const out={users:UL.map(({builtin,...x})=>x),note:'密碼以 PBKDF2-SHA256 雜湊保存，請勿放入明碼。',updated:new Date().toLocaleString('zh-TW',{hour12:false})+'（'+ME.u+'）'};
+    const j=await ghPut(UPATH,JSON.stringify(out,null,1),cur&&cur.sha,`更新使用者（${ME.u}）`);uDirty=false;const before=new Map((USERS||[]).map(x=>[x.u,x]));USERS=out.users;
+    const uitems=[];out.users.forEach(x=>{const o=before.get(x.u);if(!o)uitems.push({a:'add',id:x.u,company:x.name||x.u,building:'使用者',ch:[['role','',ROLE[x.role]]]});else{const ch=[];if(o.role!==x.role)ch.push(['role',ROLE[o.role]||o.role,ROLE[x.role]]);if((o.name||'')!==(x.name||''))ch.push(['name',o.name||'',x.name||'']);if(o.hash!==x.hash)ch.push(['password','','已重設']);if(ch.length)uitems.push({a:'mod',id:x.u,company:x.name||x.u,building:'使用者',ch})}});
+    before.forEach((o,u)=>{if(!out.users.some(x=>x.u===u))uitems.push({a:'del',id:u,company:o.name||u,building:'使用者',ch:[]})});
+    try{await addLog({kind:'users',n:0,m:0,d:0,items:uitems,commit:j.commit.html_url})}catch(e){}renderUsers();
+    $('ust').innerHTML=`已儲存，約 1～2 分鐘後生效。<a href="${esc(j.commit.html_url)}" target="_blank" rel="noopener">查看這次變更</a>`}
+  catch(e){$('ust').textContent='儲存失敗：'+e.message;$('bUSave').disabled=false}};
+}
+</script>
+</body>
+</html>

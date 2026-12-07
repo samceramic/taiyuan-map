@@ -16,6 +16,10 @@
 
 Repository → Settings → Pages → Source 選 `main` 分支、根目錄 `/`，儲存後即可透過 `https://<帳號>.github.io/<repo>/` 瀏覽。
 
+## 登入
+
+查看地圖不需要登入。要新增、修改廠戶時，按右上角「登入編輯」，或直接開啟管理頁 `admin.html`。登入後地圖右上角會出現「管理資料」與「登出」。
+
 ## 手機使用
 
 手機上地圖固定於上方，底部分為「搜尋、導航」兩個分頁。
@@ -29,3 +33,34 @@ Repository → Settings → Pages → Source 選 `main` 分支、根目錄 `/`�
 ## Blender 模型
 
 `blender/taiyuan_park_blender.py`：在 Blender（3.0 以上）的 Scripting 分頁開啟並執行，即可依本專案資料重建園區 3D 模型（每棟每層一個物件，自訂屬性記錄該層廠商）。
+
+## 廠戶資料管理（admin.html）
+
+地圖在 GitHub Pages 上會讀取 `data/company-data.json`。登入管理頁後可新增、編輯、刪除廠戶，按「儲存到 GitHub」直接寫入 repository，約 1～2 分鐘後地圖更新。
+
+### 帳號與角色（data/users.json）
+- **管理者**：新增、修改、刪除使用者（「使用者管理」分頁），查看「異動紀錄」，並可編輯廠戶資料。
+- **編輯者**：新增、修改、刪除、匯入、匯出廠戶資料。
+- 密碼只以 PBKDF2-SHA256 雜湊保存在 `data/users.json`，不保存明碼。初始管理者帳號為 40165，**請登入後到「使用者管理」把它改成新密碼**。
+- 登入只在瀏覽器內核對，用途是分辨誰在編輯、避免誤入；真正能寫入 repository 的仍只有持有 GitHub 權杖的協作者。
+
+### 異動紀錄（data/changelog.json）
+每次儲存都會記錄帳號、時間與每個欄位的「原本 → 改為」。管理者可在「異動紀錄」分頁依使用者、日期、公司篩選，並匯出 Excel。每筆紀錄都附 GitHub 變更連結；GitHub 的提交歷史無法被竄改，可用來核對。
+
+### Excel 匯出、匯入與新增範本
+- 「Excel 匯出／匯入範圍」可選**全部棟別**或**單一棟**。
+- **匯出**：固定格式，含「廠戶資料」（編號、棟別、門牌、樓層、室號、公司名稱…，棟別為下拉選單）、「棟別對照」與「填寫說明」三個工作表。
+- **下載新增範本**：同格式的空白表，選一棟時已預填該棟棟別與門牌，並附「本棟現有廠戶」供對照，適合管理者一次新增某棟的客戶。
+- **匯入**：接受 .xlsx 或 CSV，依標題名稱自動對應欄位（順序可調）；有編號的列會更新原資料，沒有編號的列會新增；棟別留空時依門牌判斷。選單一棟時，其他棟的列會略過；勾選「取代」時，只刪除該棟中檔案沒有的廠戶。匯入前會先顯示預覽（新增、更新、相同、錯誤）。
+
+### GitHub 權杖
+- **誰能寫入**：repository 的 Settings → Collaborators 加入的人，各自用自己的 GitHub 帳號產生權杖。
+- **產生權杖**：GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens；Repository access 只選這個 repo，Contents 設 Read and write，並設定有效期限。權杖只存在瀏覽器，不會寫入任何檔案；登出時會清除。
+- **沒有權杖時**：可用「下載 JSON」取得修改後的檔案，再手動上傳到 `data/` 資料夾覆蓋。
+
+## 僅供內部使用時
+
+GitHub Pages 的網址預設任何人都能開啟。若只給同事使用：
+- 有 GitHub Enterprise Cloud：可把 Pages 設為 Private，只有組織成員登入後能看。
+- 沒有 Enterprise：GitHub Pages 無法限制觀看者；可改放公司內部網站，或使用 Claude 上與組織共享的版本。
+- 不要把網址公開張貼，並避免被搜尋引擎收錄（管理頁已設定 noindex）。

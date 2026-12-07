@@ -57,6 +57,10 @@ th{font-size:12px;color:var(--mute);font-weight:500}
 td.b{font-weight:700;color:var(--blue);white-space:nowrap}td.f{white-space:nowrap;font-variant-numeric:tabular-nums}
 td .en{display:block;color:var(--mute);font-size:12px}
 td.act{white-space:nowrap;text-align:right}td.act button{min-height:36px;padding:0 10px}
+td.bp{text-align:center;width:64px}.bpk{display:inline-flex;align-items:center;gap:4px;min-height:36px;cursor:pointer;font-size:12px;color:var(--mute)}.bpk input{width:20px;height:20px;min-height:0;accent-color:var(--blue)}th.bp{text-align:center}
+@media(min-width:701px){.bpk span{display:none}}
+tr.grp td{background:color-mix(in srgb,var(--blue) 8%,transparent);color:var(--blue);font-weight:700;font-size:13px;padding:6px 8px}tr.grp td span{color:var(--mute);font-weight:400;margin-left:8px}
+@media(max-width:700px){table.tt tr.grp{display:block;padding:0}table.tt tr.grp td{display:block}}
 tr.new td{background:color-mix(in srgb,var(--green) 8%,transparent)}tr.mod td{background:color-mix(in srgb,#ffb300 12%,transparent)}
 .tag{font-size:11px;font-weight:700;border-radius:4px;padding:1px 5px;margin-left:4px;white-space:nowrap}
 .tag.n{background:var(--green);color:#fff}.tag.m{background:#b26a00;color:#fff}
@@ -79,7 +83,7 @@ details{font-size:14px}details summary{cursor:pointer;color:var(--blue);min-heig
 body.locked>header,body.locked>main,body.locked>nav{visibility:hidden}
 @media(max-width:700px){
   table.tt thead{display:none}table.tt tr{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
-  table.tt td{border:0;padding:2px 0}table.tt td.b{grid-row:1/3}table.tt td.n{grid-column:2}table.tt td.f{grid-column:2;color:var(--mute)}table.tt td.p{display:none}table.tt td.act{grid-row:1/3;grid-column:3}
+  table.tt td{border:0;padding:2px 0}table.tt td.b{grid-row:1/3}table.tt td.n{grid-column:2}table.tt td.f{grid-column:2;color:var(--mute)}table.tt td.p{display:none}table.tt td.act{grid-row:1/3;grid-column:3}table.tt td.bp{grid-column:2;text-align:left;width:auto}
 }
 </style>
 </head>
@@ -108,6 +112,7 @@ body.locked>header,body.locked>main,body.locked>nav{visibility:hidden}
       <div class="bar">
         <label>棟別<select id="fB"></select></label>
         <label>搜尋<input id="fQ" placeholder="公司名稱、英文名、樓層"></label>
+        <label style="flex:0 1 130px">本牌<select id="fBp"><option value="">全部</option><option value="1">已勾選本牌</option><option value="0">未勾選</option></select></label>
         <button class="ok" id="bAdd">＋ 新增廠戶</button>
       </div>
       <div class="bar" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
@@ -124,7 +129,7 @@ body.locked>header,body.locked>main,body.locked>nav{visibility:hidden}
       </div>
       <p class="status" id="st">載入中…</p>
       <div class="scroll" style="margin-top:6px">
-        <table class="tt"><thead><tr><th>棟</th><th>公司</th><th>樓層</th><th class="p">電話</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+        <table class="tt"><thead><tr><th>棟</th><th>公司</th><th>樓層</th><th class="p">電話</th><th class="bp">本牌</th><th></th></tr></thead><tbody id="tb"></tbody></table>
       </div>
     </div>
   </section>
@@ -197,6 +202,7 @@ body.locked>header,body.locked>main,body.locked>nav{visibility:hidden}
     <label class="w2">地址<input id="eA" maxlength="160"><span class="hint">依棟別與樓層自動帶入，可修改</span></label>
     <label class="w2">網站<input id="eW" maxlength="300" placeholder="https://"></label>
     <label class="w2">業務簡介<textarea id="eI" maxlength="600"></textarea></label>
+    <label class="w2" style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:15px"><input id="eBp" type="checkbox" style="width:20px;min-height:0;height:20px">本牌</label>
   </div>
   <p class="status err" id="eErr"></p>
   <div class="row" style="justify-content:flex-end;margin-top:6px"><button type="button" id="eCancel">取消</button><button class="pri" type="submit" id="eOk">確定</button></div>
@@ -343,14 +349,17 @@ async function seedRepo(){const box=$('gdiag');$('bSeed').disabled=true;
 const armed={};function confirm2(k){if(Date.now()-(armed[k]||0)<5000)return true;armed[k]=Date.now();st('有尚未儲存的變更，再按一次以放棄並繼續。','err');return false}
 
 function view(){const b=$('fB').value,q=$('fQ').value.trim().toLowerCase();
-  return rows.map((r,i)=>({r,i})).filter(({r})=>r._st!=='del'&&(!b||r.building===b)&&(!q||[r.company,r.companyEn,r.floor,r.address,r.id].join(' ').toLowerCase().includes(q)))
-    .sort((a,b)=>a.r.building.localeCompare(b.r.building)||fl(a.r.floor)-fl(b.r.floor)||String(a.r.floor).localeCompare(String(b.r.floor))||a.r.company.localeCompare(b.r.company,'zh-Hant'))}
+  return rows.map((r,i)=>({r,i})).filter(({r})=>r._st!=='del'&&(!b||r.building===b)&&(!$('fBp').value||!!r.benpai===($('fBp').value==='1'))&&(!q||[r.company,r.companyEn,r.floor,r.address,r.id].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>a.r.building.localeCompare(b.r.building)||(fl(a.r.floor)||999)-(fl(b.r.floor)||999)||String(a.r.floor).localeCompare(String(b.r.floor))||a.r.company.localeCompare(b.r.company,'zh-Hant'))}
 function render(){if(!doc)return;const v=view();$('cnt').textContent=`顯示 ${v.length} 筆／共 ${rows.filter(r=>r._st!=='del').length} 筆`;
-  $('tb').innerHTML=v.length?v.map(({r,i})=>`<tr class="${r._st==='new'?'new':r._st==='mod'?'mod':''}"><td class="b">${esc(r.building)}</td>
+  let lastG='';const grp=r=>{const n=fl(r.floor);const g=r.building+'|'+n;if(g===lastG)return'';lastG=g;const cnt=v.filter(x=>x.r.building===r.building&&fl(x.r.floor)===n).length;
+    return`<tr class="grp"><td colspan="6">${esc(bLabel(r.building))}　${n===0?'樓層未載明':n<0?'B'+(-n)+' 樓':n+' 樓'}<span>${cnt} 家</span></td></tr>`};
+  $('tb').innerHTML=v.length?v.map(({r,i})=>grp(r)+`<tr class="${r._st==='new'?'new':r._st==='mod'?'mod':''}"><td class="b">${esc(r.building)}</td>
     <td class="n">${esc(r.company)}${r._st==='new'?'<span class="tag n">新增</span>':r._st==='mod'?'<span class="tag m">已修改</span>':''}<span class="en">${esc(r.companyEn||'')}</span></td>
-    <td class="f">${esc(r.floor||'—')}</td><td class="p">${esc(r.phone||'')}</td>
-    <td class="act"><button data-e="${i}">編輯</button> <button class="del" data-d="${i}">刪除</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">沒有符合的廠戶。</td></tr>'}
-$('fB').onchange=render;$('fQ').oninput=render;
+    <td class="f">${esc(r.floor||'—')}</td><td class="p">${esc(r.phone||'')}</td><td class="bp"><label class="bpk"><input type="checkbox" data-bp="${i}" ${r.benpai?'checked':''} aria-label="本牌：${esc(r.company)}"><span>本牌</span></label></td>
+    <td class="act"><button data-e="${i}">編輯</button> <button class="del" data-d="${i}">刪除</button></td></tr>`).join(''):'<tr><td colspan="6" class="empty">沒有符合的廠戶。</td></tr>'}
+$('fB').onchange=render;$('fQ').oninput=render;$('fBp').onchange=render;
+$('tb').addEventListener('change',e=>{const c=e.target.closest('[data-bp]');if(!c)return;const r=rows[+c.dataset.bp];r.benpai=c.checked;if(r._st!=='new')r._st='mod';render();pending();st(`已${c.checked?'勾選':'取消'}「${r.company}」的本牌，按「儲存到 GitHub」後生效。`)});
 const dirty=()=>rows.some(r=>r._st);
 function pending(){const n=rows.filter(r=>r._st==='new').length,m=rows.filter(r=>r._st==='mod').length,d=rows.filter(r=>r._st==='del').length;
   $('pend').hidden=!(n||m||d);$('pendTxt').textContent=`尚未儲存：新增 ${n}、修改 ${m}、刪除 ${d}`}
@@ -372,18 +381,18 @@ function autoAddr(){const p=plateOf($('eB').value);if(p)$('eA').value='新竹縣
 let addrTouched=false;$('eA').oninput=()=>addrTouched=true;['eB','eF'].forEach(k=>$(k).addEventListener('input',()=>{if(!addrTouched)autoAddr()}));
 function openEdit(i){editIdx=i;const r=i>=0?rows[i]:{building:$('fB').value||BLD[0].id};
   $('dTitle').textContent=i>=0?'編輯廠戶 '+(r.id||''):'新增廠戶';$('eOk').textContent=i>=0?'套用修改':'加入名單';
-  $('eB').value=r.building;$('eF').value=r.floor||'';$('eN').value=r.company||'';$('eEn').value=r.companyEn||'';$('eP').value=r.phone||'';$('eX').value=r.fax||'';$('eA').value=r.address||'';$('eW').value=r.website||'';$('eI').value=r.intro||'';
+  $('eB').value=r.building;$('eF').value=r.floor||'';$('eN').value=r.company||'';$('eEn').value=r.companyEn||'';$('eP').value=r.phone||'';$('eX').value=r.fax||'';$('eA').value=r.address||'';$('eW').value=r.website||'';$('eI').value=r.intro||'';$('eBp').checked=!!r.benpai;
   addrTouched=i>=0&&!!r.address;if(!addrTouched)autoAddr();$('eErr').textContent='';$('dlg').showModal();$('eN').focus()}
 $('bAdd').onclick=()=>{if(!doc){st('資料尚未載入。','err');return}openEdit(-1)};$('eCancel').onclick=()=>$('dlg').close();
 $('frm').onsubmit=e=>{e.preventDefault();const name=$('eN').value.trim();if(!name){$('eErr').textContent='請填寫公司名稱。';return}
   let web=$('eW').value.trim();if(web&&!/^https?:\/\//i.test(web))web='https://'+web;
-  const rec={building:$('eB').value,company:name,companyEn:$('eEn').value.trim(),phone:$('eP').value.trim(),fax:$('eX').value.trim(),address:$('eA').value.trim(),floor:$('eF').value.trim(),website:web,intro:$('eI').value.trim()};
+  const rec={building:$('eB').value,company:name,companyEn:$('eEn').value.trim(),phone:$('eP').value.trim(),fax:$('eX').value.trim(),address:$('eA').value.trim(),floor:$('eF').value.trim(),website:web,intro:$('eI').value.trim(),benpai:$('eBp').checked};
   if(rows.find((r,j)=>j!==editIdx&&r._st!=='del'&&r.building===rec.building&&r.company===rec.company&&(r.floor||'')===rec.floor)){$('eErr').textContent='同一棟同樓層已有這家公司。';return}
   if(editIdx>=0){const r=rows[editIdx];Object.assign(r,rec);if(r._st!=='new')r._st='mod'}else rows.push({id:nextId(),...rec,source:'管理頁：'+(ME&&ME.u||''),_st:'new'});
   $('dlg').close();render();pending();st(`已${editIdx>=0?'修改':'加入'}「${name}」，按「儲存到 GitHub」後生效。`)};
 
 /* ---------- save ---------- */
-const clean=()=>rows.filter(r=>r._st!=='del').map(({_st,...c})=>c);
+const clean=()=>rows.filter(r=>r._st!=='del').map(({_st,...c})=>{if(!c.benpai)delete c.benpai;else c.benpai=true;return c});
 const outDoc=()=>({...doc,companies:clean(),updated:new Date().toLocaleString('zh-TW',{hour12:false})+(ME?'（'+ME.u+'）':'')});
 $('bDiscard').onclick=()=>{rows=JSON.parse(orig).map(c=>({...c,_st:''}));render();pending();st('已放棄變更。')};
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
@@ -402,18 +411,19 @@ addEventListener('beforeunload',e=>{if(dirty()||uDirty){e.preventDefault();e.ret
 
 /* ---------- Excel export / import (ExcelJS, loaded on demand) ---------- */
 let XL=null;function loadXL(){if(window.ExcelJS)return Promise.resolve();if(XL)return XL;XL=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js';s.onload=res;s.onerror=()=>{XL=null;rej(new Error('無法載入 Excel 元件'))};document.head.appendChild(s)});return XL}
-const COLS=[['id','編號',9],['building','棟別',9],['plate','門牌',17],['fnum','樓層',7],['room','室號',7],['company','公司名稱',36],['companyEn','英文名稱',34],['phone','電話',14],['fax','傳真',14],['website','網站',28],['intro','業務簡介',42],['source','資料來源',20]];
+const COLS=[['id','編號',9],['building','棟別',9],['plate','門牌',17],['fnum','樓層',7],['room','室號',7],['company','公司名稱',36],['benpai','本牌',7],['companyEn','英文名稱',34],['phone','電話',14],['fax','傳真',14],['website','網站',28],['intro','業務簡介',42],['source','資料來源',20]];
 const ymdNow=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
 const hdrStyle=(row,argb)=>{row.height=24;row.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb}};c.alignment={vertical:'middle',horizontal:'center'}})};
-const toXRow=r=>{const sp=splitFloor(r.floor);return{id:r.id,building:r.building,plate:plateFromAddress(r.address,r.building),fnum:sp.f===''?'':sp.f,room:sp.room,company:r.company,companyEn:r.companyEn,phone:r.phone,fax:r.fax,website:r.website,intro:r.intro,source:r.source||''}};
+const toXRow=r=>{const sp=splitFloor(r.floor);return{id:r.id,building:r.building,plate:plateFromAddress(r.address,r.building),fnum:sp.f===''?'':sp.f,room:sp.room,company:r.company,benpai:r.benpai?'是':'',companyEn:r.companyEn,phone:r.phone,fax:r.fax,website:r.website,intro:r.intro,source:r.source||''}};
 async function makeBook(list,{template=false,scope=''}={}){await loadXL();const wb=new ExcelJS.Workbook();wb.creator=ME?ME.u:'';wb.created=new Date();
   const ws=wb.addWorksheet('廠戶資料',{views:[{state:'frozen',ySplit:1}]});ws.columns=COLS.map(([key,header,width])=>({key,header,width}));
   list.forEach(r=>ws.addRow(toXRow(r)));
   if(template){const plate=scope?plateOf(scope):'';for(let k=0;k<200;k++){const row=ws.addRow({building:scope,plate});if(scope){['B','C'].forEach(c=>row.getCell(c).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFEAF1FB'}})}}
     ws.getColumn('A').hidden=true}
-  hdrStyle(ws.getRow(1),'FF1F4FA8');['F1'].forEach(a=>ws.getCell(a).value='公司名稱 *');ws.autoFilter={from:'A1',to:'L1'};
+  hdrStyle(ws.getRow(1),'FF1F4FA8');['F1'].forEach(a=>ws.getCell(a).value='公司名稱 *');ws.autoFilter={from:'A1',to:'M1'};
   const n=Math.max(ws.rowCount+300,500);
   for(let i=2;i<=n;i++){ws.getCell('B'+i).dataValidation={type:'list',allowBlank:true,formulae:[`'棟別對照'!$A$2:$A$${BLD.length+1}`],showErrorMessage:true,errorTitle:'棟別',error:'請從清單選擇棟別'};
+    ws.getCell('G'+i).dataValidation={type:'list',allowBlank:true,formulae:['"是,否"'],showErrorMessage:true,errorTitle:'本牌',error:'請選「是」或留空'};ws.getCell('G'+i).alignment={horizontal:'center'};
     ws.getCell('D'+i).dataValidation={type:'whole',operator:'between',allowBlank:true,formulae:[-5,40],showErrorMessage:true,error:'樓層請填數字，地下樓用負數（例如 -1）'}}
   if(template&&scope){const ex=wb.addWorksheet('本棟現有廠戶',{views:[{state:'frozen',ySplit:1}]});ex.columns=[{header:'樓層',key:'f',width:12},{header:'公司名稱',key:'c',width:40},{header:'電話',key:'p',width:16}];
     rows.filter(r=>r._st!=='del'&&r.building===scope).sort((a,b)=>fl(a.floor)-fl(b.floor)).forEach(r=>ex.addRow({f:r.floor,c:r.company,p:r.phone}));hdrStyle(ex.getRow(1),'FF5D646D')}
@@ -426,9 +436,10 @@ async function makeBook(list,{template=false,scope=''}={}){await loadXL();const 
    '3. 棟別：從下拉清單選擇（A、B、…、二期會館）。若留空，系統會依「門牌」自動判斷棟別（見「棟別對照」）。',
    '4. 門牌：例如「台元二街10號」，不含樓層。留空時依棟別自動帶入。',
    '5. 樓層：只填數字，例如 5；地下樓填 -1。室號：例如 1（代表 5樓-1）。',
-   '6. 匯入時可選擇範圍：選某一棟時，只處理該棟的列。',
-   '7. 匯入時會先顯示預覽（新增、更新、略過、錯誤），確認後再按「儲存到 GitHub」才會生效。',
-   '8. 也接受 CSV（UTF-8）格式，標題名稱相同即可。'].forEach((t,i)=>{const c=wsH.getCell('A'+(i+1));c.value=t;if(i===0)c.font={bold:true,size:14}});
+   '6. 本牌：有本牌填「是」（也接受 V、✓、1），沒有請留空或填「否」。',
+   '7. 匯入時可選擇範圍：選某一棟時，只處理該棟的列。',
+   '8. 匯入時會先顯示預覽（新增、更新、略過、錯誤），確認後再按「儲存到 GitHub」才會生效。',
+   '9. 也接受 CSV（UTF-8）格式，標題名稱相同即可。'].forEach((t,i)=>{const c=wsH.getCell('A'+(i+1));c.value=t;if(i===0)c.font={bold:true,size:14}});
   if(template)wb.views=[{activeTab:0}];
   return new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
 $('bExport').onclick=async()=>{if(!doc){st('資料尚未載入。','err');return}const sc=$('xB').value;st('正在產生 Excel…');
@@ -438,7 +449,8 @@ $('bTpl').onclick=async()=>{const sc=$('xB').value;st('正在產生範本…');
   try{download(`台元園區新增廠戶範本_${sc?sc+'棟':'全部棟別'}.xlsx`,await makeBook([],{template:true,scope:sc}));st(`已下載${sc?' '+bLabel(sc)+' ':''}新增範本。填好後用「匯入 Excel／CSV」載入（範圍選同一棟或全部）。`,'good')}catch(e){st('產生範本失敗：'+e.message,'err')}};
 const ALIAS={id:['編號','id','代碼','序號'],building:['棟別','棟','大樓','建物','棟號'],plate:['門牌','地址','門牌地址','完整地址','address'],fnum:['樓層','樓','floor'],room:['室號','室','單位','戶號'],
   company:['公司名稱','公司','廠商名稱','廠商','名稱','中文名稱','company'],companyEn:['英文名稱','英文','英文公司名稱','english name'],phone:['電話','聯絡電話','tel','phone'],fax:['傳真','fax'],
-  website:['網站','網址','website','url'],intro:['業務簡介','簡介','營業項目','主要產品','業務'],source:['資料來源','來源','備註']};
+  website:['網站','網址','website','url'],intro:['業務簡介','簡介','營業項目','主要產品','業務'],source:['資料來源','來源','備註'],benpai:['本牌','本牌勾選','是否本牌']};
+const bpVal=v=>{v=String(v??'').trim().toLowerCase();return!!v&&!/^(否|無|n|no|0|false|×|✗|-|—)$/.test(v)};
 const normH=s=>String(s??'').replace(/\s|＊|\*/g,'').toLowerCase();
 function mapHeader(h){const m={};h.forEach((t,i)=>{const n=normH(t);for(const[k,al]of Object.entries(ALIAS)){if(m[k]==null&&al.some(a=>normH(a)===n)){m[k]=i;break}}});return m}
 function parseCSV(text){const out=[];let row=[],f='',q=false;for(let i=0;i<text.length;i++){const c=text[i];if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
@@ -465,11 +477,11 @@ $('fImport').onchange=async()=>{const file=$('fImport').files[0];if(!file)return
       let fnum=g(r,'fnum'),room=g(r,'room');if(!fnum&&/樓/.test(plate)){const m=plate.match(/(B?\d+)樓(?:[-之](\d+))?/);if(m){fnum=m[1].replace(/^B/,'-');room=room||m[2]||''}}
       const floor=joinFloor(fnum,room);const p0=(plateFromAddress(plate,b)||plateOf(b)).replace(/(B?\d+)樓.*$/,'');
       let web=g(r,'website');if(web&&!/^https?:\/\//i.test(web))web='https://'+web;
-      const rec={building:b,company,companyEn:g(r,'companyEn'),phone:g(r,'phone'),fax:g(r,'fax'),address:'新竹縣竹北市'+p0+floor,floor,website:web,intro:g(r,'intro')};
+      const rec={building:b,company,companyEn:g(r,'companyEn'),phone:g(r,'phone'),fax:g(r,'fax'),address:'新竹縣竹北市'+p0+floor,floor,website:web,intro:g(r,'intro'),benpai:H.benpai==null?undefined:bpVal(g(r,'benpai'))};
       const src=g(r,'source');const id=g(r,'id');const hit=(id&&byId.get(id))||byKey.get(key(rec));
       if(hit){const nf=x=>String(x||'').replace(/之/g,'-').replace(/\s/g,'');
         if(nf(hit.floor)===nf(rec.floor)){rec.floor=hit.floor;if(!plate||plate===plateFromAddress(hit.address,hit.building)||rec.building===hit.building&&rec.address.includes(plate))rec.address=hit.address}
-        res.seen.add(hit.id);const same=['building','company','companyEn','phone','fax','floor','website','intro'].every(k=>String(hit[k]||'')===String(rec[k]||''));
+        res.seen.add(hit.id);if(rec.benpai===undefined)rec.benpai=!!hit.benpai;const same=['building','company','companyEn','phone','fax','floor','website','intro'].every(k=>String(hit[k]||'')===String(rec[k]||''))&&!!hit.benpai===!!rec.benpai;
         if(same)res.same++;else res.mod.push({hit,rec:{...rec,source:src||hit.source}})}
       else res.add.push({...rec,id:'',source:src||'匯入：'+file.name})});
     res.scope=scope;res.other=other;IMP=res;$('iFile').textContent=`檔案：${file.name}（${table.length-hi-1} 列）　匯入範圍：${scope?bLabel(scope):'全部棟別'}${other?`，其他棟 ${other} 列已略過`:''}`;
@@ -481,17 +493,17 @@ function updImp(){const r=IMP;const del=$('iReplace').checked?rows.filter(x=>x._
   $('iNew').textContent=r.add.length;$('iMod').textContent=r.mod.length;$('iSame').textContent=r.same;$('iErr').textContent=r.errs.length;$('iDel').textContent=del}
 $('iReplace').onchange=updImp;$('iCancel').onclick=()=>$('idlg').close();
 $('iOk').onclick=()=>{const r=IMP;r.mod.forEach(({hit,rec})=>{Object.assign(hit,rec);if(hit._st!=='new')hit._st='mod'});
-  r.add.forEach(rec=>rows.push({...rec,id:nextId(),_st:'new'}));
+  r.add.forEach(rec=>rows.push({...rec,benpai:!!rec.benpai,id:nextId(),_st:'new'}));
   if($('iReplace').checked)rows.forEach(x=>{if(x._st!=='new'&&!r.seen.has(x.id)&&x._st!=='del'&&(!r.scope||x.building===r.scope))x._st='del'});
   $('idlg').close();render();pending();st(`已套用匯入：新增 ${r.add.length}、更新 ${r.mod.length}。確認無誤後按「儲存到 GitHub」。`,'good')};
 
 /* ---------- change log ---------- */
 const LPATH='data/changelog.json';
-const FL={building:'棟別',company:'公司名稱',companyEn:'英文名稱',phone:'電話',fax:'傳真',address:'地址',floor:'樓層',website:'網站',intro:'業務簡介',source:'資料來源',role:'角色',name:'姓名',password:'密碼'};
-function diffItems(before,after){const A=new Map(before.map(c=>[c.id,c])),B=new Map(after.map(c=>[c.id,c])),items=[];
-  after.forEach(c=>{const o=A.get(c.id);if(!o){items.push({a:'add',id:c.id,building:c.building,company:c.company,ch:Object.keys(FL).filter(k=>c[k]&&k!=='source').map(k=>[k,'',c[k]])});return}
-    const ch=Object.keys(FL).filter(k=>String(o[k]??'')!==String(c[k]??'')).map(k=>[k,o[k]??'',c[k]??'']);if(ch.length)items.push({a:'mod',id:c.id,building:c.building,company:c.company,ch})});
-  before.forEach(o=>{if(!B.has(o.id))items.push({a:'del',id:o.id,building:o.building,company:o.company,ch:Object.keys(FL).filter(k=>o[k]&&k!=='source').map(k=>[k,o[k],''])})});return items}
+const FL={building:'棟別',company:'公司名稱',benpai:'本牌',companyEn:'英文名稱',phone:'電話',fax:'傳真',address:'地址',floor:'樓層',website:'網站',intro:'業務簡介',source:'資料來源',role:'角色',name:'姓名',password:'密碼'};
+function diffItems(before,after){const V=(c,k)=>k==='benpai'?(c[k]?'是':'否'):(c[k]??'');const A=new Map(before.map(c=>[c.id,c])),B=new Map(after.map(c=>[c.id,c])),items=[];
+  after.forEach(c=>{const o=A.get(c.id);if(!o){items.push({a:'add',id:c.id,building:c.building,company:c.company,ch:Object.keys(FL).filter(k=>c[k]&&k!=='source').map(k=>[k,'',V(c,k)])});return}
+    const ch=Object.keys(FL).filter(k=>String(V(o,k))!==String(V(c,k))).map(k=>[k,V(o,k),V(c,k)]);if(ch.length)items.push({a:'mod',id:c.id,building:c.building,company:c.company,ch})});
+  before.forEach(o=>{if(!B.has(o.id))items.push({a:'del',id:o.id,building:o.building,company:o.company,ch:Object.keys(FL).filter(k=>o[k]&&k!=='source').map(k=>[k,V(o,k),''])})});return items}
 async function addLog(e){if(!e.items.length)return;const ent={t:new Date().toISOString(),u:ME.u,name:ME.name,role:ME.role,...e};
   for(let k=0;k<3;k++){const cur=await ghGet(LPATH);const j=cur?JSON.parse(cur.text):{entries:[]};j.entries=[ent,...(j.entries||[])].slice(0,3000);
     try{await ghPut(LPATH,JSON.stringify(j,null,1),cur&&cur.sha,`異動紀錄：${ME.u}`);LOG=j.entries;if(ME.role==='admin')renderLog();return}catch(x){if(k===2||!/其他人更新/.test(x.message))throw x}}}

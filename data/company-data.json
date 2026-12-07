@@ -1528,7 +1528,8 @@
    "floor": "4樓-1",
    "website": "http://www.itc.com.tw",
    "intro": "機械設備製造業 污染防治設備製造業 發電、輸電、配電機械製造業 電腦及其週邊設備製造業 機械安裝業 電腦設備安裝業 機械批發業 電腦及事務性機器設備批發業 污染防治設備批發業 電子材料批發業 國際貿易業",
-   "source": "https://www.tyht-service.com.tw/service/company/defaultX.asp"
+   "source": "https://www.tyht-service.com.tw/service/company/defaultX.asp",
+   "benpai": true
   },
   {
    "id": "T0110",
@@ -1944,7 +1945,8 @@
    "floor": "2樓-1",
    "website": "",
    "intro": "",
-   "source": "園區廠戶查詢看板照片（2026-12-07）"
+   "source": "園區廠戶查詢看板照片（2026-12-07）",
+   "benpai": true
   },
   {
    "id": "T0142",
@@ -2325,5 +2327,5 @@
   }
  ],
  "kioskAdded": "2026-12-07",
- "updated": "2026/12/7 23:27:40（40165）"
+ "updated": "2026/12/7 23:29:02（40165）"
 }

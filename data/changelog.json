@@ -1,6 +1,58 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T00:19:42.273Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 0,
+   "m": 3,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0073",
+     "building": "O",
+     "company": "英屬開曼群島商世芯股份有限公司台灣分公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0074",
+     "building": "O",
+     "company": "美商國際半導體產業有限公司台灣分公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0076",
+     "building": "O",
+     "company": "鋐寶科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/29a09c21d97d1e0580cdaf6389e4341fd104330b"
+  },
+  {
    "t": "2026-12-08T00:19:14.806Z",
    "u": "40165",
    "name": "管理員",

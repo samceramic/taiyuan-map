@@ -1,6 +1,2459 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T03:49:53.788Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 72,
+   "m": 3,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0063",
+     "building": "K",
+     "company": "宜特科技股份有限公司",
+     "ch": [
+      [
+       "phone",
+       "03-5799909",
+       ""
+      ],
+      [
+       "fax",
+       "03-5798828",
+       ""
+      ],
+      [
+       "website",
+       "http://www.istgroup.com",
+       ""
+      ],
+      [
+       "intro",
+       "故障分析(FA)、可靠度驗證分析(RA)",
+       ""
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0065",
+     "building": "K",
+     "company": "旭宇騰精密科技股份有限公司",
+     "ch": [
+      [
+       "companyEn",
+       "Asahi-Utou Technology Co., Ltd.",
+       "Asahi-Utou Technology Co.Ltd"
+      ],
+      [
+       "phone",
+       "03-5600662",
+       ""
+      ],
+      [
+       "fax",
+       "03-5600536",
+       ""
+      ],
+      [
+       "website",
+       "http://www.auth.com.tw",
+       ""
+      ],
+      [
+       "intro",
+       "1. 半導體二手相關設備機台買賣 2. 提供零組件維修及測試服務 3. 整機半導體機台維修及完修測試服務 4. 負責提供半導體設備、製程技術與諮詢服務",
+       ""
+      ],
+      [
+       "source",
+       "https://www.tyht-service.com.tw/service/company/defaultK.asp",
+       "台元街36號廠商查詢機照片(2026-12-08)"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0069",
+     "building": "K",
+     "company": "中菲行國際物流股份有限公司",
+     "ch": [
+      [
+       "companyEn",
+       "DIMERCO EXPRESS Corporation",
+       "Dimerco Express Corporation"
+      ],
+      [
+       "phone",
+       "03-5600608",
+       ""
+      ],
+      [
+       "fax",
+       "03-5600667",
+       ""
+      ],
+      [
+       "website",
+       "http://www.dimerco.com",
+       ""
+      ],
+      [
+       "intro",
+       "貨運承攬",
+       ""
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0226",
+     "building": "K",
+     "company": "台灣艾萬拓股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣艾萬拓股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Avantor Performance Materials"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號1樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "1樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0227",
+     "building": "K",
+     "company": "穎崴科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "穎崴科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "WinWay Technology Co.,Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號1樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "1樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0228",
+     "building": "K",
+     "company": "穎崴科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "穎崴科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "WinWay Technology Co.,Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號1樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "1樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0229",
+     "building": "K",
+     "company": "台灣艾萬拓股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣艾萬拓股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Avantor Performance Materials"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號2樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0230",
+     "building": "K",
+     "company": "格路科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "格路科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Glue Technology Co.Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號2樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0231",
+     "building": "K",
+     "company": "台灣艾萬拓股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣艾萬拓股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Avantor Performance Materials"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號2樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0232",
+     "building": "K",
+     "company": "格路科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "格路科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Glue Technology Co.Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號2樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0233",
+     "building": "K",
+     "company": "勵威電子股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "勵威電子股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "ProbeLeader Co.Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號2樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0234",
+     "building": "K",
+     "company": "基佳電子材料股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "基佳電子材料股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Giga Gas & Electronic Materials Company"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號2樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0235",
+     "building": "K",
+     "company": "長典生物科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "長典生物科技股份有限公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號2樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0236",
+     "building": "K",
+     "company": "尚鈦光電科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "尚鈦光電科技股份有限公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號2樓-10"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-10"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0237",
+     "building": "K",
+     "company": "台灣半導體股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣半導體股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "TAIWAN SEMICONDUCTOR CO.LTD.HSINCHU OFFICE"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號2樓-11"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-11"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0238",
+     "building": "K",
+     "company": "台灣北星科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣北星科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "NS Technologies Taiwan, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號2樓-12"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-12"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0239",
+     "building": "K",
+     "company": "台灣北星科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣北星科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "NS Technologies Taiwan, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號2樓-13"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-13"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0240",
+     "building": "K",
+     "company": "英屬維京群島商科諾有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "英屬維京群島商科諾有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Koronos Group Limited Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號2樓-15"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-15"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0241",
+     "building": "K",
+     "company": "瑞士商力威磁浮技術有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "瑞士商力威磁浮技術有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Levitronix GmbH Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號3樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0242",
+     "building": "K",
+     "company": "台灣理研計器股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣理研計器股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "RIKEN KEIKI TAIWAN.CO.LTD"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號3樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0243",
+     "building": "K",
+     "company": "瑞士商力威磁浮技術有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "瑞士商力威磁浮技術有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Levitronix GmbH Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號3樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0244",
+     "building": "K",
+     "company": "傳承光電股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "傳承光電股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Formerica Optics Electronics"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號3樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0245",
+     "building": "K",
+     "company": "傳承光電股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "傳承光電股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Formerica Optics Electronics"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號3樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0246",
+     "building": "K",
+     "company": "亞洲光學股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "亞洲光學股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Asia Optical Co.,Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號3樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0247",
+     "building": "K",
+     "company": "亞洲光學股份有限公司_雷射技術中心",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "亞洲光學股份有限公司_雷射技術中心"
+      ],
+      [
+       "companyEn",
+       "",
+       "ASIA OPTICALCO,INC"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號3樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0248",
+     "building": "K",
+     "company": "亞洲光學股份有限公司_雷射技術中心",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "亞洲光學股份有限公司_雷射技術中心"
+      ],
+      [
+       "companyEn",
+       "",
+       "ASIA OPTICALCO,INC"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號3樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0249",
+     "building": "K",
+     "company": "沛?科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "沛?科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Formosa Measurement Technology Iuc Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號3樓-10"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-10"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0250",
+     "building": "K",
+     "company": "沛?科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "沛?科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Formosa Measurement Technology Iuc Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號3樓-11"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-11"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0251",
+     "building": "K",
+     "company": "世曜科技有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "世曜科技有限公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號3樓-12"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-12"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0252",
+     "building": "K",
+     "company": "長典生物科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "長典生物科技股份有限公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號3樓-15"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-15"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0253",
+     "building": "K",
+     "company": "台灣柏朗豪斯特股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣柏朗豪斯特股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "BRONKHORST TAIWAN Co.Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號4樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0254",
+     "building": "K",
+     "company": "台灣柏朗豪斯特股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣柏朗豪斯特股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "BRONKHORST TAIWAN Co.Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號4樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0255",
+     "building": "K",
+     "company": "台灣柏朗豪斯特股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣柏朗豪斯特股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "BRONKHORST TAIWAN Co.Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號4樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0256",
+     "building": "K",
+     "company": "佳易科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "佳易科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Key ASIC Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號4樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0257",
+     "building": "K",
+     "company": "佳易科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "佳易科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Key ASIC Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號4樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0258",
+     "building": "K",
+     "company": "布魯克斯自動化股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "布魯克斯自動化股份有限公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號4樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0259",
+     "building": "K",
+     "company": "弋揚科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "弋揚科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "EUPFIN Technology.,Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號4樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0260",
+     "building": "K",
+     "company": "荷商泰鑫半導體科技有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "荷商泰鑫半導體科技有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Teesing Taiwan LTD."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號4樓-10"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-10"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0261",
+     "building": "K",
+     "company": "荷商泰鑫半導體科技有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "荷商泰鑫半導體科技有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Teesing Taiwan LTD."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號4樓-11"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-11"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0262",
+     "building": "K",
+     "company": "台灣艾萬拓股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣艾萬拓股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Avantor Performance Materials"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號4樓-12"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-12"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0263",
+     "building": "K",
+     "company": "台灣艾萬拓股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣艾萬拓股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Avantor Performance Materials"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號4樓-13"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-13"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0264",
+     "building": "K",
+     "company": "愛爾蘭商極進網絡技術行動有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "愛爾蘭商極進網絡技術行動有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Extreme Networks."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號6樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0265",
+     "building": "K",
+     "company": "為昇科技有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "為昇科技有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Cubtek Technology Company"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號6樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0266",
+     "building": "K",
+     "company": "為昇科技有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "為昇科技有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Cubtek Technology Company"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號6樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0267",
+     "building": "K",
+     "company": "瑞士商力威磁浮技術有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "瑞士商力威磁浮技術有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Levitronix GmbH Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號6樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0268",
+     "building": "K",
+     "company": "長典生物科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "長典生物科技股份有限公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號6樓-10"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-10"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0269",
+     "building": "K",
+     "company": "長典生物科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "長典生物科技股份有限公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號6樓-11"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-11"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0270",
+     "building": "K",
+     "company": "恩捷科技有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "恩捷科技有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "ENGYNIX CORPORATION"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號6樓-12"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-12"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0271",
+     "building": "K",
+     "company": "恩捷科技有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "恩捷科技有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "ENGYNIX CORPORATION"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號6樓-13"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-13"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0272",
+     "building": "K",
+     "company": "恩捷科技有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "恩捷科技有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "ENGYNIX CORPORATION"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號6樓-15"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-15"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0273",
+     "building": "K",
+     "company": "華宏真空科技有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "華宏真空科技有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Vacval Technology Co.LTD"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號7樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0274",
+     "building": "K",
+     "company": "華維新科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "華維新科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "WANEW TECHNOLOGY CO,LTD"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號7樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0275",
+     "building": "K",
+     "company": "華維新科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "華維新科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "WANEW TECHNOLOGY CO,LTD"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號7樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0276",
+     "building": "K",
+     "company": "精聯電子股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "精聯電子股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Unitech electronics Co.,LTD"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號7樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0277",
+     "building": "K",
+     "company": "台灣矽力杰科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣矽力杰科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Silergy Techuology Taiwan.Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號7樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0278",
+     "building": "K",
+     "company": "台灣矽力杰科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣矽力杰科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Silergy Techuology Taiwan.Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號7樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0279",
+     "building": "K",
+     "company": "台灣矽力杰科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣矽力杰科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Silergy Techuology Taiwan.Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號7樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0280",
+     "building": "K",
+     "company": "傳承光電股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "傳承光電股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Formerica Optics Electronics"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號7樓-10"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-10"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0281",
+     "building": "K",
+     "company": "傳承光電股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "傳承光電股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Formerica Optics Electronics"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號7樓-11"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-11"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0282",
+     "building": "K",
+     "company": "瑞士商力威磁浮技術有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "瑞士商力威磁浮技術有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Levitronix GmbH Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號7樓-12"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-12"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0283",
+     "building": "K",
+     "company": "台灣堀場股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣堀場股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "HORIBA Taiwan, Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號7樓-13"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-13"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0284",
+     "building": "K",
+     "company": "台灣堀場股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣堀場股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "HORIBA Taiwan, Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號7樓-15"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-15"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0285",
+     "building": "K",
+     "company": "瑞士商力威磁浮技術有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "瑞士商力威磁浮技術有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Levitronix GmbH Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號8樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0286",
+     "building": "K",
+     "company": "瑞士商力威磁浮技術有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "瑞士商力威磁浮技術有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Levitronix GmbH Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號8樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0287",
+     "building": "K",
+     "company": "瑞士商力威磁浮技術有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "瑞士商力威磁浮技術有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Levitronix GmbH Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號8樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0288",
+     "building": "K",
+     "company": "台灣堀場股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣堀場股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "HORIBA Taiwan, Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號8樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0289",
+     "building": "K",
+     "company": "台灣堀場股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣堀場股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "HORIBA Taiwan, Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號8樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0290",
+     "building": "K",
+     "company": "台灣堀場股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣堀場股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "HORIBA Taiwan, Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號8樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0291",
+     "building": "K",
+     "company": "台灣堀場股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣堀場股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "HORIBA Taiwan, Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號8樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0292",
+     "building": "K",
+     "company": "台灣堀場股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣堀場股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "HORIBA Taiwan, Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號8樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0293",
+     "building": "K",
+     "company": "台灣堀場股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣堀場股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "HORIBA Taiwan, Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號8樓-10"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-10"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0294",
+     "building": "K",
+     "company": "台灣堀場股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "台灣堀場股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "HORIBA Taiwan, Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號8樓-11"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-11"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0295",
+     "building": "K",
+     "company": "泰金寶電通股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "泰金寶電通股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "cal-comp Electronics & communications Co., Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號8樓-12"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-12"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0296",
+     "building": "K",
+     "company": "泰金寶電通股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "泰金寶電通股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "cal-comp Electronics & communications Co., Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號8樓-13"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-13"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0297",
+     "building": "K",
+     "company": "泰金寶電通股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "K"
+      ],
+      [
+       "company",
+       "",
+       "泰金寶電通股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "cal-comp Electronics & communications Co., Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街38號8樓-15"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-15"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/e239edd8c2c28dc9d78ad78171f4ca1b0af2c4c5"
+  },
+  {
    "t": "2026-12-08T03:41:37.115Z",
    "u": "40165",
    "name": "管理員",

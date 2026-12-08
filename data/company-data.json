@@ -1394,7 +1394,8 @@
    "floor": "6樓-1",
    "website": "http://www.sinmat.com.tw",
    "intro": "專業設備零組件供應商： CEMA Ceramic Bearing 特殊環境應用軸承 Entegris 液態/氣態PFA Filter、Fitting Greene Tweed 密封件Oring PVD 蒸鍍材料、濺鍍靶材 GAVISH 藍寶石光學元件 Fenwal 警報設備",
-   "source": "https://www.tyht-service.com.tw/service/company/defaultP.asp"
+   "source": "https://www.tyht-service.com.tw/service/company/defaultP.asp",
+   "benpai": true
   },
   {
    "id": "T0099",
@@ -1420,7 +1421,8 @@
    "floor": "7樓-1",
    "website": "http://www.megawin.com.tw",
    "intro": "IC設計",
-   "source": "https://www.tyht-service.com.tw/service/company/defaultP.asp"
+   "source": "https://www.tyht-service.com.tw/service/company/defaultP.asp",
+   "benpai": true
   },
   {
    "id": "T0101",
@@ -2336,5 +2338,5 @@
   }
  ],
  "kioskAdded": "2026-12-07",
- "updated": "2026/12/8 08:19:40（40165）"
+ "updated": "2026/12/8 08:19:59（40165）"
 }

@@ -1,6 +1,32 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T01:14:09.080Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "users",
+   "n": 0,
+   "m": 0,
+   "d": 0,
+   "items": [
+    {
+     "a": "add",
+     "id": "49620",
+     "company": "李香臻",
+     "building": "使用者",
+     "ch": [
+      [
+       "role",
+       "",
+       "編輯者"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/7a7c6a3c27bbea74068a58dd1a49a9c563ab0fd8"
+  },
+  {
    "t": "2026-12-08T00:21:34.877Z",
    "u": "40165",
    "name": "管理員",

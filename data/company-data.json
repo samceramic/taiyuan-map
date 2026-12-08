@@ -171,7 +171,7 @@
    "company": "笙科電子股份有限公司",
    "companyEn": "AMICCOM Electronics Corporation.",
    "phone": "03-5601717",
-   "fax": "035601715",
+   "fax": "03-5601715",
    "address": "新竹縣竹北市台元街18號10樓",
    "floor": "10樓",
    "website": "http://www.amiccom.com.tw",
@@ -194,7 +194,7 @@
   {
    "id": "T0007",
    "building": "B",
-   "company": "利機企業(股)公司",
+   "company": "利機企業股份有限公司",
    "companyEn": "Niching Industrial Corporation",
    "phone": "03-6116888",
    "fax": "03-6116889",
@@ -207,7 +207,7 @@
   {
    "id": "T0008",
    "building": "B",
-   "company": "美商泰瑞達(股)公司台灣分公司",
+   "company": "美商泰瑞達股份有限公司台灣分公司",
    "companyEn": "Teradyne Taiwan Ltd.",
    "phone": "03-5530808",
    "fax": "03-5530606",
@@ -224,8 +224,8 @@
    "companyEn": "ELS System Technology Co. LTD.",
    "phone": "03-5526880",
    "fax": "03-5526997",
-   "address": "新竹縣竹北市台元街20號6樓之1",
-   "floor": "6樓之1",
+   "address": "新竹縣竹北市台元街20號6樓-1",
+   "floor": "6樓-1",
    "website": "http://www.els-tech.com.tw",
    "intro": "◎光電半導體黃光製程設備的製造生產 1.Semi-auto & Fully Auto Coater 2.Semi-auto & Fully Auto Aligner 3.Semi-auto & Fully Auto Developer 4.Fully Auto Stripper 5.Fully Auto Etcher 6.Fully Auto HP/CP ◎自動光學缺陷檢查設備的製造生產",
    "source": "https://www.tyht-service.com.tw/service/company/defaultB.asp"
@@ -233,7 +233,7 @@
   {
    "id": "T0010",
    "building": "C",
-   "company": "美商科磊(股)公司台灣分公司",
+   "company": "美商科磊股份有限公司台灣分公司",
    "companyEn": "KLA-Tencor Corporation",
    "phone": "03-5526128",
    "fax": "03-5526070",
@@ -272,7 +272,7 @@
   {
    "id": "T0013",
    "building": "C",
-   "company": "亞旭電腦(股)公司",
+   "company": "亞旭電腦股份有限公司",
    "companyEn": "ASKEY Computer Corp.",
    "phone": "03-5526588",
    "fax": "03-5526589",
@@ -298,7 +298,7 @@
   {
    "id": "T0015",
    "building": "D",
-   "company": "閎康科技(股)公司",
+   "company": "閎康科技股份有限公司",
    "companyEn": "Materials Analysis Technology Inc.",
    "phone": "03-6116678",
    "fax": "03-6005883",
@@ -311,7 +311,7 @@
   {
    "id": "T0016",
    "building": "D",
-   "company": "里華科技(股)公司",
+   "company": "里華科技股份有限公司",
    "companyEn": "Radiation Technology Co., Ltd",
    "phone": "03-6005799",
    "fax": "03-5526269",
@@ -324,7 +324,7 @@
   {
    "id": "T0017",
    "building": "D",
-   "company": "九驊科技(股)公司",
+   "company": "九驊科技股份有限公司",
    "companyEn": "UMA Technology Inc.",
    "phone": "03-5526866",
    "fax": "03-5526867",
@@ -338,7 +338,7 @@
   {
    "id": "T0018",
    "building": "D",
-   "company": "五鈴光學(股)公司",
+   "company": "五鈴光學股份有限公司",
    "companyEn": "Isuzu Optics Corp.",
    "phone": "03-5526689",
    "fax": "03-5526796",
@@ -351,7 +351,7 @@
   {
    "id": "T0019",
    "building": "D",
-   "company": "奇裕企業(股)公司",
+   "company": "奇裕企業股份有限公司",
    "companyEn": "KROMAX INTERNATIONAL CORP.",
    "phone": "03-5526767",
    "fax": "03-5526565",
@@ -381,7 +381,7 @@
    "companyEn": "Asahi-Utou Technology Co., Ltd.",
    "phone": "03-5600662",
    "fax": "03-5600536",
-   "address": "新竹縣竹北市新竹縣竹北市台元街28號1樓-2",
+   "address": "新竹縣竹北市台元街28號1樓-2",
    "floor": "1樓-2",
    "website": "http://www.auth.com.tw",
    "intro": "1. 半導體二手相關設備機台買賣 2. 提供零組件維修及測試服務 3. 整機半導體機台維修及完修測試服務 4. 負責提供半導體設備、製程技術與諮詢服務",
@@ -391,7 +391,7 @@
   {
    "id": "T0022",
    "building": "E",
-   "company": "筑波科技(股)公司",
+   "company": "筑波科技股份有限公司",
    "companyEn": "Advanced Comm. Engineering Solution Co., Ltd",
    "phone": "03-5525633",
    "fax": "03-6561379",
@@ -404,7 +404,7 @@
   {
    "id": "T0023",
    "building": "E",
-   "company": "微窗科技(股)公司",
+   "company": "微窗科技股份有限公司",
    "companyEn": "Silicon Video Systems, Inc.",
    "phone": "03-5525389",
    "fax": "03-5525395",
@@ -417,7 +417,7 @@
   {
    "id": "T0024",
    "building": "E",
-   "company": "台灣尼康精機(股)公司",
+   "company": "台灣尼康精機股份有限公司",
    "companyEn": "Nikon Precision Taiwan Ltd",
    "phone": "03-5525888",
    "fax": "03-5525857",
@@ -433,7 +433,7 @@
    "company": "台灣新思科技股份有限公司",
    "companyEn": "Synopsys Taiwan Co.,Ltd",
    "phone": "03-5525880",
-   "fax": "(02) 2757-6009",
+   "fax": "02-27576009",
    "address": "新竹縣竹北市台元街28號4樓-1",
    "floor": "4樓-1",
    "website": "http://www.synopsys.com",
@@ -443,7 +443,7 @@
   {
    "id": "T0026",
    "building": "E",
-   "company": "北宸科技(股)公司",
+   "company": "北宸科技股份有限公司",
    "companyEn": "Polstar Technologies Inc.",
    "phone": "03-5525279",
    "fax": "03-5525269",
@@ -469,7 +469,7 @@
   {
    "id": "T0028",
    "building": "E",
-   "company": "浤宇科技企業(股)公司",
+   "company": "浤宇科技企業股份有限公司",
    "companyEn": "Honyu Technology Corp.",
    "phone": "03-5525751",
    "fax": "03-5525753",
@@ -495,7 +495,7 @@
   {
    "id": "T0030",
    "building": "E",
-   "company": "亞太國際電子器材(股)公司",
+   "company": "亞太國際電子器材股份有限公司",
    "companyEn": "Teltec Semiconductor Pacific (Taiwan) Ltd.",
    "phone": "03-5525333",
    "fax": "03-5525323",
@@ -538,8 +538,8 @@
    "companyEn": "Gen Ye Electronics Co.,LTD",
    "phone": "03-5600583",
    "fax": "03-5600511",
-   "address": "新竹縣竹北市台元街28號7樓之2",
-   "floor": "7樓之2",
+   "address": "新竹縣竹北市台元街28號7樓-2",
+   "floor": "7樓-2",
    "website": "http://www.genye.com.tw",
    "intro": "電子器材,電子設備批發",
    "source": "https://www.tyht-service.com.tw/service/company/defaultE.asp"
@@ -560,7 +560,7 @@
   {
    "id": "T0035",
    "building": "E",
-   "company": "美商福達電子(股)公司台灣分公司",
+   "company": "美商福達電子股份有限公司台灣分公司",
    "companyEn": "FormFactor Intenational Inc., Taiwan Branch",
    "phone": "03-5525966",
    "fax": "03-5525967",
@@ -573,7 +573,7 @@
   {
    "id": "T0036",
    "building": "F",
-   "company": "洋基通運(股)公司",
+   "company": "洋基通運股份有限公司",
    "companyEn": "DHL Taiwan Crop.",
    "phone": "03-5525959",
    "fax": "03-5525655",
@@ -612,7 +612,7 @@
   {
    "id": "T0039",
    "building": "F",
-   "company": "協裕國際科技(股)公司",
+   "company": "協裕國際科技股份有限公司",
    "companyEn": "J.E.T. Semi-con. International Taiwan Inc.",
    "phone": "03-5525666",
    "fax": "03-5525669",
@@ -626,7 +626,7 @@
   {
    "id": "T0040",
    "building": "F",
-   "company": "千才科技(股)公司",
+   "company": "千才科技股份有限公司",
    "companyEn": "Liverage Technology Inc.",
    "phone": "03-5525268",
    "fax": "03-5525388",
@@ -696,8 +696,8 @@
    "companyEn": "Cheetah Inspection Inc.",
    "phone": "",
    "fax": "",
-   "address": "新竹縣竹北市台元街32號1樓之2",
-   "floor": "1樓之2",
+   "address": "新竹縣竹北市台元街32號1樓-2",
+   "floor": "1樓-2",
    "website": "",
    "intro": "",
    "source": "園區導覽機照片辨識"
@@ -719,7 +719,7 @@
   {
    "id": "T0047",
    "building": "I",
-   "company": "富士金閥門(股)公司",
+   "company": "富士金閥門股份有限公司",
    "companyEn": "Fujikin Taiwan Incorporated",
    "phone": "03-5600300",
    "fax": "03-5600320",
@@ -745,7 +745,7 @@
   {
    "id": "T0049",
    "building": "I",
-   "company": "精技電腦(股)公司",
+   "company": "精技電腦股份有限公司",
    "companyEn": "Unitech electronics Co.,LTD",
    "phone": "03-5600399",
    "fax": "03-5600398",
@@ -771,7 +771,7 @@
   {
    "id": "T0051",
    "building": "I",
-   "company": "新德科技(股)公司",
+   "company": "新德科技股份有限公司",
    "companyEn": "Neotec Semiconductor Ltd.",
    "phone": "03-5525989",
    "fax": "03-5525789",
@@ -784,7 +784,7 @@
   {
    "id": "T0052",
    "building": "I",
-   "company": "布魯克斯自動化(股)公司",
+   "company": "布魯克斯自動化股份有限公司",
    "companyEn": "Brooks Automation Taiwan Co., Ltd.",
    "phone": "03-5525258",
    "fax": "03-5525255",
@@ -797,7 +797,7 @@
   {
    "id": "T0053",
    "building": "I",
-   "company": "科盛科技(股)公司",
+   "company": "科盛科技股份有限公司",
    "companyEn": "CoreTech System Co.,Ltd",
    "phone": "03-5600199",
    "fax": "03-5600181",
@@ -840,8 +840,8 @@
    "companyEn": "Jim-E Technology Corporation",
    "phone": "",
    "fax": "",
-   "address": "新竹縣竹北市台元街36號4樓之11",
-   "floor": "4樓之11",
+   "address": "新竹縣竹北市台元街36號4樓-11",
+   "floor": "4樓-11",
    "website": "",
    "intro": "",
    "source": "台元街36號廠商查詢機照片(2026-12-08)"
@@ -1025,8 +1025,8 @@
    "companyEn": "Compal Broadband Networks, Inc.",
    "phone": "03-5600066",
    "fax": "03-5600060",
-   "address": "新竹縣竹北市台元街1號13樓之1",
-   "floor": "13樓之1",
+   "address": "新竹縣竹北市台元一街1號13樓-1",
+   "floor": "13樓-1",
    "website": "http://www.icbn.com.tw",
    "intro": "Networking、Home Entertainment、Home security、Wireless Accessories",
    "source": "https://www.tyht-service.com.tw/service/company/defaultO.asp",
@@ -1100,7 +1100,7 @@
   {
    "id": "T0082",
    "building": "M",
-   "company": "互動寬頻科技(股)公司",
+   "company": "互動寬頻科技股份有限公司",
    "companyEn": "Ubee Interactive Corp.",
    "phone": "03-5600010",
    "fax": "03-5600017",
@@ -1113,7 +1113,7 @@
   {
    "id": "T0083",
    "building": "M",
-   "company": "矽創電子(股)公司",
+   "company": "矽創電子股份有限公司",
    "companyEn": "Sitronix Technology Corp.",
    "phone": "03-5526500",
    "fax": "03-5526501",
@@ -1183,8 +1183,8 @@
    "companyEn": "Taikisha(Taiwan) Ltd.,",
    "phone": "",
    "fax": "",
-   "address": "新竹縣竹北市台元一街6號3樓之5",
-   "floor": "3樓之5",
+   "address": "新竹縣竹北市台元一街6號3樓-5",
+   "floor": "3樓-5",
    "website": "",
    "intro": "",
    "source": "園區導覽機照片辨識"
@@ -1231,7 +1231,7 @@
   {
    "id": "T0092",
    "building": "P",
-   "company": "德商世創電子材料(股)台灣分公司",
+   "company": "德商世創電子材料股份有限公司台灣分公司",
    "companyEn": "Siltronic AG, Taiwan Branch",
    "phone": "03-5525678",
    "fax": "03-5525602",
@@ -1283,7 +1283,7 @@
   {
    "id": "T0096",
    "building": "P",
-   "company": "馳偉電子(股)公司",
+   "company": "馳偉電子股份有限公司",
    "companyEn": "A-COM International Co., Ltd.",
    "phone": "03-5525825",
    "fax": "03-5525823",
@@ -1350,7 +1350,7 @@
   {
    "id": "T0101",
    "building": "P",
-   "company": "立錡科技(股)公司",
+   "company": "立錡科技股份有限公司",
    "companyEn": "Richtek Technology Corporation",
    "phone": "03-5526789",
    "fax": "03-5526611",
@@ -1419,8 +1419,8 @@
    "companyEn": "ULTRACHIP.INC",
    "phone": "03-5525358",
    "fax": "03-5525368",
-   "address": "新竹縣竹北市台元街二街8號7樓之1",
-   "floor": "7樓之1",
+   "address": "新竹縣竹北市台元二街8號7樓-1",
+   "floor": "7樓-1",
    "website": "http://www.ultrachip.com",
    "intro": "LCD Driver IC,Power Management IC及其他Mixed Signal IC及相關半導體產品之設計行銷",
    "source": "https://www.tyht-service.com.tw/service/company/defaultU.asp",
@@ -1433,8 +1433,8 @@
    "companyEn": "UltraDisplay Inc.",
    "phone": "03-5601553",
    "fax": "03-5601563",
-   "address": "新竹縣竹北市台元二街8號7樓之8",
-   "floor": "7樓之8",
+   "address": "新竹縣竹北市台元二街8號7樓-8",
+   "floor": "7樓-8",
    "website": "http://www.ultradisplay.com.tw",
    "intro": "AMOLED及PMOLED顯示驅動晶片之設計及行銷",
    "source": "https://www.tyht-service.com.tw/service/company/defaultU.asp",
@@ -1561,7 +1561,7 @@
   {
    "id": "T0117",
    "building": "U",
-   "company": "台灣富士金閥門(股)公司",
+   "company": "台灣富士金閥門股份有限公司",
    "companyEn": "Fujikin Taiwan Incorporated",
    "phone": "",
    "fax": "",
@@ -6631,19 +6631,6 @@
    "companyEn": "Sitronix Technology Corp.",
    "phone": "",
    "fax": "",
-   "address": "新竹縣竹北市台元一街5號11樓-1",
-   "floor": "11樓-1",
-   "website": "",
-   "intro": "",
-   "id": "T0505",
-   "source": "園區導覽機照片辨識"
-  },
-  {
-   "building": "M",
-   "company": "矽創電子股份有限公司",
-   "companyEn": "Sitronix Technology Corp.",
-   "phone": "",
-   "fax": "",
    "address": "新竹縣竹北市台元一街5號11樓-2",
    "floor": "11樓-2",
    "website": "",
@@ -7040,19 +7027,6 @@
    "website": "",
    "intro": "",
    "id": "T0536",
-   "source": "園區導覽機照片辨識"
-  },
-  {
-   "building": "P",
-   "company": "馳偉電子股份有限公司",
-   "companyEn": "A-COM International Co., Ltd.",
-   "phone": "",
-   "fax": "",
-   "address": "新竹縣竹北市台元一街8號3樓-12",
-   "floor": "3樓-12",
-   "website": "",
-   "intro": "",
-   "id": "T0537",
    "source": "園區導覽機照片辨識"
   },
   {
@@ -7541,19 +7515,6 @@
   },
   {
    "building": "P",
-   "company": "德商世創電子材料股份有限公司台灣分公司",
-   "companyEn": "Siltronic AG, Taiwan Branch",
-   "phone": "",
-   "fax": "",
-   "address": "新竹縣竹北市台元一街8號8樓-1",
-   "floor": "8樓-1",
-   "website": "",
-   "intro": "",
-   "id": "T0575",
-   "source": "園區導覽機照片辨識"
-  },
-  {
-   "building": "P",
    "company": "庫力索法股份有限公司",
    "companyEn": "Klicke&Soffa Asiapac Inc.",
    "phone": "",
@@ -7932,19 +7893,6 @@
   },
   {
    "building": "I",
-   "company": "精技電腦股份有限公司",
-   "companyEn": "Unitech electronics Co.,LTD",
-   "phone": "",
-   "fax": "",
-   "address": "新竹縣竹北市台元街32號3樓-5",
-   "floor": "3樓-5",
-   "website": "",
-   "intro": "",
-   "id": "T0605",
-   "source": "園區導覽機照片辨識"
-  },
-  {
-   "building": "I",
    "company": "新德科技股份有限公司",
    "companyEn": "Neotec Semiconductor Ltd.",
    "phone": "",
@@ -8032,19 +7980,6 @@
    "website": "",
    "intro": "",
    "id": "T0612",
-   "source": "園區導覽機照片辨識"
-  },
-  {
-   "building": "I",
-   "company": "布魯克斯自動化股份有限公司",
-   "companyEn": "Brooks Automation Co., Ltd.",
-   "phone": "",
-   "fax": "",
-   "address": "新竹縣竹北市台元街32號5樓-5",
-   "floor": "5樓-5",
-   "website": "",
-   "intro": "",
-   "id": "T0613",
    "source": "園區導覽機照片辨識"
   },
   {
@@ -8170,19 +8105,6 @@
    "companyEn": "CoreTech System Co.,Ltd",
    "phone": "",
    "fax": "",
-   "address": "新竹縣竹北市台元街32號8樓-2",
-   "floor": "8樓-2",
-   "website": "",
-   "intro": "",
-   "id": "T0623",
-   "source": "園區導覽機照片辨識"
-  },
-  {
-   "building": "I",
-   "company": "科盛科技股份有限公司",
-   "companyEn": "CoreTech System Co.,Ltd",
-   "phone": "",
-   "fax": "",
    "address": "新竹縣竹北市台元街32號8樓-3",
    "floor": "8樓-3",
    "website": "",
@@ -8205,5 +8127,6 @@
   }
  ],
  "kioskAdded": "2026-12-07",
- "updated": "2026/12/8 19:58:14（40165）"
+ "updated": "2026/12/8 20:16:49（40165）",
+ "ckIgnore": []
 }

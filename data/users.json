@@ -7,7 +7,13 @@
    "salt": "2e4187318c1d3acdf013d35eaeb4c174",
    "iter": 150000,
    "hash": "9690bc5d2e497b9aa25c40ae354a7b0d689ddf15e3d91f953bc09d8468a67c12",
-   "created": "2026-12-07"
+   "created": "2026-12-07",
+   "kw": {
+    "salt": "85157b76d5a87a94d806db42e17422c8",
+    "iter": 310000,
+    "iv": "5ecb3e6e9fd61365996921ef",
+    "ct": "4f375204af3025827f28d6fb1853812bcb0d07be03d98164504dde4c13b71fdc3062322b6f227fb7c78784eb6930fe62"
+   }
   },
   {
    "u": "49620",
@@ -19,6 +25,19 @@
    "hash": "b6f4f2f08f51d1c3eae60a1ece422ef87f4bb164c50d0ba9a132fe2622547009"
   }
  ],
- "note": "密碼以 PBKDF2-SHA256 雜湊保存，請勿放入明碼。",
- "updated": "2026/12/8 19:48:42（40165）"
+ "note": "密碼以 PBKDF2-SHA256 雜湊保存；共用權杖以 AES-GCM 加密，金鑰再以各人密碼上鎖。請勿放入明碼。",
+ "updated": "2026/12/8 19:48:47（40165）",
+ "repo": {
+  "owner": "samceramic",
+  "repo": "taiyuan-map",
+  "branch": "main"
+ },
+ "vault": {
+  "iv": "176abcb35ad9f8d65ec812d4",
+  "ct": "ce77cd55f228577a79c6b516229ce37e4d081236e81a2d8a088412810562d43e8d163dcd4cf078988ea4ecf9624e73e6fec60028db95869072e27a89c1543fc386d01336eb1e5835f9f570ab436b527046546b65d66af3460eb67242fdc4ce2fd1ad7d76747799663282ddfd81"
+ },
+ "vaultInfo": {
+  "by": "40165",
+  "at": "2026/12/8 19:48:47"
+ }
 }

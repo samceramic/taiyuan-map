@@ -619,7 +619,8 @@
    "floor": "3樓-2",
    "website": "http://globaljet.jp/",
    "intro": "半導體晶圓洗淨機台(Wet Station)之維修服務及相關零件銷售",
-   "source": "https://www.tyht-service.com.tw/service/company/defaultF.asp"
+   "source": "https://www.tyht-service.com.tw/service/company/defaultF.asp",
+   "benpai": true
   },
   {
    "id": "T0040",
@@ -684,7 +685,8 @@
    "floor": "6樓-3",
    "website": "http://www.itctw.com.tw",
    "intro": "半導體、液晶、太陽能等製造用設備機器、零件、材料及電腦軟體之進出口貿易及銷售業務、維修及售後服務",
-   "source": "https://www.tyht-service.com.tw/service/company/defaultF.asp"
+   "source": "https://www.tyht-service.com.tw/service/company/defaultF.asp",
+   "benpai": true
   },
   {
    "id": "T0045",
@@ -2329,5 +2331,5 @@
   }
  ],
  "kioskAdded": "2026-12-07",
- "updated": "2026/12/8 08:17:30（40165）"
+ "updated": "2026/12/8 08:18:08（40165）"
 }

@@ -136,7 +136,8 @@
    "floor": "5樓-7",
    "website": "http://www.sysnix.com.tw",
    "intro": "光學系統分析、光學設計、光學檢測技術及設備開發",
-   "source": "https://www.tyht-service.com.tw/service/company/default.asp"
+   "source": "https://www.tyht-service.com.tw/service/company/default.asp",
+   "benpai": true
   },
   {
    "id": "T0003",
@@ -3933,7 +3934,8 @@
    "website": "",
    "intro": "",
    "id": "T0298",
-   "source": "園區導覽機照片辨識"
+   "source": "園區導覽機照片辨識",
+   "benpai": true
   },
   {
    "building": "A",
@@ -4731,5 +4733,5 @@
   }
  ],
  "kioskAdded": "2026-12-07",
- "updated": "2026/12/8 12:07:50（40165）"
+ "updated": "2026/12/8 12:08:56（40165）"
 }

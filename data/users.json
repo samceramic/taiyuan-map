@@ -8,7 +8,17 @@
    "iter": 150000,
    "hash": "1451fe2c10f4965e87be131b397377bbbc938fba30a16fab54c7570060a2b957",
    "created": "2026-12-07"
+  },
+  {
+   "u": "49620",
+   "created": "2026-12-08",
+   "name": "李香臻",
+   "role": "editor",
+   "salt": "e487a8fb054232e3e01bb4c1eb14cebd",
+   "iter": 150000,
+   "hash": "b6f4f2f08f51d1c3eae60a1ece422ef87f4bb164c50d0ba9a132fe2622547009"
   }
  ],
- "note": "密碼以 PBKDF2-SHA256 雜湊保存，請勿放入明碼。"
+ "note": "密碼以 PBKDF2-SHA256 雜湊保存，請勿放入明碼。",
+ "updated": "2026/12/8 09:14:07（40165）"
 }

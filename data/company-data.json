@@ -960,7 +960,8 @@
    "floor": "4樓-8",
    "website": "http://www.auth.com.tw",
    "intro": "1. 半導體二手相關設備機台買賣 2. 提供零組件維修及測試服務 3. 整機半導體機台維修及完修測試服務 4. 負責提供半導體設備、製程技術與諮詢服務",
-   "source": "https://www.tyht-service.com.tw/service/company/defaultK.asp"
+   "source": "https://www.tyht-service.com.tw/service/company/defaultK.asp",
+   "benpai": true
   },
   {
    "id": "T0066",
@@ -2332,5 +2333,5 @@
   }
  ],
  "kioskAdded": "2026-12-07",
- "updated": "2026/12/8 08:18:31（40165）"
+ "updated": "2026/12/8 08:19:12（40165）"
 }

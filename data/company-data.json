@@ -4757,7 +4757,8 @@
    "website": "",
    "intro": "",
    "id": "T0361",
-   "source": "園區導覽機照片辨識"
+   "source": "園區導覽機照片辨識",
+   "benpai": true
   },
   {
    "building": "Q",
@@ -4848,7 +4849,8 @@
    "website": "",
    "intro": "",
    "id": "T0368",
-   "source": "園區導覽機照片辨識"
+   "source": "園區導覽機照片辨識",
+   "benpai": true
   },
   {
    "building": "Q",
@@ -5134,7 +5136,8 @@
    "website": "",
    "intro": "",
    "id": "T0390",
-   "source": "園區導覽機照片辨識"
+   "source": "園區導覽機照片辨識",
+   "benpai": true
   },
   {
    "building": "Q",
@@ -8202,5 +8205,5 @@
   }
  ],
  "kioskAdded": "2026-12-07",
- "updated": "2026/12/8 12:22:27（40165）"
+ "updated": "2026/12/8 12:22:59（40165）"
 }

@@ -1134,7 +1134,8 @@
    "floor": "12樓-1",
    "website": "",
    "intro": "",
-   "source": "園區導覽機照片辨識"
+   "source": "園區導覽機照片辨識",
+   "benpai": true
   },
   {
    "id": "T0085",
@@ -5431,7 +5432,8 @@
    "website": "",
    "intro": "",
    "id": "T0413",
-   "source": "園區導覽機照片辨識"
+   "source": "園區導覽機照片辨識",
+   "benpai": true
   },
   {
    "building": "M",
@@ -5444,7 +5446,8 @@
    "website": "",
    "intro": "",
    "id": "T0414",
-   "source": "園區導覽機照片辨識"
+   "source": "園區導覽機照片辨識",
+   "benpai": true
   },
   {
    "building": "M",
@@ -5457,7 +5460,8 @@
    "website": "",
    "intro": "",
    "id": "T0415",
-   "source": "園區導覽機照片辨識"
+   "source": "園區導覽機照片辨識",
+   "benpai": true
   },
   {
    "building": "M",
@@ -6679,7 +6683,8 @@
    "website": "",
    "intro": "",
    "id": "T0509",
-   "source": "園區導覽機照片辨識"
+   "source": "園區導覽機照片辨識",
+   "benpai": true
   },
   {
    "building": "M",
@@ -8192,5 +8197,5 @@
   }
  ],
  "kioskAdded": "2026-12-07",
- "updated": "2026/12/8 12:19:45（40165）"
+ "updated": "2026/12/8 12:21:06（40165）"
 }

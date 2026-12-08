@@ -1,6 +1,32 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T00:17:08.977Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 0,
+   "m": 1,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0017",
+     "building": "D",
+     "company": "九驊科技(股)公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/b7e1a6f179dbf935dc81c86ef20d9f2de3e584c7"
+  },
+  {
    "t": "2026-12-07T15:29:03.892Z",
    "u": "40165",
    "name": "管理員",

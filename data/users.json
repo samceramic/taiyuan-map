@@ -26,18 +26,18 @@
   }
  ],
  "note": "密碼以 PBKDF2-SHA256 雜湊保存；共用權杖以 AES-GCM 加密，金鑰再以各人密碼上鎖。請勿放入明碼。",
- "updated": "2026/12/8 19:49:06（40165）",
+ "updated": "2026/12/8 19:56:39（40165）",
  "repo": {
   "owner": "samceramic",
   "repo": "taiyuan-map",
   "branch": "main"
  },
  "vault": {
-  "iv": "43af47bd9d4069b0893877b3",
-  "ct": "479d0054e8a5038c81e641c8732e69e499f4993541e24f731aea0dd903d09d9b7e4bba03bc0fc7e2db27b4741aaddb9e5afef282cac90ddd43b41206c31a001957d218b530438db435bdb49c98fd20014016d4bea586b7549743025810d28529a70bb94b48fc8884719adb8d1a"
+  "iv": "37e3492569ab08d1f0ab70a4",
+  "ct": "32cf160545f4e56ec01c3cf9d88c967649cf5af02ef5c412a7d49fd959c454f731eb26d1bfc565f4c0e3a9b28e6b0bd73a2afc418a1686b8e2060188c40447aa7d7ff2c42fc50be4899db42b1f11589e5e8596983c3c6e5d23b1cd96a83c7dbb89d575ffe235d3d347eb2ff3a5"
  },
  "vaultInfo": {
   "by": "40165",
-  "at": "2026/12/8 19:49:06"
+  "at": "2026/12/8 19:56:39"
  }
 }

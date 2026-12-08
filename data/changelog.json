@@ -1,6 +1,32 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T00:19:14.806Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 0,
+   "m": 3,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0065",
+     "building": "K",
+     "company": "旭宇騰精密科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/8ad0ae9f76553aecd9eb08d56a6065de0b6fe4bd"
+  },
+  {
    "t": "2026-12-08T00:18:32.788Z",
    "u": "40165",
    "name": "管理員",

@@ -1,6 +1,45 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T04:19:21.875Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 0,
+   "m": 2,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0046",
+     "building": "I",
+     "company": "竹懋科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0602",
+     "building": "I",
+     "company": "竹懋科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/cac09bcdf3a46a9e2ddff98ce1d8d970cd82d578"
+  },
+  {
    "t": "2026-12-08T04:18:23.159Z",
    "u": "40165",
    "name": "管理員",

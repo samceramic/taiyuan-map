@@ -1,6 +1,32 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T04:19:47.695Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 0,
+   "m": 1,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0208",
+     "building": "J",
+     "company": "創圖科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "是",
+       "否"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/12fe489a479187e3fcd70f1b28542aefaaddeae1"
+  },
+  {
    "t": "2026-12-08T04:19:21.875Z",
    "u": "40165",
    "name": "管理員",

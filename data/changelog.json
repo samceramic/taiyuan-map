@@ -1,6 +1,45 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T00:20:01.331Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 0,
+   "m": 2,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0098",
+     "building": "P",
+     "company": "南宜國際材料有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0100",
+     "building": "P",
+     "company": "笙泉科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/cb3050d3144b574695fab65a685df81009a57fea"
+  },
+  {
    "t": "2026-12-08T00:19:42.273Z",
    "u": "40165",
    "name": "管理員",

@@ -1,6 +1,32 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T15:53:01.020Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "users",
+   "n": 0,
+   "m": 0,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "共用權杖",
+     "company": "共用存取權杖",
+     "building": "設定",
+     "ch": [
+      [
+       "vault",
+       "",
+       "已更新"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/15aaa3f46b93887257f15ac2a33321e5fad22baf"
+  },
+  {
    "t": "2026-12-08T15:51:57.058Z",
    "u": "40165",
    "name": "管理員",

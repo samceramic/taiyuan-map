@@ -1,6 +1,58 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T04:12:23.520Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 0,
+   "m": 3,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0253",
+     "building": "K",
+     "company": "台灣柏朗豪斯特股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0254",
+     "building": "K",
+     "company": "台灣柏朗豪斯特股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0255",
+     "building": "K",
+     "company": "台灣柏朗豪斯特股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/d03ec8095b7da1da2f47e7f1902c208e4f888ff3"
+  },
+  {
    "t": "2026-12-08T04:08:58.066Z",
    "u": "40165",
    "name": "管理員",

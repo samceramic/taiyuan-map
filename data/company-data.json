@@ -1500,7 +1500,8 @@
    "floor": "7樓之1",
    "website": "http://www.ultrachip.com",
    "intro": "LCD Driver IC,Power Management IC及其他Mixed Signal IC及相關半導體產品之設計行銷",
-   "source": "https://www.tyht-service.com.tw/service/company/defaultU.asp"
+   "source": "https://www.tyht-service.com.tw/service/company/defaultU.asp",
+   "benpai": true
   },
   {
    "id": "T0107",
@@ -1513,7 +1514,8 @@
    "floor": "7樓之8",
    "website": "http://www.ultradisplay.com.tw",
    "intro": "AMOLED及PMOLED顯示驅動晶片之設計及行銷",
-   "source": "https://www.tyht-service.com.tw/service/company/defaultU.asp"
+   "source": "https://www.tyht-service.com.tw/service/company/defaultU.asp",
+   "benpai": true
   },
   {
    "id": "T0108",
@@ -1657,7 +1659,8 @@
    "floor": "4樓-1",
    "website": "",
    "intro": "",
-   "source": "園區廠戶查詢看板照片（2026-12-07）"
+   "source": "園區廠戶查詢看板照片（2026-12-07）",
+   "benpai": true
   },
   {
    "id": "T0119",
@@ -1787,7 +1790,8 @@
    "floor": "4樓-1",
    "website": "",
    "intro": "",
-   "source": "園區廠戶查詢看板照片（2026-12-07）"
+   "source": "園區廠戶查詢看板照片（2026-12-07）",
+   "benpai": true
   },
   {
    "id": "T0129",
@@ -1826,7 +1830,8 @@
    "floor": "6樓-2",
    "website": "",
    "intro": "",
-   "source": "園區廠戶查詢看板照片（2026-12-07）"
+   "source": "園區廠戶查詢看板照片（2026-12-07）",
+   "benpai": true
   },
   {
    "id": "T0132",
@@ -1904,7 +1909,8 @@
    "floor": "7樓-6",
    "website": "",
    "intro": "",
-   "source": "園區廠戶查詢看板照片（2026-12-07）"
+   "source": "園區廠戶查詢看板照片（2026-12-07）",
+   "benpai": true
   },
   {
    "id": "T0138",
@@ -1917,7 +1923,8 @@
    "floor": "8樓-1",
    "website": "",
    "intro": "",
-   "source": "園區廠戶查詢看板照片（2026-12-07）"
+   "source": "園區廠戶查詢看板照片（2026-12-07）",
+   "benpai": true
   },
   {
    "id": "T0139",
@@ -2338,5 +2345,5 @@
   }
  ],
  "kioskAdded": "2026-12-07",
- "updated": "2026/12/8 08:19:59（40165）"
+ "updated": "2026/12/8 08:20:51（40165）"
 }

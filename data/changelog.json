@@ -1,6 +1,2088 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T04:07:52.532Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 62,
+   "m": 1,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0003",
+     "building": "A",
+     "company": "新穎生醫股份有限公司",
+     "ch": [
+      [
+       "phone",
+       "03-5601816",
+       ""
+      ],
+      [
+       "fax",
+       "03-5601916",
+       ""
+      ],
+      [
+       "website",
+       "http://www.bpmbiotech.com",
+       ""
+      ],
+      [
+       "intro",
+       "其他未分類專業、科學及技術服務(760999) 資料處理、網站代管及相關業務(631200) 自然及工程科學研究發展服務(721000) 綜合研究發展服務(723000)",
+       ""
+      ],
+      [
+       "source",
+       "https://www.tyht-service.com.tw/service/company/default.asp",
+       "園區導覽機照片辨識"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0298",
+     "building": "A",
+     "company": "香港商安費諾(東亞)有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "香港商安費諾(東亞)有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Amphenol"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號3樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0299",
+     "building": "A",
+     "company": "衡陞科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "衡陞科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "MESOSCOPE TECHNOLOGY CO., LTD."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號3樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0300",
+     "building": "A",
+     "company": "衡陞科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "衡陞科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "MESOSCOPE TECHNOLOGY CO., LTD."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號3樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0301",
+     "building": "A",
+     "company": "衡陞科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "衡陞科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "MESOSCOPE TECHNOLOGY CO., LTD."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號3樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0302",
+     "building": "A",
+     "company": "衡陞科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "衡陞科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "MESOSCOPE TECHNOLOGY CO., LTD."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號3樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0303",
+     "building": "A",
+     "company": "衡陞科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "衡陞科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "MESOSCOPE TECHNOLOGY CO., LTD."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號3樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0304",
+     "building": "A",
+     "company": "衡陞科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "衡陞科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "MESOSCOPE TECHNOLOGY CO., LTD."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號3樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0305",
+     "building": "A",
+     "company": "晶密股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "晶密股份有限公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號3樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0306",
+     "building": "A",
+     "company": "衡陞科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "衡陞科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "MESOSCOPE TECHNOLOGY CO., LTD."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號3樓-10"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-10"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0307",
+     "building": "A",
+     "company": "衡陞科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "衡陞科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "MESOSCOPE TECHNOLOGY CO., LTD."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號3樓-11"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-11"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0308",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號4樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0309",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號4樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0310",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號4樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0311",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號4樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0312",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號4樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0313",
+     "building": "A",
+     "company": "新鑫股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "新鑫股份有限公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號4樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0314",
+     "building": "A",
+     "company": "美商迪艾司科技有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "美商迪艾司科技有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Teradyne Taiwan LLC."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號4樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0315",
+     "building": "A",
+     "company": "美商迪艾司科技有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "美商迪艾司科技有限公司台灣分公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號4樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0316",
+     "building": "A",
+     "company": "美商迪艾司科技有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "美商迪艾司科技有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Integrated Service Technology"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號4樓-10"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-10"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0317",
+     "building": "A",
+     "company": "美商迪艾司科技有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "美商迪艾司科技有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Avantor Performance Materials"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號4樓-11"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-11"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0318",
+     "building": "A",
+     "company": "台灣三菱化學股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "台灣三菱化學股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Mitsubishi Chemical Taiwan CO., Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號5樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0319",
+     "building": "A",
+     "company": "台灣三菱化學股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "台灣三菱化學股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Mitsubishi Chemical Taiwan CO., Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號5樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0320",
+     "building": "A",
+     "company": "矽美科半導體設備有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "矽美科半導體設備有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "SEMIC SEMICONDUCTOR EQUIPMENT LTD."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號5樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0321",
+     "building": "A",
+     "company": "碧中科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "碧中科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "BS-MoVA Technology Co., Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號5樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0322",
+     "building": "A",
+     "company": "碧中科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "碧中科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "BS-MoVA Technology Co., Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號5樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0323",
+     "building": "A",
+     "company": "鑫創科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "鑫創科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Solid State System Co., Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號5樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0324",
+     "building": "A",
+     "company": "睿騰能源股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "睿騰能源股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "KEELGO ENERGY CO., LTD."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號5樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0325",
+     "building": "A",
+     "company": "睿騰能源股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "睿騰能源股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "KEELGO ENERGY CO., LTD."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號5樓-10"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-10"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0326",
+     "building": "A",
+     "company": "美商英斯特科技有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "美商英斯特科技有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Instec, Inc. Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號5樓-11"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-11"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0327",
+     "building": "A",
+     "company": "新穎生醫股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "新穎生醫股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Bio Preventive Medicine Corp."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號6樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0328",
+     "building": "A",
+     "company": "新穎生醫股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "新穎生醫股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Bio Preventive Medicine Corp."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號6樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0329",
+     "building": "A",
+     "company": "新穎生醫股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "新穎生醫股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Bio Preventive Medicine Corp."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號6樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0330",
+     "building": "A",
+     "company": "新穎生醫股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "新穎生醫股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Bio Preventive Medicine Corp."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號6樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0331",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號6樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0332",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號6樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0333",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號6樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0334",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號6樓-10"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-10"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0335",
+     "building": "A",
+     "company": "宏觀微電子股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "宏觀微電子股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Macroblock Semiconductor Co., LTD."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號6樓-11"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-11"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0336",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號7樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0337",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號7樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0338",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號7樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0339",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號7樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0340",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號7樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0341",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號7樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0342",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號7樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0343",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號7樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0344",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號7樓-10"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-10"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0345",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號7樓-11"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-11"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0346",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號8樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0347",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號8樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0348",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號8樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0349",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "benpai",
+       "",
+       "是"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號8樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0350",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號8樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0351",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號8樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0352",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號8樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0353",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號8樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0354",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號8樓-10"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-10"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0355",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號8樓-11"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-11"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0356",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號9樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "9樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0357",
+     "building": "A",
+     "company": "聯發科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "聯發科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Media Tek Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號9樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "9樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0358",
+     "building": "A",
+     "company": "笙科電子股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "笙科電子股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "AMICCOM Electronics Corporation."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號10樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "10樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0359",
+     "building": "A",
+     "company": "笙科電子股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "A"
+      ],
+      [
+       "company",
+       "",
+       "笙科電子股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "AMICCOM Electronics Corporation."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街18號10樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "10樓-2"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/a8a57a6ff349c9e9d496bb210f957a29282804c0"
+  },
+  {
    "t": "2026-12-08T04:02:05.281Z",
    "u": "40165",
    "name": "管理員",

@@ -16,6 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#111417);--panel:light-dark(#fff,#1a1f24);--ink:light-dark(#1b1f24,#e8eaed);--mute:light-dark(#5d646d,#9aa3ad);--line:light-dark(#e1e3e8,#2c333a);--blue:light-dark(#1f4fa8,#5b8ff0);--red:#c62828;--green:#188038;--warn:light-dark(#fff4d6,#3a3214)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 header{padding:16px max(3vw,16px) 8px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 h1{font-size:clamp(22px,3vw,30px);margin:0;line-height:1.1}
@@ -95,17 +96,20 @@ body.locked>header,body.locked>main,body.locked>nav{visibility:hidden}
   <label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px"><input id="lR" type="checkbox" style="width:18px;min-height:0;height:18px">在這台裝置記住我</label>
   <p class="status err" id="lErr" style="margin:0;min-height:1.2em"></p>
   <button class="pri" type="submit">登入</button>
+  <button type="button" id="bBio" hidden style="min-height:48px;font-weight:700;border-color:var(--blue);color:var(--blue)">用臉部或指紋登入</button>
   <a href="./" class="hint" style="text-align:center">回到地圖</a>
 </form></div>
 
 <header>
   <h1>廠戶資料管理</h1>
-  <div class="me"><span class="av" id="meAv">管</span><span id="meName"></span><span class="role" id="meRole"></span><a href="./">回到地圖</a><button id="bOut">登出</button></div>
+  <div class="me"><span class="av" id="meAv">管</span><span id="meName"></span><span class="role" id="meRole"></span><a href="./">回到地圖</a><button id="bBioOn" hidden>啟用臉部／指紋登入</button><button id="bBioOff" hidden>停用臉部／指紋登入</button><button id="bPw">變更密碼</button><button id="bOut">登出</button></div>
 </header>
 <nav class="tabs" aria-label="管理功能">
   <button data-tab="data" class="on">廠戶資料</button><button data-tab="log" id="tabLog">異動紀錄</button><button data-tab="users" id="tabUsers">使用者管理</button><button data-tab="gh">GitHub 連線</button>
 </nav>
 <main>
+  <div class="pending" id="weak" hidden style="background:color-mix(in srgb,var(--red) 12%,var(--panel))"><span>你的密碼太簡單。請按右上角「變更密碼」改成至少 10 個字、包含英文與數字的密碼。</span></div>
+  <div class="pending" id="bioAsk" hidden><span>要在這台裝置啟用<b>臉部或指紋登入</b>嗎？之後不用輸入密碼（Face ID、Touch ID、Windows Hello、手機指紋）。</span><span class="row" style="margin-left:auto"><button id="bioNo">不用</button><button class="pri" id="bioYes">啟用</button></span></div>
   <section id="s-data">
     <div class="card">
       <h2>廠戶名單 <small id="cnt"></small></h2>
@@ -150,11 +154,24 @@ body.locked>header,body.locked>main,body.locked>nav{visibility:hidden}
   </section>
 
   <section id="s-users" hidden>
+    <div class="card" id="vaultCard">
+      <h2>共用存取權杖 <small>管理者設定一次，同事登入後自動使用，任何裝置都不用再輸入</small></h2>
+      <p class="status" id="vSt"></p>
+      <div class="bar"><label style="flex:2 1 260px">GitHub 權杖<input id="vTok" type="password" placeholder="github_pat_…" autocomplete="off"></label><button class="pri" id="vSet">加密並儲存</button><button id="vRekey">更換金鑰</button></div>
+      <details style="margin-top:6px"><summary>運作方式與注意事項</summary>
+        <ul style="margin:6px 0 0;padding-left:1.3em">
+          <li>權杖會用一把共用金鑰加密後存在 data/users.json；共用金鑰再用每個人的密碼分別上鎖。網站上沒有明碼權杖。</li>
+          <li>新增帳號或重設密碼時，系統會自動把金鑰交給那個人；名單上「自動權杖」顯示 ✓ 的人，登入後就能直接儲存。</li>
+          <li>權杖到期或要換時，在這裡貼上新權杖再按「加密並儲存」，其他人不用重設密碼。</li>
+          <li>有同事離職時：刪除他的帳號，到 GitHub 刪掉舊權杖並產生新的，貼到這裡後按「更換金鑰」；其他同事再由管理者重設密碼即可。</li>
+          <li>因為加密資料放在公開的網站上，每個人的密碼都要夠長（至少 10 字、英數混合）。</li>
+        </ul></details>
+    </div>
     <div class="card">
       <h2>使用者管理 <small>只有管理者可以新增、修改、刪除使用者</small></h2>
       <div class="row"><button class="ok" id="bUAdd">＋ 新增使用者</button><button class="pri" id="bUSave" disabled>儲存使用者到 GitHub</button></div>
       <p class="status" id="ust"></p>
-      <div class="scroll"><table><thead><tr><th>帳號</th><th>姓名</th><th>角色</th><th>建立日期</th><th></th></tr></thead><tbody id="utb"></tbody></table></div>
+      <div class="scroll"><table><thead><tr><th>帳號</th><th>姓名</th><th>角色</th><th>自動權杖</th><th>建立日期</th><th></th></tr></thead><tbody id="utb"></tbody></table></div>
       <details style="margin-top:8px"><summary>角色說明</summary>
         <ul style="margin:6px 0 0;padding-left:1.3em"><li><b>管理者</b>：新增、修改、刪除使用者；新增、修改、刪除廠戶；匯入、匯出。</li><li><b>編輯者</b>：新增、修改、刪除廠戶；匯入、匯出。所做的修改會記錄在「異動紀錄」，管理者可以查看。</li><li>查看地圖不需要帳號。</li></ul>
         <p class="hint">密碼只以 PBKDF2 雜湊保存在 data/users.json，不保存明碼。登入只在瀏覽器內核對；真正能寫入 repository 的仍只有持有 GitHub 權杖的人。</p>
@@ -169,10 +186,11 @@ body.locked>header,body.locked>main,body.locked>nav{visibility:hidden}
         <label>帳號或組織<input id="gOwner" autocomplete="off" placeholder="your-account"></label>
         <label>Repository<input id="gRepo" autocomplete="off" placeholder="taiyuan-map"></label>
         <label>分支<input id="gBranch" value="main" autocomplete="off"></label>
-        <label>存取權杖（Token）<input id="gToken" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+        <p class="status good w2" id="gShared" hidden style="margin:0">已使用管理者設定的共用權杖，不需要輸入。</p>
+        <label id="gTokL">存取權杖（Token）<input id="gToken" type="password" autocomplete="off" placeholder="github_pat_…"></label>
       </div>
       <div class="row" style="margin-top:8px">
-        <label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input id="gRemember" type="checkbox" style="width:18px;min-height:0;height:18px">在這台裝置記住權杖</label>
+        <label id="gRemL" style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input id="gRemember" type="checkbox" style="width:18px;min-height:0;height:18px">在這台裝置記住權杖</label>
       </div>
       <div class="row" style="margin-top:8px"><button class="pri" id="bLoad">從 GitHub 重新載入最新資料</button></div>
       <p class="status" id="gst"></p>
@@ -214,12 +232,22 @@ body.locked>header,body.locked>main,body.locked>nav{visibility:hidden}
     <label>帳號 *<input id="uU" maxlength="30" required autocomplete="off"><span class="hint">英數字、底線、點或連字號，3～30 字</span></label>
     <label>姓名<input id="uN" maxlength="40"></label>
     <label>角色<select id="uR"><option value="admin">管理者</option><option value="editor" selected>編輯者</option></select></label>
-    <label>密碼<input id="uP" type="password" maxlength="100" autocomplete="new-password"><span class="hint" id="uPh">至少 8 字，建議混合英數</span></label>
+    <label>初始密碼<span class="row" style="flex-wrap:nowrap;gap:6px"><input id="uP" type="text" maxlength="100" autocomplete="off" spellcheck="false" style="font-family:ui-monospace,Consolas,monospace"><button type="button" id="uGen" style="white-space:nowrap">產生密碼</button></span><span class="hint" id="uPh">至少 10 字，需包含英文與數字</span></label>
+    <p class="hint w2" style="margin:0">把初始密碼交給本人；他第一次登入後，系統會要求改成自己的密碼。</p>
   </div>
   <p class="status err" id="uErr"></p>
   <div class="row" style="justify-content:flex-end;margin-top:6px"><button type="button" id="uCancel">取消</button><button class="pri" type="submit" id="uOk">確定</button></div>
 </form></dialog>
 
+<dialog id="pdlg"><form method="dialog" id="pfrm"><h2 id="pTitle">輸入密碼</h2><p class="hint" id="pHint"></p>
+  <label>你的登入密碼<input id="pP" type="password" autocomplete="current-password" required></label>
+  <p class="status err" id="pErr"></p>
+  <div class="row" style="justify-content:flex-end;margin-top:6px"><button type="button" id="pCancel">取消</button><button class="pri" type="submit">確定</button></div></form></dialog>
+<dialog id="cdlg"><form method="dialog" id="cfrm"><h2>變更密碼</h2><p class="hint" id="cHint">新密碼至少 10 個字，需包含英文與數字。</p>
+  <div class="grid"><label class="w2">目前的密碼<input id="cOld" type="password" autocomplete="current-password" required></label>
+  <label>新密碼<input id="cNew" type="password" autocomplete="new-password" required></label><label>再輸入一次<input id="cNew2" type="password" autocomplete="new-password" required></label></div>
+  <p class="status err" id="cErr"></p>
+  <div class="row" style="justify-content:flex-end;margin-top:6px"><button type="button" id="cCancel">取消</button><button class="pri" type="submit" id="cOk">變更並儲存</button></div></form></dialog>
 <dialog id="idlg"><div class="in">
   <h2>匯入預覽</h2>
   <p class="map" id="iFile"></p>
@@ -244,9 +272,9 @@ const hexOf=buf=>[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0'))
 async function pbkdf2(pw,saltHex,iter){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
   const salt=Uint8Array.from((saltHex.match(/../g)||[]).map(h=>parseInt(h,16)));return hexOf(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:iter},key,256))}
 const sha256=async s=>hexOf(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
-let USERS=null;
+let USERS=null,UDOC=null;
 async function loadUsers(force){if(USERS&&!force)return USERS;
-  if(/^https?:$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname)){try{const r=await fetch('data/users.json',{cache:'no-cache'});if(r.ok){const j=await r.json();if(Array.isArray(j.users)&&j.users.length)return USERS=j.users}}catch(e){}}
+  if(/^https?:$/.test(location.protocol)&&!/claude|anthropic/i.test(location.hostname)){try{const r=await fetch('data/users.json',{cache:'no-cache'});if(r.ok){const j=await r.json();if(Array.isArray(j.users)&&j.users.length){UDOC=j;return USERS=j.users}}}catch(e){}}
   return USERS=[]}
 async function verifyLogin(u,p){const list=await loadUsers();
   if(list.length){const x=list.find(z=>z.u===u);if(!x||!x.hash)return null;return(await pbkdf2(p,x.salt,x.iter||150000))===x.hash?{u:x.u,name:x.name||x.u,role:x.role||'viewer'}:null}
@@ -261,8 +289,87 @@ const PATH='data/company-data.json',UPATH='data/users.json';
 const ROLE={admin:'管理者',editor:'編輯者',viewer:'檢視者'};
 let ME=null,doc=null,orig='[]',rows=[],editIdx=-1,seq=0;
 
+/* ---------- shared token vault ---------- */
+const u8hex=a=>[...a].map(b=>b.toString(16).padStart(2,'0')).join('');
+const hexu8=h=>Uint8Array.from((String(h).match(/../g)||[]).map(x=>parseInt(x,16)));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+const strongPw=p=>p.length>=10&&/[A-Za-z]/.test(p)&&/\d/.test(p);
+async function kek(pw,salt,iter){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:hexu8(salt),iterations:iter},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function aesEnc(key,bytes){const iv=rnd(12);return{iv:u8hex(iv),ct:u8hex(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes)))}}
+async function aesDec(key,o){return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:hexu8(o.iv)},key,hexu8(o.ct)))}
+const vkKey=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+async function wrapVK(pw,vk){const salt=u8hex(rnd(16)),iter=310000;return{salt,iter,...await aesEnc(await kek(pw,salt,iter),vk)}}
+const unwrapVK=async(pw,kw)=>aesDec(await kek(pw,kw.salt,kw.iter),kw);
+let VK=null,SHARED=false,LASTPW=null;
+const myRec=()=>((UDOC&&UDOC.users)||[]).find(x=>ME&&x.u===ME.u);
+async function openVault(vk){return new TextDecoder().decode(await aesDec(await vkKey(vk),UDOC.vault))}
+function ghMode(){$('gShared').hidden=!SHARED;$('gTokL').hidden=SHARED;$('gRemL').hidden=SHARED}
+function useToken(t,shared,remember){$('gToken').value=t;SHARED=!!shared;$('gRemember').checked=!!remember;
+  if(UDOC&&UDOC.repo){$('gOwner').value=UDOC.repo.owner||$('gOwner').value;$('gRepo').value=UDOC.repo.repo||$('gRepo').value;$('gBranch').value=UDOC.repo.branch||$('gBranch').value||'main'}
+  saveConn();try{(remember?localStorage:sessionStorage).setItem('tyht-shared',SHARED?'1':'')}catch(e){}ghMode()}
+async function unlockWith(p,remember){const x=myRec();if(!x||!x.kw||!UDOC.vault)return false;
+  try{VK=await unwrapVK(p,x.kw);useToken(await openVault(VK),true,remember);return true}catch(e){VK=null;return false}}
+function askPw(title,hint){return new Promise(res=>{$('pTitle').textContent=title;$('pHint').textContent=hint||'';$('pP').value='';$('pErr').textContent='';const d=$('pdlg');
+  const done=v=>{d.close();$('pfrm').onsubmit=null;$('pCancel').onclick=null;res(v)};
+  $('pfrm').onsubmit=e=>{e.preventDefault();done($('pP').value)};$('pCancel').onclick=()=>done(null);d.showModal();$('pP').focus()})}
+async function needVK(){if(VK)return VK;const x=myRec();if(!x||!x.kw)return null;
+  for(let k=0;k<3;k++){const p=await askPw('確認你的密碼','需要你的登入密碼來解開共用金鑰。');if(p==null)return null;
+    try{VK=await unwrapVK(p,x.kw);return VK}catch(e){}}
+  return null}
+
+/* ---------- biometric login (WebAuthn passkey) ---------- */
+const BIO='tyht-bio';
+const bioOK=()=>!!(window.PublicKeyCredential&&navigator.credentials&&window.isSecureContext&&crypto.subtle);
+const bioGet=()=>{try{return JSON.parse(localStorage.getItem(BIO)||'null')}catch(e){return null}};
+const b64u=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const ub64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
+let PRFSALT=null;const prfSalt=async()=>PRFSALT||(PRFSALT=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('tyht-bio-prf-v1'))));
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('tyht',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function devKey(create){const db=await idb();const get=()=>new Promise((res,rej)=>{const q=db.transaction('k').objectStore('k').get('bio');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});
+  let k=await get();if(!k&&create){k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);await new Promise((res,rej)=>{const t=db.transaction('k','readwrite');t.objectStore('k').put(k,'bio');t.oncomplete=res;t.onerror=()=>rej(t.error)})}return k}
+async function prfKey(bytes){const h=await crypto.subtle.digest('SHA-256',bytes);return crypto.subtle.importKey('raw',h,'AES-GCM',false,['encrypt','decrypt'])}
+async function bioAssert(id){const a=await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:ub64(id)}],userVerification:'required',timeout:60000,extensions:{prf:{eval:{first:await prfSalt()}}}}});
+  const r=a.getClientExtensionResults().prf;return r&&r.results&&r.results.first?new Uint8Array(r.results.first):null}
+function bioUi(){const rec=bioGet(),ok=bioOK();
+  $('bBio').hidden=!(ok&&rec);if(rec)$('bBio').textContent=`用臉部或指紋登入（${rec.u}）`;
+  if(!ME)return;const mine=rec&&rec.u===ME.u;$('bBioOn').hidden=!ok||!!mine;$('bBioOff').hidden=!mine;
+  let no=false;try{no=localStorage.getItem('tyht-bio-no')==='1'}catch(e){}$('bioAsk').hidden=!ok||!!mine||no}
+async function bioEnroll(){const msg=t=>st(t,'err');
+  try{if(UDOC&&UDOC.vault&&!VK){const vk=await needVK();if(!vk)return msg('需要你的密碼才能啟用。')}
+    const cred=await navigator.credentials.create({publicKey:{rp:{name:'台元園區廠戶管理'},user:{id:rnd(16),name:ME.u,displayName:ME.name||ME.u},challenge:rnd(32),
+      pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'preferred'},timeout:60000,
+      extensions:{prf:{eval:{first:await prfSalt()}}}}});
+    const id=b64u(cred.rawId);const pr=cred.getClientExtensionResults().prf;let key,mode;
+    let out=pr&&pr.results&&pr.results.first?new Uint8Array(pr.results.first):null;
+    if(!out&&pr&&pr.enabled){try{out=await bioAssert(id)}catch(e){out=null}}
+    if(out){key=await prfKey(out);mode='prf'}else{key=await devKey(true);mode='dev'}
+    const payload={u:ME.u,vk:VK?u8hex(VK):'',tok:VK?'':$('gToken').value.trim()};
+    const enc=await aesEnc(key,new TextEncoder().encode(JSON.stringify(payload)));const r=myRec();
+    localStorage.setItem(BIO,JSON.stringify({id,u:ME.u,name:ME.name,mode,h:r?r.hash:'',...enc}));localStorage.removeItem('tyht-bio-no');
+    bioUi();st('已在這台裝置啟用臉部／指紋登入。下次登入時按「用臉部或指紋登入」即可。','good')}
+  catch(e){msg(e.name==='NotAllowedError'?'已取消，或這台裝置沒有設定臉部／指紋（請先在系統設定 Face ID、Touch ID、Windows Hello 或手機指紋）。':'無法啟用：'+e.message)}}
+$('bBioOn').onclick=bioEnroll;$('bioYes').onclick=bioEnroll;
+$('bioNo').onclick=()=>{try{localStorage.setItem('tyht-bio-no','1')}catch(e){}bioUi()};
+$('bBioOff').onclick=()=>{try{localStorage.removeItem(BIO)}catch(e){}bioUi();st('已停用這台裝置的臉部／指紋登入。')};
+$('bBio').onclick=async()=>{const err=$('lErr'),rec=bioGet();if(!rec)return;err.textContent='請依裝置提示驗證臉部或指紋…';
+  try{const out=await bioAssert(rec.id);let key;if(rec.mode==='prf'){if(!out)throw new Error('這台裝置無法取得生物辨識金鑰，請改用密碼登入後重新啟用');key=await prfKey(out)}else{key=await devKey(false);if(!key)throw new Error('裝置金鑰不見了，請改用密碼登入後重新啟用')}
+    const pl=JSON.parse(new TextDecoder().decode(await aesDec(key,rec)));const list=await loadUsers(true);
+    let s=null;if(list.length){const x=list.find(z=>z.u===pl.u);if(!x)throw new Error('這個帳號已被刪除');if(rec.h&&x.hash!==rec.h){localStorage.removeItem(BIO);bioUi();throw new Error('密碼已被重設或變更，請用密碼登入後重新啟用')}s={u:x.u,name:x.name||x.u,role:x.role}}
+    else s={u:pl.u,name:rec.name||pl.u,role:'admin'};
+    if(s.role!=='admin'&&s.role!=='editor')throw new Error('這個帳號沒有編輯權限');
+    ME=s;setSession(s,false);try{sessionStorage.setItem('tyht-weak','')}catch(e){}
+    if(pl.vk&&UDOC&&UDOC.vault){try{VK=hexu8(pl.vk);useToken(await openVault(VK),true,false)}catch(e){VK=null}}else if(pl.tok)useToken(pl.tok,false,false);
+    err.textContent='';enter(s)}
+  catch(e){err.textContent=e.name==='NotAllowedError'?'驗證已取消或逾時，可以再試一次或改用密碼。':e.message}};
+bioUi();
+
 /* ---------- login ---------- */
 async function enter(s){ME=s;$('gate').hidden=true;document.body.classList.remove('locked');
+  try{$('weak').hidden=sessionStorage.getItem('tyht-weak')!=='1';SHARED=(sessionStorage.getItem('tyht-shared')||localStorage.getItem('tyht-shared'))==='1'&&!!$('gToken').value}catch(e){}
+  if(UDOC&&UDOC.repo){if(!$('gOwner').value)$('gOwner').value=UDOC.repo.owner||'';if(!$('gRepo').value)$('gRepo').value=UDOC.repo.repo||'';if(UDOC.repo.branch)$('gBranch').value=UDOC.repo.branch}
+  ghMode();bioUi();
+  {const r=myRec(),lp=LASTPW||'';LASTPW=null;if(r&&r.mustChange)setTimeout(()=>openChange(lp,true),300)}
   $('meName').textContent=s.name||s.u;$('meRole').textContent=ROLE[s.role]||s.role;$('meAv').textContent=(s.name||s.u).slice(0,1);
   $('tabUsers').hidden=$('tabLog').hidden=s.role!=='admin';loadData();renderUsers();if(s.role==='admin')loadLog()}
 {const s=getSession();if(s&&(s.role==='admin'||s.role==='editor'))loadUsers().then(list=>{if(list.length&&!list.some(x=>x.u===s.u&&x.role===s.role)){clearSession();return}enter(s)});
@@ -272,8 +379,10 @@ async function enter(s){ME=s;$('gate').hidden=true;document.body.classList.remov
   err.textContent='驗證中…';let s=null;try{s=await verifyLogin($('lU').value.trim(),$('lP').value)}catch(x){err.textContent='此瀏覽器無法驗證，請改用 https 網址開啟。';return}
   if(!s){fails++;if(fails>=3)wait=Date.now()+Math.min(30000,2000*2**(fails-3));err.textContent='帳號或密碼不正確。'+(fails>=3?'請稍候再試。':'');$('lP').value='';return}
   if(s.role!=='admin'&&s.role!=='editor'){err.textContent='這個帳號沒有編輯權限。';return}
-  setSession(s,$('lR').checked);$('lP').value='';err.textContent='';enter(s)});}
-$('bOut').onclick=()=>{clearSession();location.reload()};
+  const pw=$('lP').value;setSession(s,$('lR').checked);$('lP').value='';err.textContent='';ME=s;
+  try{sessionStorage.setItem('tyht-weak',strongPw(pw)?'':'1')}catch(x){}
+  await unlockWith(pw,$('lR').checked);LASTPW=pw;enter(s)});}
+$('bOut').onclick=()=>{clearSession();try{['tyht-shared','tyht-weak'].forEach(k=>{localStorage.removeItem(k);sessionStorage.removeItem(k)})}catch(e){}location.reload()};
 document.querySelectorAll('nav.tabs [data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav.tabs [data-tab]').forEach(x=>x.classList.toggle('on',x===b));
   ['data','log','users','gh'].forEach(k=>$('s-'+k).hidden=k!==b.dataset.tab)});
 
@@ -289,7 +398,9 @@ const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,''))
 const api=p=>`https://api.github.com/repos/${encodeURIComponent($('gOwner').value.trim())}/${encodeURIComponent($('gRepo').value.trim())}/contents/${p}`;
 const hdr=()=>{const h={'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};const t=$('gToken').value.trim();if(t)h.Authorization='Bearer '+t;return h};
 const br=()=>$('gBranch').value.trim()||'main';
-function needGh(){if(!$('gOwner').value.trim()||!$('gRepo').value.trim()||!$('gToken').value.trim()){document.querySelector('[data-tab=gh]').click();$('gst').textContent='請先填寫 GitHub 帳號、Repository 與權杖。';$('gst').className='status err';return false}return true}
+async function needGh(){
+  if(!$('gToken').value.trim()&&UDOC&&UDOC.vault&&myRec()&&myRec().kw){for(let k=0;k<3;k++){const p=await askPw('啟用儲存功能','輸入你的登入密碼，系統會自動取得共用權杖。');if(p==null)break;if(await unlockWith(p,!!localStorage.getItem('tyht-session')))break;$('pErr').textContent='密碼不正確。'}}
+  if(!$('gOwner').value.trim()||!$('gRepo').value.trim()||!$('gToken').value.trim()){document.querySelector('[data-tab=gh]').click();$('gst').textContent='請先填寫 GitHub 帳號、Repository 與權杖。';$('gst').className='status err';return false}return true}
 async function ghGet(p){const r=await fetch(api(p)+'?ref='+encodeURIComponent(br()),{headers:hdr(),cache:'no-store'});
   if(r.status===404)return null;if(r.status===401)throw new Error('權杖無效或已過期');if(!r.ok)throw new Error('GitHub 回應 '+r.status);const j=await r.json();return{sha:j.sha,text:b64d(j.content)}}
 async function ghPut(p,text,sha,msg){const body={message:msg,content:b64e(text),branch:br()};if(sha)body.sha=sha;
@@ -310,7 +421,7 @@ function take(d,from){if(!d||!Array.isArray(d.companies))throw new Error('資料
   rows=d.companies.map(c=>({...c,_st:''}));orig=JSON.stringify(d.companies);render();pending();st(`已載入 ${rows.length} 筆（${from}）。`,'good')}
 async function loadData(){try{const r=await fetch(PATH,{cache:'no-store'});if(!r.ok)throw new Error('找不到 '+PATH);take(await r.json(),'網站資料')}
   catch(e){take(JSON.parse(JSON.stringify(SEED)),'管理頁內建資料');st(`網站上找不到 ${PATH}，先顯示管理頁內建的 ${rows.length} 筆資料。請到「GitHub 連線」按「從 GitHub 重新載入」，若 repository 缺少資料檔，可在那裡一鍵建立。`,'err')}}
-$('bLoad').onclick=async()=>{saveConn();if(!needGh())return;if(dirty()&&!confirm2('bLoad'))return;$('gst').textContent='載入中…';
+$('bLoad').onclick=async()=>{saveConn();if(!(await needGh()))return;if(dirty()&&!confirm2('bLoad'))return;$('gst').textContent='載入中…';
   try{const f=await ghGet(PATH);if(!f){await diagnose();return}take(JSON.parse(f.text),'GitHub '+br());await loadUsers(true);renderUsers();$('gdiag').hidden=true;$('gst').textContent='已從 GitHub 載入最新的廠戶與使用者資料。';$('gst').className='status good';document.querySelector('[data-tab=data]').click()}
   catch(e){$('gst').textContent='載入失敗：'+e.message;$('gst').className='status err'}};
 const repoApi=p=>`https://api.github.com/repos/${encodeURIComponent($('gOwner').value.trim())}/${encodeURIComponent($('gRepo').value.trim())}${p}`;
@@ -397,7 +508,7 @@ const outDoc=()=>({...doc,companies:clean(),updated:new Date().toLocaleString('z
 $('bDiscard').onclick=()=>{rows=JSON.parse(orig).map(c=>({...c,_st:''}));render();pending();st('已放棄變更。')};
 function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 $('bDownload').onclick=()=>{download('company-data.json',new Blob([JSON.stringify(outDoc(),null,1)],{type:'application/json'}));st('已下載 company-data.json，可手動上傳到 repository 的 data 資料夾覆蓋。')};
-$('bSave').onclick=async()=>{saveConn();if(!needGh())return;const n=rows.filter(r=>r._st==='new').length,m=rows.filter(r=>r._st==='mod').length,d=rows.filter(r=>r._st==='del').length;
+$('bSave').onclick=async()=>{saveConn();if(!(await needGh()))return;const n=rows.filter(r=>r._st==='new').length,m=rows.filter(r=>r._st==='mod').length,d=rows.filter(r=>r._st==='del').length;
   $('bSave').disabled=true;st('儲存中…');
   try{const cur=await ghGet(PATH);if(cur){const remote=JSON.parse(cur.text).companies||[];const strip=a=>JSON.stringify(a.map(({id,...c})=>c));
       if(strip(remote)!==strip(JSON.parse(orig)))throw new Error('GitHub 上的資料比你載入的版本新（可能有人剛更新）。請先「下載 JSON」備份，再到「GitHub 連線」重新載入');}
@@ -533,31 +644,94 @@ $('lgExport').onclick=async()=>{try{await loadXL();const wb=new ExcelJS.Workbook
   const buf=await wb.xlsx.writeBuffer();download(`台元園區異動紀錄_${ymdTW(Date.now()).replace(/-/g,'')}.xlsx`,new Blob([buf]));$('lgSt').textContent='已匯出異動紀錄。'}catch(e){$('lgSt').textContent='匯出失敗：'+e.message}};
 
 /* ---------- users (admin only) ---------- */
+const usersDoc=()=>{const m=UDOC||{};const o={users:UL.map(({builtin,...x})=>x),note:'密碼以 PBKDF2-SHA256 雜湊保存；共用權杖以 AES-GCM 加密，金鑰再以各人密碼上鎖。請勿放入明碼。',updated:new Date().toLocaleString('zh-TW',{hour12:false})+'（'+ME.u+'）'};
+  ['repo','vault','vaultInfo'].forEach(k=>{if(m[k])o[k]=m[k]});return o};
+function vStatus(){if(!$('vSt'))return;const v=UDOC&&UDOC.vault;const ok=UL.filter(x=>x.kw).map(x=>x.u),no=UL.filter(x=>!x.kw&&!x.builtin).map(x=>x.u);
+  $('vSt').innerHTML=v?`<b style="color:var(--green)">已設定</b>（${esc(UDOC.vaultInfo&&UDOC.vaultInfo.by||'')} ${esc(UDOC.vaultInfo&&UDOC.vaultInfo.at||'')}）。可自動使用：${esc(ok.join('、')||'無')}${no.length?`；需重設密碼才能使用：${esc(no.join('、'))}`:''}`:'<b>尚未設定。</b>貼上 GitHub 權杖並按「加密並儲存」，之後同事登入就能直接儲存。';
+  $('vRekey').hidden=!v}
+async function saveUsersNow(msg){const cur=await ghGet(UPATH);const out=usersDoc();const j=await ghPut(UPATH,JSON.stringify(out,null,1),cur&&cur.sha,msg);UDOC=out;USERS=out.users;uDirty=false;renderUsers();return j}
+async function myPwForVault(){const me=UL.find(x=>x.u===ME.u);if(!me||me.builtin||!me.hash){throw new Error('請先為你的帳號設定新密碼並儲存使用者')}
+  for(let k=0;k<3;k++){const p=await askPw('確認你的密碼','用來為你的帳號上鎖共用金鑰。');if(p==null)return null;
+    if((await pbkdf2(p,me.salt,me.iter||150000))!==me.hash){continue}
+    if(!strongPw(p)){const np=await openChange(p);return np}return p}
+  throw new Error('密碼不正確')}
+$('vSet').onclick=async()=>{const t=$('vTok').value.trim();if(!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(t)){$('vSt').textContent='權杖格式不正確，應以 github_pat_ 開頭。';return}
+  if(!$('gOwner').value.trim()||!$('gRepo').value.trim()){document.querySelector('[data-tab=gh]').click();$('gst').textContent='請先填寫 GitHub 帳號與 Repository，再回到「使用者管理」設定共用權杖。';$('gst').className='status err';return}
+  $('vSet').disabled=true;const prevTok=$('gToken').value;
+  try{useToken(t,false,false);
+    if(!(UDOC&&UDOC.vault)){const p=await myPwForVault();if(!p)return;VK=rnd(32);const me=UL.find(x=>x.u===ME.u);me.kw=await wrapVK(p,VK);UL.forEach(x=>{if(x!==me)delete x.kw})}
+    else{const vk=await needVK();if(!vk)throw new Error('無法解開共用金鑰（你的帳號沒有金鑰，或密碼不正確）')}
+    UDOC=UDOC||{users:UL};UDOC.vault=await aesEnc(await vkKey(VK),new TextEncoder().encode(t));UDOC.vaultInfo={by:ME.u,at:new Date().toLocaleString('zh-TW',{hour12:false})};
+    UDOC.repo={owner:$('gOwner').value.trim(),repo:$('gRepo').value.trim(),branch:br()};
+    const j=await saveUsersNow(`設定共用存取權杖（${ME.u}）`);useToken(t,true,!!localStorage.getItem('tyht-session'));$('vTok').value='';
+    try{await addLog({kind:'users',n:0,m:0,d:0,items:[{a:'mod',id:'共用權杖',company:'共用存取權杖',building:'設定',ch:[['vault','','已更新']]}],commit:j.commit.html_url})}catch(e){}
+    $('ust').textContent='已加密並儲存共用權杖。名單上「自動權杖」為 ✓ 的人，登入後就能直接儲存。'}
+  catch(e){if(prevTok)useToken(prevTok,SHARED,false);$('vSt').textContent='設定失敗：'+e.message}finally{$('vSet').disabled=false}};
+let rekeyArm=0;
+$('vRekey').onclick=async()=>{if(Date.now()-rekeyArm>5000){rekeyArm=Date.now();$('vSt').textContent='更換金鑰後，除了你以外的人都要由管理者重設密碼才能自動取得權杖。再按一次「更換金鑰」確認。';return}
+  const t=$('vTok').value.trim()||$('gToken').value.trim();if(!t){$('vSt').textContent='請在上方貼上（新的）權杖。';return}
+  try{const p=await myPwForVault();if(!p)return;VK=rnd(32);const me=UL.find(x=>x.u===ME.u);UL.forEach(x=>delete x.kw);me.kw=await wrapVK(p,VK);
+    useToken(t,false,false);UDOC.vault=await aesEnc(await vkKey(VK),new TextEncoder().encode(t));UDOC.vaultInfo={by:ME.u,at:new Date().toLocaleString('zh-TW',{hour12:false})};
+    await saveUsersNow(`更換共用金鑰（${ME.u}）`);useToken(t,true,!!localStorage.getItem('tyht-session'));$('vTok').value='';$('ust').textContent='已更換金鑰。請為其他同事重設密碼，他們才能再自動取得權杖。'}
+  catch(e){$('vSt').textContent='更換失敗：'+e.message}};
+
+/* ---------- change my password (everyone) ---------- */
+let chResolve=null;
+let chForced=false;
+function openChange(cur,forced){chForced=!!forced;$('cCancel').textContent=forced?'登出':'取消';return new Promise(res=>{chResolve=res;$('cOld').value=cur||'';$('cNew').value='';$('cNew2').value='';$('cErr').textContent='';
+  $('cHint').textContent=forced?'這是管理者給你的初始密碼。第一次登入請先改成你自己的密碼（至少 10 個字，需包含英文與數字）。':cur?'你的密碼太簡單，請先設定新密碼（至少 10 個字，需包含英文與數字）。':'新密碼至少 10 個字，需包含英文與數字。';$('cdlg').showModal();(cur?$('cNew'):$('cOld')).focus()})}
+$('bPw').onclick=()=>openChange();$('cCancel').onclick=()=>{if(chForced){$('bOut').click();return}$('cdlg').close();if(chResolve){chResolve(null);chResolve=null}};
+$('cdlg').addEventListener('cancel',e=>{if(chForced)e.preventDefault()});
+$('cfrm').onsubmit=async e=>{e.preventDefault();const o=$('cOld').value,n=$('cNew').value;
+  if(n!==$('cNew2').value){$('cErr').textContent='兩次輸入的新密碼不一樣。';return}if(!strongPw(n)){$('cErr').textContent='新密碼至少 10 個字，需包含英文與數字。';return}if(n===o){$('cErr').textContent='新密碼不能和目前的一樣。';return}
+  $('cOk').disabled=true;$('cErr').textContent='處理中…';
+  try{const me=myRec();if(!me)throw new Error('找不到你的帳號資料（網站上還沒有 data/users.json）');
+    if((await pbkdf2(o,me.salt,me.iter||150000))!==me.hash)throw new Error('目前的密碼不正確');
+    if(!$('gToken').value.trim()&&me.kw&&UDOC.vault)await unlockWith(o,!!localStorage.getItem('tyht-session'));
+    $('cdlg').close();if(!(await needGh())){$('cdlg').showModal();throw new Error('需要 GitHub 權杖才能儲存')}$('cdlg').showModal();
+    const cur=await ghGet(UPATH);const docN=cur?JSON.parse(cur.text):usersDoc();const r=(docN.users||[]).find(x=>x.u===ME.u);if(!r)throw new Error('GitHub 上的使用者名單沒有你的帳號');
+    const salt=u8hex(rnd(16));r.salt=salt;r.iter=150000;r.hash=await pbkdf2(n,salt,150000);delete r.mustChange;
+    if(me.kw){const vk=VK||await unwrapVK(o,me.kw);VK=vk;r.kw=await wrapVK(n,vk)}else delete r.kw;
+    docN.updated=new Date().toLocaleString('zh-TW',{hour12:false})+'（'+ME.u+'）';
+    const j=await ghPut(UPATH,JSON.stringify(docN,null,1),cur&&cur.sha,`變更密碼（${ME.u}）`);UDOC=docN;USERS=docN.users;
+    const ul=UL.find(x=>x.u===ME.u);if(ul){Object.assign(ul,{salt:r.salt,iter:r.iter,hash:r.hash,kw:r.kw});delete ul.mustChange;if(!r.kw)delete ul.kw}
+    try{await addLog({kind:'users',n:0,m:0,d:0,items:[{a:'mod',id:ME.u,company:ME.name||ME.u,building:'使用者',ch:[['password','','本人變更']]}],commit:j.commit.html_url})}catch(x){}
+    try{const b=bioGet();if(b&&b.u===ME.u){b.h=r.hash;localStorage.setItem(BIO,JSON.stringify(b))}}catch(x){}
+    try{sessionStorage.setItem('tyht-weak','')}catch(x){}$('weak').hidden=true;$('cdlg').close();st('已變更密碼，下次請用新密碼登入。','good');if(ME.role==='admin')renderUsers();
+    chForced=false;$('cCancel').textContent='取消';if(chResolve){chResolve(n);chResolve=null}}
+  catch(x){$('cErr').textContent=x.message}finally{$('cOk').disabled=false}};
 let UL=[],uDirty=false,uEdit=-1,uSha=null;
 async function renderUsers(){if(!ME||ME.role!=='admin')return;if(!uDirty){const list=await loadUsers();UL=list.length?list.map(x=>({...x})):[{u:AUTH0.u,name:'管理員',role:'admin',salt:'',iter:0,hash:'',created:'',builtin:true}]}
-  $('utb').innerHTML=UL.map((x,i)=>`<tr><td><b>${esc(x.u)}</b>${x.u===ME.u?' <span class="tag n">你</span>':''}</td><td>${esc(x.name||'')}</td><td>${esc(ROLE[x.role]||x.role)}</td><td>${esc(x.created||'')}</td>
+  $('utb').innerHTML=UL.map((x,i)=>`<tr><td><b>${esc(x.u)}</b>${x.u===ME.u?' <span class="tag n">你</span>':''}</td><td>${esc(x.name||'')}</td><td>${esc(ROLE[x.role]||x.role)}${x.mustChange?'<span class="tag m">待本人改密碼</span>':''}</td><td>${x.kw?'<span style="color:var(--green);font-weight:700">✓</span>':UDOC&&UDOC.vault?'<span style="color:#b26a00">需重設密碼</span>':'—'}</td><td>${esc(x.created||'')}</td>
     <td class="act"><button data-ue="${i}">編輯</button> <button class="del" data-ud="${i}" ${x.u===ME.u?'disabled title="不能刪除自己"':''}>刪除</button></td></tr>`).join('');
-  $('bUSave').disabled=!uDirty;if(UL.some(x=>x.builtin))$('ust').textContent='目前使用內建管理員帳號。新增第一位使用者並儲存後，會建立 data/users.json，並請為內建帳號 40165 設定新密碼。'}
+  vStatus();$('bUSave').disabled=!uDirty;if(UL.some(x=>x.builtin))$('ust').textContent='目前使用內建管理員帳號。新增第一位使用者並儲存後，會建立 data/users.json，並請為內建帳號 40165 設定新密碼。'}
 function openUser(i){uEdit=i;const x=i>=0?UL[i]:{u:'',name:'',role:'editor'};$('uTitle').textContent=i>=0?'編輯使用者':'新增使用者';
-  $('uU').value=x.u;$('uU').disabled=i>=0;$('uN').value=x.name||'';$('uR').value=x.role;$('uP').value='';$('uPh').textContent=i>=0?'留空表示不變更密碼；至少 8 字':'至少 8 字，建議混合英數';$('uErr').textContent='';$('udlg').showModal();(i>=0?$('uN'):$('uU')).focus()}
-$('bUAdd').onclick=()=>openUser(-1);$('uCancel').onclick=()=>$('udlg').close();
+  $('uU').value=x.u;$('uU').disabled=i>=0;$('uN').value=x.name||'';$('uR').value=x.role;$('uP').value='';$('uPh').textContent=i>=0?'留空表示不變更密碼；新密碼至少 10 字，需包含英文與數字':'至少 10 字，需包含英文與數字';$('uErr').textContent='';$('udlg').showModal();(i>=0?$('uN'):$('uU')).focus()}
+const genPw=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz',D='23456789',all=A+D;let p;
+  do{p=[...crypto.getRandomValues(new Uint32Array(12))].map(v=>all[v%all.length]).join('')}while(!/[A-Za-z]/.test(p)||!/\d/.test(p));return p};
+$('uGen').onclick=()=>{$('uP').value=genPw();$('uP').select()};
+$('bUAdd').onclick=()=>{openUser(-1);$('uP').value=genPw()};$('uCancel').onclick=()=>$('udlg').close();
 $('utb').onclick=e=>{const ed=e.target.closest('[data-ue]'),dl=e.target.closest('[data-ud]');if(ed)openUser(+ed.dataset.ue);
   if(dl&&!dl.disabled){const i=+dl.dataset.ud,x=UL[i];if(x.role==='admin'&&UL.filter(y=>y.role==='admin').length<=1){$('ust').textContent='至少要保留一位管理者。';return}
     if(dl.dataset.c!=='1'){dl.dataset.c='1';dl.textContent='確定刪除？';setTimeout(()=>{if(dl.isConnected){dl.dataset.c='';dl.textContent='刪除'}},4000);return}
     UL.splice(i,1);uDirty=true;renderUsers();$('ust').textContent=`已刪除「${x.u}」，按「儲存使用者到 GitHub」後生效。`}};
 $('ufrm').onsubmit=async e=>{e.preventDefault();const u=$('uU').value.trim(),p=$('uP').value,role=$('uR').value;
-  if(uEdit<0){if(!/^[A-Za-z0-9_.-]{3,30}$/.test(u)){$('uErr').textContent='帳號需為 3～30 個英數字、底線、點或連字號。';return}if(UL.some(x=>x.u===u)){$('uErr').textContent='帳號已存在。';return}if(p.length<8){$('uErr').textContent='密碼至少 8 字。';return}}
-  else if(p&&p.length<8){$('uErr').textContent='密碼至少 8 字。';return}
+  if(uEdit<0){if(!/^[A-Za-z0-9_.-]{3,30}$/.test(u)){$('uErr').textContent='帳號需為 3～30 個英數字、底線、點或連字號。';return}if(UL.some(x=>x.u===u)){$('uErr').textContent='帳號已存在。';return}if(!strongPw(p)){$('uErr').textContent='密碼至少 10 字，需包含英文與數字。';return}}
+  else if(p&&!strongPw(p)){$('uErr').textContent='密碼至少 10 字，需包含英文與數字。';return}
   const x=uEdit>=0?UL[uEdit]:{u,created:new Date().toISOString().slice(0,10)};
   if(uEdit>=0&&x.role==='admin'&&role!=='admin'&&UL.filter(y=>y.role==='admin').length<=1){$('uErr').textContent='至少要保留一位管理者。';return}
   if(x.builtin&&!p){$('uErr').textContent='請為內建管理員帳號設定新密碼（至少 8 字）。';return}
   x.name=$('uN').value.trim();x.role=role;
-  if(p){$('uOk').disabled=true;const salt=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');x.salt=salt;x.iter=150000;x.hash=await pbkdf2(p,salt,150000);delete x.builtin;$('uOk').disabled=false}
-  if(uEdit<0)UL.push(x);uDirty=true;$('udlg').close();renderUsers();$('ust').textContent=`已${uEdit>=0?'修改':'新增'}「${x.u}」，按「儲存使用者到 GitHub」後生效。`};
-$('bUSave').onclick=async()=>{saveConn();if(!needGh())return;if(UL.some(x=>x.builtin)){$('ust').textContent='請先編輯內建管理員帳號並設定新密碼。';return}
+  if(p){$('uOk').disabled=true;const salt=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');x.salt=salt;x.iter=150000;x.hash=await pbkdf2(p,salt,150000);delete x.builtin;delete x.kw;if(x.u!==ME.u)x.mustChange=true;
+    if(UDOC&&UDOC.vault){$('udlg').close();const vk=await needVK();if(vk)x.kw=await wrapVK(p,vk);else $('ust').textContent='未能解開共用金鑰，這個帳號暫時無法自動取得權杖。'}
+    $('uOk').disabled=false}
+  if(uEdit<0)UL.push(x);uDirty=true;if($('udlg').open)$('udlg').close();renderUsers();
+  $('ust').innerHTML=`已${uEdit>=0?'修改':'新增'}「${esc(x.u)}」，按「儲存使用者到 GitHub」後生效。`+(p&&x.u!==ME.u?`<br>初始密碼：<b style="font-family:ui-monospace,Consolas,monospace;font-size:16px;color:var(--ink)">${esc(p)}</b> <button type="button" id="uCopy" style="min-height:32px">複製</button>　請轉交本人，第一次登入後須變更。`:'');
+  if($('uCopy'))$('uCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(p).then(()=>{$('uCopy').textContent='已複製'})}};
+$('bUSave').onclick=async()=>{saveConn();if(!(await needGh()))return;if(UL.some(x=>x.builtin)){$('ust').textContent='請先編輯內建管理員帳號並設定新密碼。';return}
   $('bUSave').disabled=true;$('ust').textContent='儲存中…';
-  try{const cur=await ghGet(UPATH);const out={users:UL.map(({builtin,...x})=>x),note:'密碼以 PBKDF2-SHA256 雜湊保存，請勿放入明碼。',updated:new Date().toLocaleString('zh-TW',{hour12:false})+'（'+ME.u+'）'};
-    const j=await ghPut(UPATH,JSON.stringify(out,null,1),cur&&cur.sha,`更新使用者（${ME.u}）`);uDirty=false;const before=new Map((USERS||[]).map(x=>[x.u,x]));USERS=out.users;
+  try{const cur=await ghGet(UPATH);const out=usersDoc();
+    const j=await ghPut(UPATH,JSON.stringify(out,null,1),cur&&cur.sha,`更新使用者（${ME.u}）`);uDirty=false;UDOC=out;const before=new Map((USERS||[]).map(x=>[x.u,x]));USERS=out.users;
     const uitems=[];out.users.forEach(x=>{const o=before.get(x.u);if(!o)uitems.push({a:'add',id:x.u,company:x.name||x.u,building:'使用者',ch:[['role','',ROLE[x.role]]]});else{const ch=[];if(o.role!==x.role)ch.push(['role',ROLE[o.role]||o.role,ROLE[x.role]]);if((o.name||'')!==(x.name||''))ch.push(['name',o.name||'',x.name||'']);if(o.hash!==x.hash)ch.push(['password','','已重設']);if(ch.length)uitems.push({a:'mod',id:x.u,company:x.name||x.u,building:'使用者',ch})}});
     before.forEach((o,u)=>{if(!out.users.some(x=>x.u===u))uitems.push({a:'del',id:u,company:o.name||u,building:'使用者',ch:[]})});
     try{await addLog({kind:'users',n:0,m:0,d:0,items:uitems,commit:j.commit.html_url})}catch(e){}renderUsers();

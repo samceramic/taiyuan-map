@@ -1,6 +1,110 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T00:20:53.549Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 0,
+   "m": 7,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0106",
+     "building": "U",
+     "company": "晶宏半導體股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0107",
+     "building": "U",
+     "company": "超炫科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0118",
+     "building": "U",
+     "company": "美商昂圖科技股份有限公司台灣分公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0128",
+     "building": "U",
+     "company": "台灣賀利氏材料科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0131",
+     "building": "U",
+     "company": "鴻程亞太科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0137",
+     "building": "U",
+     "company": "超炫科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0138",
+     "building": "U",
+     "company": "廣閎科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/243d97a77dc0af7c77970cff578e7aa0f7369236"
+  },
+  {
    "t": "2026-12-08T00:20:01.331Z",
    "u": "40165",
    "name": "管理員",

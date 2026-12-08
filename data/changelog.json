@@ -1,6 +1,32 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T11:48:43.961Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "users",
+   "n": 0,
+   "m": 0,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "40165",
+     "company": "管理員",
+     "building": "使用者",
+     "ch": [
+      [
+       "password",
+       "",
+       "本人變更"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/9be8dbd757736a6e1a52f6d517440d08f9c9c858"
+  },
+  {
    "t": "2026-12-08T04:23:01.960Z",
    "u": "40165",
    "name": "管理員",

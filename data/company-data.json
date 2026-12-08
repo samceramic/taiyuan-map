@@ -1065,7 +1065,8 @@
    "floor": "11樓-1",
    "website": "http://www.alchip.com",
    "intro": "ASIC晶片設計服務",
-   "source": "https://www.tyht-service.com.tw/service/company/defaultO.asp"
+   "source": "https://www.tyht-service.com.tw/service/company/defaultO.asp",
+   "benpai": true
   },
   {
    "id": "T0074",
@@ -1078,7 +1079,8 @@
    "floor": "11樓-2",
    "website": "http://www.semi.org",
    "intro": "SEMI是全球化的產業協會，致力於促進微電子、平面顯示器及太陽能光電等產業供應鏈的整體發展。會員涵括上述產業供應鏈中的製造、設備、材料與服務公司，是改善人類生活品質的核心驅動力。",
-   "source": "https://www.tyht-service.com.tw/service/company/defaultO.asp"
+   "source": "https://www.tyht-service.com.tw/service/company/defaultO.asp",
+   "benpai": true
   },
   {
    "id": "T0075",
@@ -1104,7 +1106,8 @@
    "floor": "13樓之1",
    "website": "http://www.icbn.com.tw",
    "intro": "Networking、Home Entertainment、Home security、Wireless Accessories",
-   "source": "https://www.tyht-service.com.tw/service/company/defaultO.asp"
+   "source": "https://www.tyht-service.com.tw/service/company/defaultO.asp",
+   "benpai": true
   },
   {
    "id": "T0077",
@@ -2333,5 +2336,5 @@
   }
  ],
  "kioskAdded": "2026-12-07",
- "updated": "2026/12/8 08:19:12（40165）"
+ "updated": "2026/12/8 08:19:40（40165）"
 }

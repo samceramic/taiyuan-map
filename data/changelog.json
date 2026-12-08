@@ -1,6 +1,84 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T04:21:08.593Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 0,
+   "m": 5,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0084",
+     "building": "M",
+     "company": "富鼎先進電子股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0413",
+     "building": "M",
+     "company": "安沛科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0414",
+     "building": "M",
+     "company": "安沛科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0415",
+     "building": "M",
+     "company": "安沛科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0509",
+     "building": "M",
+     "company": "富鼎先進電子股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/3bc4e5a547fc8f3eaeeca66768a015ff90bdd499"
+  },
+  {
    "t": "2026-12-08T04:19:47.695Z",
    "u": "40165",
    "name": "管理員",

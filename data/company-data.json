@@ -331,7 +331,8 @@
    "floor": "5樓-10",
    "website": "http://www.uma-tech.com.tw",
    "intro": "數位相機鏡頭檢測儀",
-   "source": "https://www.tyht-service.com.tw/service/company/defaultD.asp"
+   "source": "https://www.tyht-service.com.tw/service/company/defaultD.asp",
+   "benpai": true
   },
   {
    "id": "T0018",
@@ -2327,5 +2328,5 @@
   }
  ],
  "kioskAdded": "2026-12-07",
- "updated": "2026/12/7 23:29:02（40165）"
+ "updated": "2026/12/8 08:17:07（40165）"
 }

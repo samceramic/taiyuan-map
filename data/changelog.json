@@ -1,6 +1,58 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T04:23:01.960Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 0,
+   "m": 3,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0361",
+     "building": "Q",
+     "company": "美商昂圖科技股份有限公司台灣分公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0368",
+     "building": "Q",
+     "company": "美商晶典有限公司台灣分公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0390",
+     "building": "Q",
+     "company": "芯測科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/4386accb10897469dd606df4416b2ca5a50c86da"
+  },
+  {
    "t": "2026-12-08T04:22:29.340Z",
    "u": "40165",
    "name": "管理員",

@@ -1,6 +1,58 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T03:51:19.830Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 0,
+   "m": 3,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0189",
+     "building": "J",
+     "company": "馬來西亞商陛特半導體股份有限公司台灣分公司",
+     "ch": [
+      [
+       "benpai",
+       "是",
+       "否"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0193",
+     "building": "J",
+     "company": "畫思科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "是",
+       "否"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0195",
+     "building": "J",
+     "company": "韓商東部電子股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/0fa8b80a7b025dfa89d91525149e972483be2a7a"
+  },
+  {
    "t": "2026-12-08T03:49:53.788Z",
    "u": "40165",
    "name": "管理員",

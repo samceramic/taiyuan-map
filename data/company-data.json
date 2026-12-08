@@ -712,7 +712,8 @@
    "floor": "2樓-3",
    "website": "http://www.citcorp.com.tw",
    "intro": "蕭特基二極體",
-   "source": "https://www.tyht-service.com.tw/service/company/defaultI.asp"
+   "source": "https://www.tyht-service.com.tw/service/company/defaultI.asp",
+   "benpai": true
   },
   {
    "id": "T0047",
@@ -2331,5 +2332,5 @@
   }
  ],
  "kioskAdded": "2026-12-07",
- "updated": "2026/12/8 08:18:08（40165）"
+ "updated": "2026/12/8 08:18:31（40165）"
 }

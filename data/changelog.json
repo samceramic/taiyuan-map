@@ -1,6 +1,45 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T00:18:10.662Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 0,
+   "m": 2,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0039",
+     "building": "F",
+     "company": "協裕國際科技(股)公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0044",
+     "building": "F",
+     "company": "忠創科技股份有限公司",
+     "ch": [
+      [
+       "benpai",
+       "否",
+       "是"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/36c1ced16da37795b8c099162869aeacdb226008"
+  },
+  {
    "t": "2026-12-08T00:17:32.344Z",
    "u": "40165",
    "name": "管理員",

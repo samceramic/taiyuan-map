@@ -1,6 +1,2236 @@
 {
  "entries": [
   {
+   "t": "2026-12-08T03:41:37.115Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 55,
+   "m": 3,
+   "d": 6,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0056",
+     "building": "J",
+     "company": "台灣康法股份有限公司",
+     "ch": [
+      [
+       "phone",
+       "03-5600088",
+       ""
+      ],
+      [
+       "fax",
+       "03-5600016",
+       ""
+      ],
+      [
+       "website",
+       "http://www.camfil.com",
+       ""
+      ],
+      [
+       "intro",
+       "空氣過濾產品設計、製造商",
+       ""
+      ],
+      [
+       "source",
+       "https://www.tyht-service.com.tw/service/company/defaultJ.asp",
+       "台元街36號廠商查詢機照片(2026-12-08)"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0057",
+     "building": "J",
+     "company": "大可全創意股份有限公司",
+     "ch": [
+      [
+       "phone",
+       "03-5600768",
+       ""
+      ],
+      [
+       "fax",
+       "03-5600786",
+       ""
+      ],
+      [
+       "website",
+       "http://www.tw-wireless.com",
+       ""
+      ],
+      [
+       "intro",
+       "無線網路產品與規劃",
+       ""
+      ],
+      [
+       "source",
+       "https://www.tyht-service.com.tw/service/company/defaultJ.asp",
+       "台元街36號廠商查詢機照片(2026-12-08)"
+      ]
+     ]
+    },
+    {
+     "a": "mod",
+     "id": "T0059",
+     "building": "J",
+     "company": "正儀科技股份有限公司",
+     "ch": [
+      [
+       "phone",
+       "03-5600522",
+       ""
+      ],
+      [
+       "fax",
+       "03-5600238",
+       ""
+      ],
+      [
+       "website",
+       "http://www.jim-e.com/#",
+       ""
+      ],
+      [
+       "intro",
+       "1.校正Calibration a.一般類儀器 b.半導體測試設備 c.高頻儀器(最高可達26.5G Hz) 2.維修Repair 各類電子量測儀器 3.其他Others 二手儀器買賣 Agilent4062 series,4070 series maintainence",
+       ""
+      ],
+      [
+       "source",
+       "https://www.tyht-service.com.tw/service/company/defaultJ.asp",
+       "台元街36號廠商查詢機照片(2026-12-08)"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0171",
+     "building": "J",
+     "company": "力旺電子股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "力旺電子股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "eMemory Technology Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號1樓"
+      ],
+      [
+       "floor",
+       "",
+       "1樓"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0172",
+     "building": "J",
+     "company": "新相光學股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "新相光學股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Optigate Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號1樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "1樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0173",
+     "building": "J",
+     "company": "台灣思百吉股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "台灣思百吉股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Spectris Taiwan Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號1樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "1樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0174",
+     "building": "J",
+     "company": "大連電子工業股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "大連電子工業股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Greatlink Electronics Taiwan Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號2樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0175",
+     "building": "J",
+     "company": "大連電子工業股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "大連電子工業股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Greatlink Electronics Taiwan Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號2樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0176",
+     "building": "J",
+     "company": "大連電子工業股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "大連電子工業股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Greatlink Electronics Taiwan Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號2樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0177",
+     "building": "J",
+     "company": "大連電子工業股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "大連電子工業股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Greatlink Electronics Taiwan Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號2樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0178",
+     "building": "J",
+     "company": "大連電子工業股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "大連電子工業股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Greatlink Electronics Taiwan Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號2樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0179",
+     "building": "J",
+     "company": "大連電子工業股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "大連電子工業股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Greatlink Electronics Taiwan Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號2樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0180",
+     "building": "J",
+     "company": "大連電子工業股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "大連電子工業股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Greatlink Electronics Taiwan Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號2樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0181",
+     "building": "J",
+     "company": "新加坡商萬云合私人股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "新加坡商萬云合私人股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "WBO Corporation Pte Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號2樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0182",
+     "building": "J",
+     "company": "台灣思百吉股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "台灣思百吉股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Spectris Taiwan Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號2樓-10"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-10"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0183",
+     "building": "J",
+     "company": "台灣思百吉股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "台灣思百吉股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Spectris Taiwan Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號2樓-11"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-11"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0184",
+     "building": "J",
+     "company": "松翰科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "松翰科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Sonix Technology Co.,Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號2樓-12"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-12"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0185",
+     "building": "J",
+     "company": "松翰科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "松翰科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Sonix Technology Co.,Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號2樓-13"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-13"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0186",
+     "building": "J",
+     "company": "松翰科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "松翰科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Sonix Technology Co.,Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號2樓-15"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-15"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0187",
+     "building": "J",
+     "company": "馬來西亞商陛特半導體股份有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "馬來西亞商陛特半導體股份有限公司台灣分公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號3樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0188",
+     "building": "J",
+     "company": "馬來西亞商陛特半導體股份有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "馬來西亞商陛特半導體股份有限公司台灣分公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號3樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0189",
+     "building": "J",
+     "company": "馬來西亞商陛特半導體股份有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "馬來西亞商陛特半導體股份有限公司台灣分公司"
+      ],
+      [
+       "benpai",
+       "",
+       "是"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號3樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0190",
+     "building": "J",
+     "company": "畫思科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "畫思科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Aeoth Studio Ltd.co"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號3樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0191",
+     "building": "J",
+     "company": "畫思科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "畫思科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Aeoth Studio Ltd.co"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號3樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0192",
+     "building": "J",
+     "company": "畫思科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "畫思科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Aeoth Studio Ltd.co"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號3樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0193",
+     "building": "J",
+     "company": "畫思科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "畫思科技股份有限公司"
+      ],
+      [
+       "benpai",
+       "",
+       "是"
+      ],
+      [
+       "companyEn",
+       "",
+       "Aeoth Studio Ltd.co"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號3樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0194",
+     "building": "J",
+     "company": "畫思科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "畫思科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Aeoth Studio Ltd.co"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號3樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0195",
+     "building": "J",
+     "company": "韓商東部電子股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "韓商東部電子股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Dongbu Hitek Co., Ltd. Taiwan office"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號3樓-10"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-10"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0196",
+     "building": "J",
+     "company": "畫思科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "畫思科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Aeoth Studio Ltd.co"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號3樓-12"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-12"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0197",
+     "building": "J",
+     "company": "大可全創意股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "大可全創意股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Formosa Wireless Systems Corp."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號3樓-15"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-15"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0198",
+     "building": "J",
+     "company": "邁智微電子股份有限公司光通訊分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "邁智微電子股份有限公司光通訊分公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號4樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0199",
+     "building": "J",
+     "company": "邁智微電子股份有限公司光通訊分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "邁智微電子股份有限公司光通訊分公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號4樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0200",
+     "building": "J",
+     "company": "邁智微電子股份有限公司光通訊分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "邁智微電子股份有限公司光通訊分公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號4樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0201",
+     "building": "J",
+     "company": "創圖科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "創圖科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Chipwell tech corporation"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號4樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0202",
+     "building": "J",
+     "company": "創圖科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "創圖科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Chipwell tech corporation"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號4樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0203",
+     "building": "J",
+     "company": "創圖科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "創圖科技股份有限公司"
+      ],
+      [
+       "benpai",
+       "",
+       "是"
+      ],
+      [
+       "companyEn",
+       "",
+       "Chipwell tech corporation"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號4樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0204",
+     "building": "J",
+     "company": "亞昇電子有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "亞昇電子有限公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號4樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0205",
+     "building": "J",
+     "company": "灝海精研股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "灝海精研股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "BLUE OCEAN RESEARCH & NETWORK LIMITED"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號4樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0206",
+     "building": "J",
+     "company": "灝海精研股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "灝海精研股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "BLUE OCEAN RESEARCH & NETWORK LIMITED"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號4樓-10"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-10"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0207",
+     "building": "J",
+     "company": "正儀科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "正儀科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Jim-E Technology Corporation"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號4樓-12"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-12"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0208",
+     "building": "J",
+     "company": "創圖科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "創圖科技股份有限公司"
+      ],
+      [
+       "benpai",
+       "",
+       "是"
+      ],
+      [
+       "companyEn",
+       "",
+       "Chipwell tech corporation"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號4樓-13"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-13"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0209",
+     "building": "J",
+     "company": "溢展科技有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "溢展科技有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "YiZhan Technology co,LTD"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號4樓-15"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-15"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0210",
+     "building": "J",
+     "company": "慧榮科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "慧榮科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Silicon Motion, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號5樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0211",
+     "building": "J",
+     "company": "慧榮科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "慧榮科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Silicon Motion, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號5樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0212",
+     "building": "J",
+     "company": "慧榮科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "慧榮科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Silicon Motion, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號5樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0213",
+     "building": "J",
+     "company": "慧榮科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "慧榮科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Silicon Motion, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號5樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0214",
+     "building": "J",
+     "company": "慧榮科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "慧榮科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Silicon Motion, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號6樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0215",
+     "building": "J",
+     "company": "慧榮科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "慧榮科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Silicon Motion, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號6樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0216",
+     "building": "J",
+     "company": "慧榮科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "慧榮科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Silicon Motion, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號6樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0217",
+     "building": "J",
+     "company": "慧榮科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "慧榮科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Silicon Motion, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號6樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0218",
+     "building": "J",
+     "company": "慧榮科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "慧榮科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Silicon Motion, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號7樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0219",
+     "building": "J",
+     "company": "慧榮科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "慧榮科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Silicon Motion, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號7樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0220",
+     "building": "J",
+     "company": "慧榮科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "慧榮科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Silicon Motion, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號8樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0221",
+     "building": "J",
+     "company": "慧榮科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "慧榮科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Silicon Motion, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號8樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0222",
+     "building": "J",
+     "company": "松翰科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "松翰科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Sonix Technology Co.,Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號9樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "9樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0223",
+     "building": "J",
+     "company": "松翰科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "松翰科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Sonix Technology Co.,Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號9樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "9樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0224",
+     "building": "J",
+     "company": "松翰科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "松翰科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Sonix Technology Co.,Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號10樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "10樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0225",
+     "building": "J",
+     "company": "松翰科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "J"
+      ],
+      [
+       "company",
+       "",
+       "松翰科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Sonix Technology Co.,Ltd"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元街36號10樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "10樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "del",
+     "id": "T0054",
+     "building": "J",
+     "company": "瞻誠科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "J",
+       ""
+      ],
+      [
+       "company",
+       "瞻誠科技股份有限公司",
+       ""
+      ],
+      [
+       "companyEn",
+       "Vision Advance Technology Inc",
+       ""
+      ],
+      [
+       "phone",
+       "03-5600156",
+       ""
+      ],
+      [
+       "fax",
+       "03-5600157",
+       ""
+      ],
+      [
+       "address",
+       "新竹縣竹北市台元街36號3樓-1",
+       ""
+      ],
+      [
+       "floor",
+       "3樓-1",
+       ""
+      ],
+      [
+       "website",
+       "http://www.vatek.com.tw",
+       ""
+      ],
+      [
+       "intro",
+       "多媒體相關積體電路設計銷售與應用服務 調變控制晶片，影像壓縮晶片",
+       ""
+      ]
+     ]
+    },
+    {
+     "a": "del",
+     "id": "T0055",
+     "building": "J",
+     "company": "精拓科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "J",
+       ""
+      ],
+      [
+       "company",
+       "精拓科技股份有限公司",
+       ""
+      ],
+      [
+       "companyEn",
+       "Feature Integratlon Technology Inc.",
+       ""
+      ],
+      [
+       "phone",
+       "03-5600168",
+       ""
+      ],
+      [
+       "fax",
+       "03-5600166",
+       ""
+      ],
+      [
+       "address",
+       "新竹縣竹北市台元街36號3樓-7",
+       ""
+      ],
+      [
+       "floor",
+       "3樓-7",
+       ""
+      ],
+      [
+       "website",
+       "http://www.fintek.com.tw",
+       ""
+      ],
+      [
+       "intro",
+       "主要業務：IC設計、行銷、應用服務、銷售 主要產品：電源管理晶片、嵌入式微處理器及記憶體邏輯、介面控制器",
+       ""
+      ]
+     ]
+    },
+    {
+     "a": "del",
+     "id": "T0058",
+     "building": "J",
+     "company": "思衛科技(股)公司",
+     "ch": [
+      [
+       "building",
+       "J",
+       ""
+      ],
+      [
+       "company",
+       "思衛科技(股)公司",
+       ""
+      ],
+      [
+       "companyEn",
+       "Jetek Technology Corp.",
+       ""
+      ],
+      [
+       "phone",
+       "03-5526638",
+       ""
+      ],
+      [
+       "fax",
+       "03-5526637",
+       ""
+      ],
+      [
+       "address",
+       "新竹縣竹北市台元街36號4樓-9",
+       ""
+      ],
+      [
+       "floor",
+       "4樓-9",
+       ""
+      ],
+      [
+       "website",
+       "http:// www.jetek.com.tw",
+       ""
+      ],
+      [
+       "intro",
+       "‧CMOS Image Sensor (CIS/CCD)影像感測器測試設備 ‧定焦/變焦鏡頭模組專用光源 ‧測試機(Tester)週邊相關設備 ‧半導體影像檢測設備(2D/3D BAG Ball Inspection /3D QFP/TSSOP Lead Inspection) ‧PCB/FPC/Substrate defeat inspection system ‧二手半導體設備維修、買賣 ‧半導體測試機台程式開發服務(Tester programming) ‧Probe Card / Load board / Socket board ‧GPIB Card / GPIB Cable (TAMS product Taiwan Agency)",
+       ""
+      ]
+     ]
+    },
+    {
+     "a": "del",
+     "id": "T0060",
+     "building": "J",
+     "company": "荷商泰鑫半導體科技有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "J",
+       ""
+      ],
+      [
+       "company",
+       "荷商泰鑫半導體科技有限公司台灣分公司",
+       ""
+      ],
+      [
+       "companyEn",
+       "Teesing Taiwan LTD.",
+       ""
+      ],
+      [
+       "phone",
+       "03-5600560",
+       ""
+      ],
+      [
+       "fax",
+       "03-5600525",
+       ""
+      ],
+      [
+       "address",
+       "新竹縣竹北市台元街36號4樓-15",
+       ""
+      ],
+      [
+       "floor",
+       "4樓-15",
+       ""
+      ],
+      [
+       "website",
+       "http://www.teesing.tw/tw",
+       ""
+      ],
+      [
+       "intro",
+       "提供半導體設備、製程端與氣.液體相關之各種應用零組件.管子.閥門及系統",
+       ""
+      ]
+     ]
+    },
+    {
+     "a": "del",
+     "id": "T0061",
+     "building": "J",
+     "company": "慧榮科技(股)公司",
+     "ch": [
+      [
+       "building",
+       "J",
+       ""
+      ],
+      [
+       "company",
+       "慧榮科技(股)公司",
+       ""
+      ],
+      [
+       "companyEn",
+       "Silicon Motion , Inc.",
+       ""
+      ],
+      [
+       "phone",
+       "03-5526888",
+       ""
+      ],
+      [
+       "fax",
+       "03-5526988",
+       ""
+      ],
+      [
+       "address",
+       "新竹縣竹北市台元街36號8樓-1",
+       ""
+      ],
+      [
+       "floor",
+       "8樓-1",
+       ""
+      ],
+      [
+       "website",
+       "http://www.siliconmotion.com",
+       ""
+      ],
+      [
+       "intro",
+       "1.快閃記憶卡控制晶片 2.USB2.0隨身碟/讀卡機控制晶片 3.MP3/JPEG控制晶片 4.可攜式繪圖晶片與處裡器 5.影像處理控制晶片",
+       ""
+      ]
+     ]
+    },
+    {
+     "a": "del",
+     "id": "T0062",
+     "building": "J",
+     "company": "松翰科技(股)公司",
+     "ch": [
+      [
+       "building",
+       "J",
+       ""
+      ],
+      [
+       "company",
+       "松翰科技(股)公司",
+       ""
+      ],
+      [
+       "companyEn",
+       "Sonix Technology Co.,Ltd",
+       ""
+      ],
+      [
+       "phone",
+       "03-5600888",
+       ""
+      ],
+      [
+       "fax",
+       "03-5600889",
+       ""
+      ],
+      [
+       "address",
+       "新竹縣竹北市台元街36號10樓-1",
+       ""
+      ],
+      [
+       "floor",
+       "10樓-1",
+       ""
+      ],
+      [
+       "website",
+       "http://www.sonix.com.tw",
+       ""
+      ],
+      [
+       "intro",
+       "‧微控制器IC ‧語音控制IC ‧影像控制IC ‧USB控制器IC",
+       ""
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/a66fbbb1d62f46124e25985920c842870ce89a19"
+  },
+  {
    "t": "2026-12-08T01:14:09.080Z",
    "u": "40165",
    "name": "管理員",

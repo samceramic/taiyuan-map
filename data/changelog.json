@@ -1,6 +1,1664 @@
 {
  "entries": [
   {
+   "t": "2026-12-09T03:17:37.374Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 50,
+   "m": 1,
+   "d": 0,
+   "items": [
+    {
+     "a": "add",
+     "id": "T0626",
+     "building": "S",
+     "company": "汎銓科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "汎銓科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "MSSCORP CO., LTD"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號1樓"
+      ],
+      [
+       "floor",
+       "",
+       "1樓"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0627",
+     "building": "S",
+     "company": "汎銓科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "汎銓科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "MSSCORP CO., LTD"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號1樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "1樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0628",
+     "building": "S",
+     "company": "汎銓科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "汎銓科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "MSSCORP CO., LTD"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號1樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "1樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0629",
+     "building": "S",
+     "company": "香港商安森美科技有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "香港商安森美科技有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "ON Semiconductor Technology Hong Kong Limited, Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號2樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0630",
+     "building": "S",
+     "company": "香港商安森美科技有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "香港商安森美科技有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "ON Semiconductor Technology Hong Kong Limited, Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號2樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0631",
+     "building": "S",
+     "company": "香港商安森美科技有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "香港商安森美科技有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "ON Semiconductor Technology Hong Kong Limited, Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號2樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0632",
+     "building": "S",
+     "company": "香港商安森美科技有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "香港商安森美科技有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "ON Semiconductor Technology Hong Kong Limited, Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號2樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0633",
+     "building": "S",
+     "company": "大陸商星宸科技股份有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "大陸商星宸科技股份有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Sigmastar Technology Ltd. Taiwan Branch (China)"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號2樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0634",
+     "building": "S",
+     "company": "健邦科技有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "健邦科技有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "JETBOND TECHNOLOGY CO., LTD"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號2樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0635",
+     "building": "S",
+     "company": "興誠科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "興誠科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "MetaWells Company Limited"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號2樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0636",
+     "building": "S",
+     "company": "英諾飛半導體股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "英諾飛半導體股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Innofusion semiconductor"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號2樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "2樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0638",
+     "building": "S",
+     "company": "艾克爾國際科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "艾克爾國際科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Amkor Technology Taiwan"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號3樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0639",
+     "building": "S",
+     "company": "大陸商星宸科技股份有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "大陸商星宸科技股份有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Sigmastar Technology Ltd. Taiwan Branch (China)"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號3樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0640",
+     "building": "S",
+     "company": "達碼波科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "達碼波科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Smart Approach Co., Ltd."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號3樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0641",
+     "building": "S",
+     "company": "擎亞台灣半導體股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "擎亞台灣半導體股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "CoAsia SEMI Taiwan Limited"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號3樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0642",
+     "building": "S",
+     "company": "昕鼎智動投資有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "昕鼎智動投資有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Vertexcom Technologies, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號3樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0643",
+     "building": "S",
+     "company": "昕鼎智動投資有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "昕鼎智動投資有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Vertexcom Technologies, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號3樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0644",
+     "building": "S",
+     "company": "昕鼎智動投資有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "昕鼎智動投資有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Vertexcom Technologies, Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號3樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "3樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0645",
+     "building": "S",
+     "company": "通嘉科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "通嘉科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Leadtrend Technology Corp"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號4樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0646",
+     "building": "S",
+     "company": "通嘉科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "通嘉科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Leadtrend Technology Corp"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號4樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0647",
+     "building": "S",
+     "company": "通嘉科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "通嘉科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Leadtrend Technology Corp"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號4樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0648",
+     "building": "S",
+     "company": "通嘉科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "通嘉科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Leadtrend Technology Corp"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號4樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0649",
+     "building": "S",
+     "company": "通嘉科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "通嘉科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Leadtrend Technology Corp"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號4樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0650",
+     "building": "S",
+     "company": "通嘉科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "通嘉科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Leadtrend Technology Corp"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號4樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0651",
+     "building": "S",
+     "company": "通嘉科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "通嘉科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Leadtrend Technology Corp"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號4樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0652",
+     "building": "S",
+     "company": "通嘉科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "通嘉科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Leadtrend Technology Corp"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號4樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "4樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0653",
+     "building": "S",
+     "company": "神盾股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "神盾股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Egis Technology Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號5樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0654",
+     "building": "S",
+     "company": "神盾股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "神盾股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Egis Technology Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號5樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0655",
+     "building": "S",
+     "company": "神盾股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "神盾股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Egis Technology Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號5樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0656",
+     "building": "S",
+     "company": "神盾股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "神盾股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Egis Technology Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號5樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0657",
+     "building": "S",
+     "company": "神盾股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "神盾股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Egis Technology Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號5樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0658",
+     "building": "S",
+     "company": "神盾股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "神盾股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Egis Technology Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號5樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0659",
+     "building": "S",
+     "company": "神盾股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "神盾股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Egis Technology Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號5樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0660",
+     "building": "S",
+     "company": "神盾股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "神盾股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Egis Technology Inc."
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號5樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "5樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0661",
+     "building": "S",
+     "company": "大陸商星宸科技股份有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "大陸商星宸科技股份有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Sigmastar Technology Ltd. Taiwan Branch (China)"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號6樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0662",
+     "building": "S",
+     "company": "雙宜國際有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "雙宜國際有限公司"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號6樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0663",
+     "building": "S",
+     "company": "貝里斯商視芯科技股份有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "貝里斯商視芯科技股份有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "T1 Technologies Inc., Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號6樓-3"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-3"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0664",
+     "building": "S",
+     "company": "貝里斯商視芯科技股份有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "貝里斯商視芯科技股份有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "T1 Technologies Inc., Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號6樓-5"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-5"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0665",
+     "building": "S",
+     "company": "貝里斯商視芯科技股份有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "貝里斯商視芯科技股份有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "T1 Technologies Inc., Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號6樓-6"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-6"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0666",
+     "building": "S",
+     "company": "貝里斯商視芯科技股份有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "貝里斯商視芯科技股份有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "T1 Technologies Inc., Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號6樓-7"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-7"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0667",
+     "building": "S",
+     "company": "貝里斯商視芯科技股份有限公司台灣分公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "貝里斯商視芯科技股份有限公司台灣分公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "T1 Technologies Inc., Taiwan Branch"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號6樓-8"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-8"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0668",
+     "building": "S",
+     "company": "擎亞台灣半導體股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "擎亞台灣半導體股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "CoAsia SEMI Taiwan Limited"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號6樓-9"
+      ],
+      [
+       "floor",
+       "",
+       "6樓-9"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0669",
+     "building": "S",
+     "company": "台灣類比科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "台灣類比科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Advanced Analog Technology,Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號7樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0670",
+     "building": "S",
+     "company": "台灣類比科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "台灣類比科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "Advanced Analog Technology,Inc"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號7樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "7樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0671",
+     "building": "S",
+     "company": "奕力科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "奕力科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "ILI Technology Corp"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號8樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0672",
+     "building": "S",
+     "company": "奕力科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "奕力科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "ILI Technology Corp"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號8樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "8樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0673",
+     "building": "S",
+     "company": "奕力科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "奕力科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "ILI Technology Corp"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號9樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "9樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0674",
+     "building": "S",
+     "company": "奕力科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "奕力科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "ILI Technology Corp"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號9樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "9樓-2"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0675",
+     "building": "S",
+     "company": "奕力科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "奕力科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "ILI Technology Corp"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號10樓-1"
+      ],
+      [
+       "floor",
+       "",
+       "10樓-1"
+      ]
+     ]
+    },
+    {
+     "a": "add",
+     "id": "T0676",
+     "building": "S",
+     "company": "奕力科技股份有限公司",
+     "ch": [
+      [
+       "building",
+       "",
+       "S"
+      ],
+      [
+       "company",
+       "",
+       "奕力科技股份有限公司"
+      ],
+      [
+       "companyEn",
+       "",
+       "ILI Technology Corp"
+      ],
+      [
+       "address",
+       "",
+       "新竹縣竹北市台元二街1號10樓-2"
+      ],
+      [
+       "floor",
+       "",
+       "10樓-2"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/67734a9ef3ab16dbc776ba2fe6901d060c0aa58f"
+  },
+  {
    "t": "2026-12-09T00:05:27.147Z",
    "u": "40165",
    "name": "管理員",

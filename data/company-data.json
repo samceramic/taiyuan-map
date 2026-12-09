@@ -1932,7 +1932,7 @@
   {
    "id": "T0145",
    "building": "X",
-   "company": "南宮國際材料有限公司",
+   "company": "南宜國際材料股份有限公司",
    "companyEn": "SinMat Technology Corporation",
    "phone": "",
    "fax": "",
@@ -1941,7 +1941,7 @@
    "website": "",
    "intro": "",
    "source": "園區廠戶查詢看板照片（2026-12-07）",
-   "benpai": true
+   "weiyue": true
   },
   {
    "id": "T0146",
@@ -8127,6 +8127,6 @@
   }
  ],
  "kioskAdded": "2026-12-07",
- "updated": "2026/12/8 20:16:49（40165）",
+ "updated": "2026/12/9 08:05:24（40165）",
  "ckIgnore": []
 }

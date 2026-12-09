@@ -1,6 +1,42 @@
 {
  "entries": [
   {
+   "t": "2026-12-09T00:05:27.147Z",
+   "u": "40165",
+   "name": "管理員",
+   "role": "admin",
+   "kind": "tenants",
+   "n": 0,
+   "m": 1,
+   "d": 0,
+   "items": [
+    {
+     "a": "mod",
+     "id": "T0145",
+     "building": "X",
+     "company": "南宜國際材料股份有限公司",
+     "ch": [
+      [
+       "company",
+       "南宮國際材料有限公司",
+       "南宜國際材料股份有限公司"
+      ],
+      [
+       "benpai",
+       "是",
+       "否"
+      ],
+      [
+       "weiyue",
+       "否",
+       "是"
+      ]
+     ]
+    }
+   ],
+   "commit": "https://github.com/samceramic/taiyuan-map/commit/a7a96b0ac6a8d103cd1be1bd03a38d74394c9648"
+  },
+  {
    "t": "2026-12-08T15:53:01.020Z",
    "u": "40165",
    "name": "管理員",

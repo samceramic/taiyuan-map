@@ -197,7 +197,7 @@ a.gml{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;bord
 .mapnote{position:absolute;left:8px;bottom:8px;right:60px;z-index:5;background:color-mix(in srgb,var(--panel) 94%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:13px}
 .mapnote a{color:var(--blue);font-weight:700}
 .lbw{background:none;border:0}.lbw span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;background:#1f4fa8;color:#fff;font:700 12px/1 "Noto Sans TC",sans-serif;padding:4px 6px;border-radius:5px;border:1.5px solid #fff;box-shadow:0 1px 4px #0006;cursor:pointer}
-.lbw span.r{background:#d7262e}.lbw span.g{background:#c62828;font-size:11px;padding:3px 5px}.lbw span.pa{background:#1e8e3e;border-radius:50%;padding:5px}.lbw span.pz{background:#d7262e;border-radius:50%;padding:5px}
+.lbw span.r{background:#d7262e}.lbw span.p{background:#4a5561}.lbw span.g{background:#c62828;font-size:11px;padding:3px 5px}.lbw span.pa{background:#1e8e3e;border-radius:50%;padding:5px}.lbw span.pz{background:#d7262e;border-radius:50%;padding:5px}
 .lbw span.f{outline:3px solid #ffd400}
 .lmap.picking,.lmap.picking .leaflet-interactive{cursor:crosshair!important}
 .bpop{position:absolute;z-index:8;transform:translate(-50%,calc(-100% - 12px));background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px #0004;padding:10px 12px 10px;width:min(270px,calc(100% - 76px));font-size:14px;line-height:1.45}
@@ -460,8 +460,8 @@ E.forEach(e=>e.n=RNM[e.a+'-'+e.b]||'園區道路');
 const B=[['F','No.30',112,195,44,52],['E','No.28',132,252,36,40],['D','No.26',102,315,40,48],['C','No.22',118,372,42,40],['B','No.20',108,418,42,36],['A','No.18',95,458,52,40],
 ['I','No.32',228,82,40,42],['J','No.36',270,82,44,42],['K','No.38',316,88,40,36],['P','No.8',370,84,32,42],['Q','No.6',406,84,32,42],['五期會館','No.2',442,92,34,26,'r'],
 ['二期會館','No.34',212,152,62,34,'r'],['L','No.7',308,150,34,36],['M','No.5',346,150,44,36],['三期會館','No.3',394,154,36,30,'r'],['O','No.1',434,150,34,36],
-['S','No.1',488,166,34,42],['T','No.3',490,212,30,38],['八期會館','No.7',482,256,36,28,'r'],
-['Z','No.16',308,205,30,34],['九期營運中心','',344,203,48,22,'r'],['Y','No.12',326,230,34,28],['X','No.10',366,230,34,30],['U','No.8',418,210,42,48],['V','No.9',414,300,54,38]]
+['S','No.1',488,166,34,42],['T','No.3',490,212,30,38,'p'],['八期會館','No.7',482,256,36,28,'r'],
+['Z','No.16',308,205,30,34,'p'],['九期營運中心','',344,203,48,22,'r'],['Y','No.12',326,230,34,28],['X','No.10',366,230,34,30],['U','No.8',418,210,42,48],['V','No.9',414,300,54,38]]
 .map(([id,no,x,y,w,h,k])=>({id,no,x,y,w,h,k:k||'b',fl:k?3:6}));
 const BY={};B.forEach(b=>BY[b.id]=b);
 const TOTAL=20000;
@@ -494,7 +494,7 @@ B.forEach(b=>{b.sts=ST.filter(x=>x.b===b.id);b.vns=VN.filter(x=>x.b===b.id);b.ha
 function openNow(h){if(!h)return null;const d=new Date(),wd=d.getDay();if(wd===0||wd===6)return false;const m=d.getHours()*60+d.getMinutes();
   return h.split(',').some(r=>{const[a,b]=r.split('-').map(x=>{const[hh,mm]=x.split(':');return hh*60+ +mm});return m>=a&&m<b})}
 const HALLF={'二期會館':2,'三期會館':2,'五期會館':2,'八期會館':2,'九期營運中心':3};
-function bFloors(b){if(HALLF[b.id])return HALLF[b.id];const mx=Math.max(0,...COA.filter(c=>c.b===b.id).map(c=>flNum(c.floor)||0));return mx?Math.max(6,mx):8}
+function bFloors(b){if(HALLF[b.id])return HALLF[b.id];if(b.k==='p')return 5;const mx=Math.max(0,...COA.filter(c=>c.b===b.id).map(c=>flNum(c.floor)||0));return mx?Math.max(6,mx):8}
 function floorDir(b){const m=new Map();const add=(n,item)=>{if(!n)n=1;if(!m.has(n))m.set(n,[]);m.get(n).push(item)};
   COA.filter(c=>c.b===b.id).forEach(c=>add(flNum(c.floor),{t:'c',x:c,room:c.floor}));
   ST.filter(x=>x.b===b.id).forEach(x=>add(flNum(x.addr)||1,{t:'s',x,room:''}));
@@ -700,8 +700,8 @@ function fit(){const k=Math.min(W/MW,H/MH)*.98;V={k,x:(W-MW*k)/2,y:(H-MH*k)/2}}
 function centerOn(x,y,k){if(k)V.k=k;V.x=W/2-x*V.k;V.y=H/2-y*V.k}
 const ro=new ResizeObserver(()=>{dpr=devicePixelRatio||1;const r=fig.getBoundingClientRect();const first=!W;W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;if(first)fit();});ro.observe(fig);
 const isDark=()=>{const d=document.documentElement.dataset.theme;return d?d==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
-const PAL={light:{gr:'#eeece4',site:'#3ea25f',site2:'#cfe7cf',tex:'#ffffff',ext:'#a6abb3',int:'#bcc0c6',walk:'#e8e3d6',side:'#e9e6dd',blue:'#1f4fa8',red:'#d7262e',yel:'#f2c230',txt:'#2a2f36',lbl:'#ffffff',water:'#9fd3ea',ped:'#111',heat:'255,40,40'},
- dark:{gr:'#15191d',site:'#1f5632',site2:'#26392c',tex:'#1b2024',ext:'#4d545d',int:'#5b636c',walk:'#3a3530',side:'#2e343a',blue:'#2e62c4',red:'#bb2a30',yel:'#d4aa28',txt:'#d6dbe0',lbl:'#ffffff',water:'#2a5a72',ped:'#f2f2f2',heat:'255,90,70'}};
+const PAL={light:{gr:'#eeece4',site:'#3ea25f',site2:'#cfe7cf',tex:'#ffffff',ext:'#a6abb3',int:'#bcc0c6',walk:'#e8e3d6',side:'#e9e6dd',blue:'#1f4fa8',red:'#d7262e',yel:'#f2c230',txt:'#2a2f36',park:'#5d6875',lbl:'#ffffff',water:'#9fd3ea',ped:'#111',heat:'255,40,40'},
+ dark:{gr:'#15191d',site:'#1f5632',site2:'#26392c',tex:'#1b2024',ext:'#4d545d',int:'#5b636c',walk:'#3a3530',side:'#2e343a',blue:'#2e62c4',red:'#bb2a30',yel:'#d4aa28',txt:'#d6dbe0',park:'#56616d',lbl:'#ffffff',water:'#2a5a72',ped:'#f2f2f2',heat:'255,90,70'}};
 let pal=PAL.light;
 const poly=(pts,fill)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();ctx.fillStyle=fill;ctx.fill()};
 const SITE=[[92,60],[150,45],[460,40],[535,72],[575,125],[575,350],[400,350],[400,312],[190,312],[190,500],[92,505]];
@@ -724,10 +724,12 @@ function drawMap(){const c=ctx;
   B.forEach(b=>{const n=P[b.node],cx=b.x+b.w/2,cy=b.y+b.h/2;c.strokeStyle=pal.int;c.lineWidth=2;c.beginPath();c.moveTo(n[0],n[1]);
     c.lineTo(Math.max(b.x,Math.min(b.x+b.w,n[0])),Math.max(b.y,Math.min(b.y+b.h,n[1])));c.stroke();
     c.fillStyle='#0002';c.fillRect(b.x+1.5,b.y+1.5,b.w,b.h);
-    c.fillStyle=b.k==='r'?pal.red:pal.blue;c.fillRect(b.x,b.y,b.w,b.h);
+    c.fillStyle=b.k==='r'?pal.red:b.k==='p'?pal.park:pal.blue;c.fillRect(b.x,b.y,b.w,b.h);
     if(b===focus||b===hover||b===target){c.strokeStyle=b===focus?'#ffd400':b===target?'#1a73e8':'#fff';c.lineWidth=2.4;c.strokeRect(b.x-1.5,b.y-1.5,b.w+3,b.h+3)}
     c.textAlign='center';c.textBaseline='middle';
-    if(b.k==='b'){c.fillStyle=pal.lbl;c.font='700 15px "Noto Sans TC",sans-serif';c.fillText(b.id,cx,cy-5);c.fillStyle='#ffd84a';c.font='700 8px sans-serif';c.fillText(b.no,cx,cy+8)}
+    if(b.k==='p'){c.fillStyle='#fff';c.beginPath();c.roundRect(cx-8,cy-14,16,16,3);c.fill();c.fillStyle=pal.park;c.font='900 13px sans-serif';c.fillText('P',cx,cy-5.5);
+      c.fillStyle=pal.lbl;c.font='700 8px "Noto Sans TC",sans-serif';c.fillText(b.id+' 棟',cx,cy+7);c.fillStyle='#ffd84a';c.font='700 6.5px sans-serif';c.fillText(b.no,cx,cy+15)}
+    else if(b.k==='b'){c.fillStyle=pal.lbl;c.font='700 15px "Noto Sans TC",sans-serif';c.fillText(b.id,cx,cy-5);c.fillStyle='#ffd84a';c.font='700 8px sans-serif';c.fillText(b.no,cx,cy+8)}
     else{c.fillStyle=pal.lbl;c.font='700 7.5px "Noto Sans TC",sans-serif';const s=b.id,half=Math.ceil(s.length/2);
       if(b.w<40){c.fillText(s.slice(0,half),cx,cy-5);c.fillText(s.slice(half),cx,cy+4)}else c.fillText(s,cx,cy-3);
       if(b.no){c.fillStyle='#ffd84a';c.font='700 7px sans-serif';c.fillText(b.no,cx,cy+(b.w<40?12:7))}}});
@@ -790,24 +792,25 @@ function frame(now){const real=Math.min(.1,(now-last)/1000);last=now;
 function locUI(){navUI();placePop();if(mapType!=='plan'){lsync();gsync();if(mapType==='3d'&&T3)T3.refresh()}const[la,ln]=toLL(me.x,me.y);$('ll').textContent=la.toFixed(6)+'°N, '+ln.toFixed(6)+'°E';
   $('hd').textContent=dirName(me.hd)+'（'+Math.round(me.hd)+'°）'+(me.moving?' · 移動中':'');
   let nb=null,nd=1e9;B.forEach(b=>{const d=rectDist(b,me.x,me.y);if(d<nd){nd=d;nb=b}});
-  const inside=nd===0,where=inside?`位於 ${nb.id}${nb.k==='b'?' 棟':''}`:`最近 ${nb.id}${nb.k==='b'?' 棟':''}，${fmt(nd*S)} m`;
+  const inside=nd===0,where=inside?`位於 ${nb.id}${bSfx(nb)}`:`最近 ${nb.id}${bSfx(nb)}，${fmt(nd*S)} m`;
   $('where').textContent=where;
   let nav='未設定目的地';
-  if(target){const d=navDist();if(d<12||rectDist(target,me.x,me.y)*S<4){nav=`已抵達 ${target.id}${target.k==='b'?' 棟':''}`;if(!arrived){arrived=true}}
-    else{arrived=false;nav=`往 ${target.id}${target.k==='b'?' 棟':''} · ${fmt(d)} m · 步行約 ${Math.max(1,Math.round(d/1.4/60))} 分`}}
+  if(target){const d=navDist();if(d<12||rectDist(target,me.x,me.y)*S<4){nav=`已抵達 ${target.id}${bSfx(target)}`;if(!arrived){arrived=true}}
+    else{arrived=false;nav=`往 ${target.id}${bSfx(target)} · ${fmt(d)} m · 步行約 ${Math.max(1,Math.round(d/1.4/60))} 分`}}
   if(SIM)nav=`模擬中：往 ${SIM.to.l} · 剩 ${fmt(SIM.total-SIM.d)} m`;else if(PLANR)nav=`往 ${PLANR.to.l} · ${fmt(PLANR.total)} m · ${simMode==='moto'?'機車':'步行'}約 ${Math.max(1,Math.round(PLANR.total/PLANR.v/60))} 分`;else if(!target&&$('nav').textContent.startsWith('已抵達'))nav=$('nav').textContent;
   $('nav').textContent=nav;
   $('hud').innerHTML=`<b>◉</b> ${gps?'<b>GPS</b> ±'+Math.round(gps.acc)+' m · ':''}${esc(where)}${target?'<br>'+esc(nav):''}`;}
 
 /* ---------- search & selection ---------- */
-const bLabel=b=>b.k==='b'?b.id+' 棟':b.id;
+const bSfx=b=>b.k==='b'?' 棟':b.k==='p'?' 棟停車場':'';
+const bLabel=b=>b.k==='b'?b.id+' 棟':b.k==='p'?b.id+' 棟停車場':b.id;
 function search(qs){qs=qs.trim().toLowerCase();if(!qs)return[];
   const T=(t,a)=>a.map(x=>({t,x}));
   if(qs==='營業中')return T('s',ST.filter(x=>openNow(x.hours)));
   const bm=qs.match(/^([a-z])\s*棟?$/i);if(bm){const id=bm[1].toUpperCase();return[...T('s',ST.filter(x=>x.b===id)),...T('v',VN.filter(x=>x.b===id)),...T('c',COA.filter(c=>c.b===id))]}
   const terms=qs.split(/\s+/),ok=x=>terms.every(w=>x.key.includes(w));
   return[...T('f',FAC.filter(ok)),...T('v',VN.filter(ok)),...T('s',ST.filter(ok)),...T('c',COA.filter(ok))];}
-const bShort=id=>BY[id]?(BY[id].k==='b'?id:id.replace(/會館|營運中心/,'')):'—';
+const bShort=id=>BY[id]?(BY[id].k!=='r'?id:id.replace(/會館|營運中心/,'')):'—';
 function itemHtml({t,x}){if(t==='f')return`<li><button data-f="${x.i}"><span class="bd" style="background:#188038">施</span><span class="nm">${esc(x.name)}</span><span class="sub">${esc(bShort(x.b))} ${esc(x.fl)}</span></button></li>`;
   if(t==='c')return`<li><button data-c="${x.i}"><span class="bd">${esc(x.b)}</span><span class="nm">${esc(cn(x))} ${x.added?'<span class="tag">新增</span>':''}</span><span class="sub">${esc(x.floor||'—')} · ${esc(x.intro||x.en)}</span></button></li>`;
   if(t==='s'){const o=openNow(x.hours);return`<li><button data-s="${x.i}"><span class="bd st">店</span><span class="nm">${esc(x.name)} ${o===null?'':`<span class="open${o?'':' no'}">${o?'營業中':'休息'}</span>`}</span><span class="sub">${esc(bShort(x.b))} · ${esc(x.cat)} · ${esc(x.desc)}</span></button></li>`}
@@ -851,7 +854,7 @@ let popB=null;
 function bAddrFull(b){return ADDR[b.id]?'新竹縣竹北市'+ADDR[b.id]:(b.hall&&b.hall.addr?'新竹縣竹北市'+b.hall.addr.replace(/（.*$/,''):'門牌未列')}
 function popHtml(b,fl){const nm=b.hall?b.hall.name:bLabel(b);const fi=fl?(floorDir(b).get(fl)||[]):null;
   return`<button class="bx" data-pclose aria-label="關閉">×</button><b>${esc(nm)}${b.hall&&b.k==='b'?'':b.k==='b'?'':''}</b>
-  <div class="ad">${esc(bAddrFull(b))}</div><div class="mt">共 ${bFloors(b)} 層 · 廠商 ${b.cos.length} · 店家 ${b.sts.length}${b.vns.length?' · 場地 '+b.vns.length:''}</div>${fi?`<div class="fl3"><b>${fl}F</b>：${fi.length?fi.map(o=>esc(o.x.name)+(o.room&&o.t==='c'?'（'+esc(o.room)+'）':'')).join('、'):'名錄中沒有這層的資料'}</div>`:''}
+  <div class="ad">${esc(bAddrFull(b))}</div><div class="mt">${b.k==='p'?'停車場':`共 ${bFloors(b)} 層 · 廠商 ${b.cos.length} · 店家 ${b.sts.length}${b.vns.length?' · 場地 '+b.vns.length:''}`}</div>${fi?`<div class="fl3"><b>${fl}F</b>：${fi.length?fi.map(o=>esc(o.x.name)+(o.room&&o.t==='c'?'（'+esc(o.room)+'）':'')).join('、'):'名錄中沒有這層的資料'}</div>`:''}
   <div class="acts"><button class="a" data-pfrom="${esc(b.id)}">設為起點</button><button class="z" data-pto="${esc(b.id)}">設為終點</button><a class="gg" href="${esc(gmUrl('b:'+b.id,gmMode()))}" target="_blank" rel="noopener">Google 導航</a><button data-pinfo="${esc(b.id)}">詳細資料</button></div>`}
 let popT=0,popXY=[0,0];function showPop(b,cx,cy,fl){popT=performance.now();popXY=[cx||0,cy||0];popB=b;$('bpop').innerHTML=popHtml(b,fl);$('bpop').hidden=false;placePop()}
 function hidePop(){popB=null;$('bpop').hidden=true}
@@ -911,7 +914,7 @@ cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect(),px=e.cl
     if(pts.size===1&&moved>4){V.x+=dx;V.y+=dy;if(follow){follow=false;$('follow').classList.remove('on')}}
     else if(pts.size===2){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(d/pinch,(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top);pinch=d}
     tip.style.display='none';return}
-  hover=hit(px,py);if(hover){tip.style.display='block';tip.innerHTML=`<b>${esc(hover.hall?hover.hall.name:bLabel(hover))}</b> ${esc(hover.no)}<br>廠商 ${hover.cos.length} · 店家 ${hover.sts.length}${hover.vns.length?' · 場地 '+hover.vns.length:''}`;
+  hover=hit(px,py);if(hover){tip.style.display='block';tip.innerHTML=`<b>${esc(hover.hall?hover.hall.name:bLabel(hover))}</b> ${esc(hover.no)}<br>${hover.k==='p'?'停車場':`廠商 ${hover.cos.length} · 店家 ${hover.sts.length}${hover.vns.length?' · 場地 '+hover.vns.length:''}`}`;
     tip.style.left=Math.max(6,Math.min(px+14,W-tip.offsetWidth-6))+'px';tip.style.top=Math.max(6,py-tip.offsetHeight-8)+'px'}else tip.style.display='none'});
 const up=e=>{const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
   if(pts.size===1&&moved<6){if(calibrating){const[x,y]=toMap(px,py);finishCal(x,y)}else if(pickMode){const[x,y]=toMap(px,py);finishPick(x,y)}else if(placing){if(gpsW!==null)gpsStop('已手動設定位置，GPS 已關閉。');[me.x,me.y]=toMap(px,py);navKey='';placing=false;$('place').classList.remove('on');cv.classList.remove('place')}
@@ -924,7 +927,7 @@ $('zin').onclick=()=>zoomAt(1.5,W/2,H/2);$('zout').onclick=()=>zoomAt(1/1.5,W/2,
 
 function buildNavOpts(keepTo){const g=(lab,arr)=>arr.length?`<optgroup label="${esc(lab)}">${arr.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('')}</optgroup>`:'';
   const base=g('交通',[['st','竹北火車站'],...Object.entries(GATES),['h6','竹北交流道（國道一號）']])+g('公共設施',FAC.map(f=>['f:'+f.i,f.name+'（'+bShort(f.b)+'）']))+g('廠房',B.filter(b=>b.k==='b').sort((a,b)=>a.id.localeCompare(b.id)).map(b=>['b:'+b.id,b.id+' 棟 '+b.no+(b.hall?' '+b.hall.name:'')]))
-   +g('會館',B.filter(b=>b.k!=='b').map(b=>['b:'+b.id,b.hall?b.hall.name:b.id]))+g('會議場地',VN.filter(x=>BY[x.b]).map(x=>['v:'+x.i,x.name]))
+   +g('停車場',B.filter(b=>b.k==='p').map(b=>['b:'+b.id,bLabel(b)]))+g('會館',B.filter(b=>b.k==='r').map(b=>['b:'+b.id,b.hall?b.hall.name:b.id]))+g('會議場地',VN.filter(x=>BY[x.b]).map(x=>['v:'+x.i,x.name]))
    +g('店家',ST.map(x=>['s:'+x.i,x.name+'（'+bShort(x.b)+'）']))+g('廠商',COA.map(c=>['c:'+c.i,cn(c)+'（'+c.b+'）']));
   const f=$('nFrom').value||'me',t=keepTo||$('nTo').value||'b:三期會館';
   $('nFrom').innerHTML='<option value="me">我的藍點位置</option><option value="pick">'+esc(PICK.from?'地圖點選（'+pickLabel(PICK.from)+'）':'在地圖上點選…')+'</option>'+base;
@@ -1011,7 +1014,7 @@ $('tabs').onclick=e=>{const b=e.target.closest('[data-t2]');if(b)setTab(b.datase
 /* ---------- per-building dropdowns ---------- */
 var bCat='c';
 function bOrder(id){const b=BY[id];return(b&&b.k==='b'?'0':'1')+id}
-function bName(id){const b=BY[id];return b?(b.k==='b'?id+' 棟':(b.hall?b.hall.name:id)):id}
+function bName(id){const b=BY[id];return b?(b.k==='b'?id+' 棟':b.k==='p'?id+' 棟停車場':(b.hall?b.hall.name:id)):id}
 function bList(){const c=bCat||'c';return(c==='c'?COA:c==='s'?ST:c==='v'?VN.filter(x=>BY[x.b]):FAC).slice().sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant'))}
 function bFill(){const cat=bCat||'c',all=bList(),ids=[...new Set(all.map(x=>x.b))].sort((a,b)=>bOrder(a).localeCompare(bOrder(b))),unit=cat==='v'||cat==='f'?'處':'家';
   $('bGrid').innerHTML=ids.map(id=>{const l=all.filter(x=>x.b===id);
@@ -1052,8 +1055,8 @@ const llOf=(x,y)=>toLL(x,y);
 function initLM(){if(LM)return;LM=L.map('lmap',{zoomControl:false,attributionControl:true,maxZoom:19}).setView([24.8403,121.0160],17);
   L.control.zoom({position:'bottomright'}).addTo(LM);LM.attributionControl.setPrefix(false);
   LO.b=L.layerGroup().addTo(LM);LO.r=L.layerGroup().addTo(LM);LO.me=L.layerGroup().addTo(LM);
-  B.forEach(b=>{const ll=llOf(b.x+b.w/2,b.y+b.h/2),t=b.k==='b'?b.id:b.id.replace(/會館|營運中心/,'');
-    b.lm=L.marker(ll,{icon:L.divIcon({className:'lbw',html:`<span class="${b.k==='b'?'':'r'}">${esc(t)}</span>`,iconSize:[0,0]}),keyboard:false}).addTo(LO.b).on('click',()=>{focus=b;L.popup({closeButton:false,offset:[0,-8],maxWidth:260}).setLatLng(ll).setContent('<div class="bpop">'+popHtml(b)+'</div>').openOn(LM)})});
+  B.forEach(b=>{const ll=llOf(b.x+b.w/2,b.y+b.h/2),t=b.k==='b'?b.id:b.k==='p'?'P '+b.id:b.id.replace(/會館|營運中心/,'');
+    b.lm=L.marker(ll,{icon:L.divIcon({className:'lbw',html:`<span class="${b.k==='b'?'':b.k==='p'?'p':'r'}">${esc(t)}</span>`,iconSize:[0,0]}),keyboard:false}).addTo(LO.b).on('click',()=>{focus=b;L.popup({closeButton:false,offset:[0,-8],maxWidth:260}).setLatLng(ll).setContent('<div class="bpop">'+popHtml(b)+'</div>').openOn(LM)})});
   Object.entries(GATES).forEach(([n,l])=>L.marker(llOf(...P[n]),{icon:L.divIcon({className:'lbw',html:`<span class="g">${esc(l)}</span>`,iconSize:[0,0]}),interactive:false}).addTo(LO.b));
   LM.fitBounds(L.latLngBounds(B.map(b=>llOf(b.x+b.w/2,b.y+b.h/2))).pad(.08));
   LM.on('dragstart',()=>{if(follow){follow=false;$('follow').classList.remove('on')}});
@@ -1113,13 +1116,13 @@ function make3D(el){const TH=THREE,FH=4.2,K=1.4,M=(x,y)=>[(x-340)*K,(y-300)*K];
     const t=new TH.CanvasTexture(cv);t.minFilter=TH.LinearFilter;const sp=new TH.Sprite(new TH.SpriteMaterial({map:t,depthTest:false,transparent:true}));sp.renderOrder=10;const s0=(sc||1)*.16;sp.scale.set(w*s0,(f+28)*s0,1);return sp};
   // buildings, floor by floor
   const PICK3=[],BLD={},matSlab=mat(dark?0x9aa3ad:0xe9edf2),matRoof=mat(dark?0x5a6470:0x6f7d8c);
-  const colB=dark?0x3b6fd0:0x2d5fbd,colBt=dark?0x5b8ff0:0x3f78db,colR=0xc9343a,colRt=0xe0484e;
+  const colB=dark?0x3b6fd0:0x2d5fbd,colBt=dark?0x5b8ff0:0x3f78db,colR=0xc9343a,colRt=0xe0484e,colP=dark?0x56616d:0x6b7785;
   B.forEach(b=>{const n=bFloors(b),dir=floorDir(b),[cx,cz]=M(b.x+b.w/2,b.y+b.h/2),w=b.w*K,d=b.h*K,fl=[];
-    for(let i=0;i<n;i++){const occ=(dir.get(i+1)||[]).length>0,m=new TH.Mesh(new TH.BoxGeometry(w,FH-.45,d),mat(b.k==='r'?(occ?colRt:colR):(occ?colBt:colB)));
+    for(let i=0;i<n;i++){const occ=(dir.get(i+1)||[]).length>0,m=new TH.Mesh(new TH.BoxGeometry(w,FH-.45,d),mat(b.k==='r'?(occ?colRt:colR):b.k==='p'?colP:(occ?colBt:colB)));
       m.position.set(cx,i*FH+.45+(FH-.45)/2,cz);m.castShadow=true;m.receiveShadow=true;m.userData={b,f:i+1,base:m.material.color.getHex()};S3.add(m);PICK3.push(m);fl.push(m);
       const sl=new TH.Mesh(new TH.BoxGeometry(w+.8,.45,d+.8),matSlab);sl.position.set(cx,i*FH+.22,cz);sl.receiveShadow=true;S3.add(sl)}
     const roof=new TH.Mesh(new TH.BoxGeometry(w+1,.8,d+1),matRoof);roof.position.set(cx,n*FH+.4,cz);roof.castShadow=true;S3.add(roof);
-    const lb=label((b.k==='b'?b.id:b.id.replace(/會館|營運中心/,''))+' · '+n+'F',b.k==='b'?'#1f4fa8':'#d7262e','#fff');lb.position.set(cx,n*FH+9,cz);S3.add(lb);
+    const lb=label(b.k==='p'?'P '+b.id+' 停車場':(b.k==='b'?b.id:b.id.replace(/會館|營運中心/,''))+' · '+n+'F',b.k==='b'?'#1f4fa8':b.k==='p'?'#4a5561':'#d7262e','#fff');lb.position.set(cx,n*FH+9,cz);S3.add(lb);
     BLD[b.id]={fl,cx,cz,top:n*FH+1,n}});
   Object.entries(GATES).forEach(([g,l])=>{const[a,b]=M(...P[g]);const sp=label(l,'#c62828','#fff',.7);sp.position.set(a,7,b);S3.add(sp)});
   {const[a,b]=M(28,483);const st=new TH.Mesh(new TH.BoxGeometry(20*K,10,42*K),mat(0x1e2b6e));st.position.set(a,5,b);st.castShadow=true;S3.add(st);const sp=label('竹北車站','#1e2b6e','#fff',.7);sp.position.set(a,16,b);S3.add(sp)}
